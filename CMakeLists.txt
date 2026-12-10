@@ -48,7 +48,6 @@ find_package(Qt6 ${QT_REQUIRED_VERSION} REQUIRED COMPONENTS
     Core
     Network
     Widgets
-    Xml
 )
 
 find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
