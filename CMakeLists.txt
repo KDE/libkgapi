@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.29)
-set(PIM_VERSION "6.9.0")
+set(PIM_VERSION "6.9.1")
 
 set(KGAPI_LIB_VERSION ${PIM_VERSION})
 
