@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2024-03-11 11:37+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -133,7 +134,7 @@ msgstr "Neizdevās autentificēt papildu tvērumu"
 #: src/core/accountmanager.cpp:274
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
-msgstr "Neizdevās atvērt konta veikalu"
+msgstr "Neizdevās atvērt kontu krātuvi"
 
 #: src/core/authjob.cpp:105
 msgctxt "KGAPI2::AuthJob|"
@@ -158,7 +159,7 @@ msgid ""
 "\n"
 "Google replied '%1'"
 msgstr ""
-"Pieprasītais resurss nav pieejams.\n"
+"Pieprasītais resurss ir aizliegts.\n"
 "\n"
 "„Google“ atbildēja „%1“"
 
@@ -182,7 +183,7 @@ msgid ""
 "\n"
 "Google replied '%1'"
 msgstr ""
-"Konflikts. Attālinātais resurss ir jaunāks par vietējo.\n"
+"Konflikts. Attālais resurss ir jaunāks par vietējo.\n"
 "\n"
 "„Google“ atbildēja „%1“"
 
@@ -194,7 +195,7 @@ msgid ""
 "\n"
 "Google replied '%1'"
 msgstr ""
-"Pieprasītais resurss vairs neeksistē.\n"
+"Pieprasītais resurss vairs nepastāv.\n"
 "\n"
 "„Google“ atbildēja „%1“"
 
@@ -273,7 +274,7 @@ msgstr "Nav tvērumu, kuriem autentificēties"
 #: src/core/private/fullauthenticationjob.cpp:202
 msgctxt "KGAPI2::FullAuthenticationJob|"
 msgid "Could not start OAuth HTTP server"
-msgstr "Neizdevās ieslēgt „OAuth“ HTTP serveri"
+msgstr "Neizdevās palaist „OAuth“ HTTP serveri"
 
 #: src/core/private/newtokensfetchjob.cpp:115
 msgctxt "KGAPI2::NewTokensFetchJob|"
@@ -288,7 +289,7 @@ msgstr "Neizdevās parsēt no jauna iegūtos marķierus"
 #: src/drive/aboutfetchjob.cpp:119
 msgctxt "KGAPI2::Drive::AboutFetchJob|"
 msgid "Invalid response content type"
-msgstr "Nederīgas atbildes satura tips"
+msgstr "Nederīgs atbildes satura tips"
 
 #: src/drive/appfetchjob.cpp:71
 msgctxt "KGAPI2::Drive::AppFetchJob|"
@@ -338,17 +339,17 @@ msgstr "Nederīgs atbildes satura tips"
 #: src/drive/fileabstractresumablejob.cpp:313
 msgctxt "KGAPI2::Drive::FileAbstractResumableJob|"
 msgid "Failed opening upload session"
-msgstr "Neizdevās atvērta augšupielādes sesiju"
+msgstr "Neizdevās atvērt augšupielādes sesiju"
 
 #: src/drive/fileabstractresumablejob.cpp:342
 msgctxt "KGAPI2::Drive::FileAbstractResumableJob|"
 msgid "Failed uploading chunk"
-msgstr "Neizdevās augšupielādēt datgrupu"
+msgstr "Neizdevās augšupielādēt datu daļu"
 
 #: src/drive/fileabstractresumablejob.cpp:363
 msgctxt "KGAPI2::Drive::FileAbstractResumableJob|"
 msgid "Failed completing upload session"
-msgstr "Neizdevās pabeigt augšupielādēs sesiju"
+msgstr "Neizdevās pabeigt augšupielādes sesiju"
 
 #: src/drive/fileabstractuploadjob.cpp:282
 msgctxt "KGAPI2::Drive::FileAbstractUploadJob|"
