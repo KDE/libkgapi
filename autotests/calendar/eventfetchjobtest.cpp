@@ -56,6 +56,8 @@ private Q_SLOTS:
         QVERIFY(!job->fetchBirthdays());
         job->setFetchBirthdays(fetchBirthdays);
         QVERIFY(execJob(job));
+        QVERIFY(!job->isIncremental());
+        QCOMPARE(job->syncToken(), QStringLiteral("next-token"));
         const auto items = job->items();
         QCOMPARE(items.count(), events.count());
         for (int i = 0; i < events.count(); ++i) {
@@ -64,6 +66,46 @@ private Q_SLOTS:
             QVERIFY(returnedEvent);
             QCOMPARE(*returnedEvent, *expectedEvent);
         }
+    }
+
+    void testIncrementalSync_data()
+    {
+        QTest::addColumn<bool>("expired");
+        QTest::newRow("incremental") << false;
+        QTest::newRow("expired on second page") << true;
+    }
+
+    void testIncrementalSync()
+    {
+        QFETCH(bool, expired);
+        auto first = scenarioFromFile(QFINDTESTDATA("data/events_fetch_page1_request.txt"), QFINDTESTDATA("data/events_fetch_page1_response.txt"));
+        auto second = scenarioFromFile(QFINDTESTDATA("data/events_fetch_page2_request.txt"), QFINDTESTDATA("data/events_fetch_page2_response.txt"));
+        for (auto *scenario : {&first, &second}) {
+            auto query = scenario->requestUrl.query();
+            query.replace(QStringLiteral("eventTypes=default"), QStringLiteral("syncToken=old-token&eventTypes=default"));
+            scenario->requestUrl.setQuery(query);
+        }
+        auto factory = FakeNetworkAccessManagerFactory::get();
+        if (expired) {
+            auto gone = second;
+            gone.responseCode = KGAPI2::Gone;
+            gone.responseData = "{}";
+            second.requestUrl.setQuery(first.requestUrl.query().replace(QStringLiteral("syncToken=old-token"), QStringLiteral("timeMin=1970-01-01T00:00:01Z")));
+            factory->setScenarios({first, gone, second});
+        } else {
+            factory->setScenarios({first, second});
+        }
+
+        auto account = AccountPtr::create(QStringLiteral("MockAccount"), QStringLiteral("MockToken"));
+        auto job = new EventFetchJob(QStringLiteral("MockAccount"), account);
+        job->setFetchBirthdays(true);
+        job->setTimeMin(1);
+        job->setSyncToken(QStringLiteral("old-token"));
+        QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::NoError);
+        QCOMPARE(job->isIncremental(), !expired);
+        QCOMPARE(job->syncToken(), QStringLiteral("next-token"));
+        QCOMPARE(job->items().size(), expired ? 1 : 2);
     }
 
     void testAnniversary()

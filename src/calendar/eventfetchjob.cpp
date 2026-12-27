@@ -26,6 +26,7 @@ public:
     QString eventId;
     QString filter;
     QString syncToken;
+    bool incremental = false;
     QList<Event::EventType> eventTypes = { Event::EventType::Default, Event::EventType::FocusTime, Event::EventType::OutOfOffice };
     bool fetchBirthdays = false;
     bool fetchDeleted = true;
@@ -151,8 +152,14 @@ QString EventFetchJob::filter() const
     return d->filter;
 }
 
+bool EventFetchJob::isIncremental() const
+{
+    return d->incremental;
+}
+
 void EventFetchJob::start()
 {
+    d->incremental = d->eventId.isEmpty() && (!d->syncToken.isEmpty() || d->updatedTimestamp > 0);
     QUrl url;
     if (d->eventId.isEmpty()) {
         url = CalendarService::fetchEventsUrl(d->calendarId);
@@ -190,10 +197,11 @@ void EventFetchJob::start()
 
 bool EventFetchJob::handleError(int errorCode, const QByteArray &rawData)
 {
-    if (errorCode == KGAPI2::Gone) {
+    if (errorCode == KGAPI2::Gone && d->incremental) {
         // Full sync required by server, redo request with no updatedMin and no syncToken
         d->updatedTimestamp = 0;
         d->syncToken.clear();
+        FetchJob::aboutToStart();
         start();
         return true;
     }
@@ -214,7 +222,9 @@ ObjectsList EventFetchJob::handleReplyWithItems(const QNetworkReply *reply, cons
         } else {
             items << CalendarService::JSONToEvent(rawData).dynamicCast<Object>();
         }
-        d->syncToken = feedData.syncToken;
+        if (!feedData.nextPageUrl.isValid()) {
+            d->syncToken = feedData.syncToken;
+        }
     } else {
         setError(KGAPI2::InvalidResponse);
         setErrorString(tr("Invalid response content type"));

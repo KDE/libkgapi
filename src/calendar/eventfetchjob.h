@@ -229,6 +229,13 @@ public:
      */
     [[nodiscard]] QString syncToken() const;
 
+    /**
+     * Returns whether the completed event list contains incremental changes.
+     * A full fetch after an expired sync token returns false even if Google
+     * supplies a new token for the next sync.
+     */
+    [[nodiscard]] bool isIncremental() const;
+
 protected:
     /**
      * @brief KGAPI2::Job::start implementation
