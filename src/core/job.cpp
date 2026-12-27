@@ -160,7 +160,8 @@ void Job::Private::_k_replyReceived(QNetworkReply *reply)
         }
     }
 
-    if (replyCode == 0 && reply->error() != QNetworkReply::NoError) {
+    // A transfer can fail after the server has already sent a successful status.
+    if (reply->error() != QNetworkReply::NoError && (replyCode == 0 || (replyCode >= 200 && replyCode < 300))) {
         q->setError(NetworkError);
         q->setErrorString(reply->errorString());
         q->emitFinished();
