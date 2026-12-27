@@ -109,6 +109,30 @@ private Q_SLOTS:
         QCOMPARE(job->items().size(), expired ? 1 : 2);
     }
 
+    void testGoogleMeet()
+    {
+        const auto event = CalendarService::JSONToEvent(
+            "{\"kind\":\"calendar#event\",\"conferenceData\":{\"entryPoints\":["
+            "{\"entryPointType\":\"phone\",\"uri\":\"tel:+123\"},"
+            "{\"entryPointType\":\"video\",\"uri\":\"https://meet.google.com/abc-defg-hij\"}]}}");
+        QVERIFY(event);
+        QCOMPARE(event->url(), QUrl(QStringLiteral("https://meet.google.com/abc-defg-hij")));
+        QCOMPARE(event->hangoutLink(), event->url().toString());
+        QCOMPARE(event->conferences().size(), 1);
+        QCOMPARE(event->conferences().constFirst().uri(), event->url());
+
+        const auto direct = CalendarService::JSONToEvent(
+            "{\"kind\":\"calendar#event\",\"hangoutLink\":\"https://meet.google.com/abc-defg-hij\"}");
+        QVERIFY(direct);
+        QCOMPARE(direct->url(), event->url());
+
+        const auto other = CalendarService::JSONToEvent(
+            "{\"kind\":\"calendar#event\",\"hangoutLink\":\"https://meet.google.com@example.org/\"}");
+        QVERIFY(other);
+        QVERIFY(other->url().isEmpty());
+        QVERIFY(other->conferences().isEmpty());
+    }
+
     void testCalendarTimeZone()
     {
         FeedData feed;
