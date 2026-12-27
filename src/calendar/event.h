@@ -14,6 +14,7 @@
 
 #include <KCalendarCore/Event>
 
+#include <QJsonObject>
 #include <QScopedPointer>
 
 namespace KGAPI2
@@ -126,6 +127,10 @@ public:
      * @brief Sets the type of the event.
      */
     void setEventType(EventType eventType);
+
+    /** Google's immutable birthday type, contact reference and custom label. */
+    [[nodiscard]] QJsonObject birthdayProperties() const;
+    void setBirthdayProperties(const QJsonObject &properties);
 
 private:
     class Private;

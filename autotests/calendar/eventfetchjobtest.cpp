@@ -211,11 +211,31 @@ private Q_SLOTS:
     {
         const auto event = CalendarService::JSONToEvent(
             "{\"kind\":\"calendar#event\",\"id\":\"anniversary\",\"eventType\":\"birthday\","
-            "\"birthdayProperties\":{\"type\":\"anniversary\"},"
+            "\"birthdayProperties\":{\"type\":\"anniversary\",\"contact\":\"people/c123\"},"
+            "\"recurrence\":[\"RRULE:FREQ=YEARLY\"],"
             "\"start\":{\"date\":\"2026-04-20\"},\"end\":{\"date\":\"2026-04-21\"}}");
         QVERIFY(event);
         QCOMPARE(event->eventType(), Event::EventType::Birthday);
         QCOMPARE(CalendarService::eventTypeToString(event->eventType()), QStringLiteral("birthday"));
+        QVERIFY(event->recurs());
+        const KCalendarCore::Event stored(*event);
+        const auto copy = EventPtr::create(stored);
+        QCOMPARE(copy->birthdayProperties().value(QStringLiteral("type")).toString(), QStringLiteral("anniversary"));
+        QCOMPARE(copy->birthdayProperties().value(QStringLiteral("contact")).toString(), QStringLiteral("people/c123"));
+        const auto patch = QJsonDocument::fromJson(CalendarService::eventToJSON(copy)).object();
+        QCOMPARE(patch.keys(), QStringList({QStringLiteral("reminders"), QStringLiteral("summary")}));
+    }
+
+    void testStandaloneBirthday()
+    {
+        const auto event = CalendarService::JSONToEvent(
+            "{\"kind\":\"calendar#event\",\"eventType\":\"birthday\",\"birthdayProperties\":{\"type\":\"birthday\"},"
+            "\"start\":{\"date\":\"2026-04-20\"},\"end\":{\"date\":\"2026-04-21\"}}");
+        QVERIFY(event);
+        const auto patch = QJsonDocument::fromJson(CalendarService::eventToJSON(event)).object();
+        QVERIFY(patch.contains(QStringLiteral("start")));
+        QVERIFY(patch.contains(QStringLiteral("end")));
+        QVERIFY(!patch.contains(QStringLiteral("birthdayProperties")));
     }
 
     void testFetchSingle()

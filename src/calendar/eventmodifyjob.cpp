@@ -12,6 +12,7 @@
 #include "private/queuehelper_p.h"
 #include "utils.h"
 
+#include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
@@ -68,6 +69,18 @@ void EventModifyJob::start()
     const QByteArray rawData = CalendarService::eventToJSON(event);
 
     enqueueRequest(request, rawData, QStringLiteral("application/json"));
+}
+
+void EventModifyJob::dispatchRequest(QNetworkAccessManager *accessManager, const QNetworkRequest &request, const QByteArray &data, const QString &contentType)
+{
+    if (d->events.current()->eventType() != Event::EventType::Birthday) {
+        ModifyJob::dispatchRequest(accessManager, request, data, contentType);
+        return;
+    }
+    QNetworkRequest patch(request);
+    patch.setHeader(QNetworkRequest::ContentTypeHeader, contentType);
+    patch.setRawHeader("If-Match", "*");
+    accessManager->sendCustomRequest(patch, "PATCH", data);
 }
 
 ObjectsList EventModifyJob::handleReplyWithItems(const QNetworkReply *reply, const QByteArray &rawData)
