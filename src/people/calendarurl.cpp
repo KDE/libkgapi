@@ -20,6 +20,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class CalendarUrl::Private : public QSharedData
 {
 public:
@@ -104,11 +106,11 @@ CalendarUrl CalendarUrl::fromJSON(const QJsonObject &obj)
     CalendarUrl calendarUrl;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         calendarUrl.d->metadata = FieldMetadata::fromJSON(metadata);
-        calendarUrl.d->url = obj.value(QStringLiteral("url")).toString();
-        calendarUrl.d->type = obj.value(QStringLiteral("type")).toString();
-        calendarUrl.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        calendarUrl.d->url = obj.value("url"_L1).toString();
+        calendarUrl.d->type = obj.value("type"_L1).toString();
+        calendarUrl.d->formattedType = obj.value("formattedType"_L1).toString();
     }
 
     return calendarUrl;

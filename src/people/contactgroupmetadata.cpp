@@ -20,6 +20,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class ContactGroupMetadata::Private : public QSharedData
 {
 public:
@@ -79,8 +81,8 @@ ContactGroupMetadata ContactGroupMetadata::fromJSON(const QJsonObject &obj)
     ContactGroupMetadata contactGroupMetadata;
 
     if (!obj.isEmpty()) {
-        contactGroupMetadata.d->updateTime = obj.value(QStringLiteral("updateTime")).toVariant().toDateTime();
-        contactGroupMetadata.d->deleted = obj.value(QStringLiteral("deleted")).toBool();
+        contactGroupMetadata.d->updateTime = obj.value("updateTime"_L1).toVariant().toDateTime();
+        contactGroupMetadata.d->deleted = obj.value("deleted"_L1).toBool();
     }
 
     return contactGroupMetadata;

@@ -19,6 +19,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Address::Private : public QSharedData
 {
 public:
@@ -185,17 +187,17 @@ Address Address::fromJSON(const QJsonObject &obj)
     Address address;
 
     if(!obj.isEmpty()) {
-        address.setMetadata(FieldMetadata::fromJSON(obj.value(QStringLiteral("metadata")).toObject()));
-        address.setFormattedValue(obj.value(QStringLiteral("formattedValue")).toString());
-        address.setType(obj.value(QStringLiteral("type")).toString());
-        address.setPoBox(obj.value(QStringLiteral("poBox")).toString());
-        address.setStreetAddress(obj.value(QStringLiteral("streetAddress")).toString());
-        address.setExtendedAddress(obj.value(QStringLiteral("extendedAddress")).toString());
-        address.setCity(obj.value(QStringLiteral("city")).toString());
-        address.setRegion(obj.value(QStringLiteral("region")).toString());
-        address.setPostalCode(obj.value(QStringLiteral("postalCode")).toString());
-        address.setCountry(obj.value(QStringLiteral("country")).toString());
-        address.setCountryCode(obj.value(QStringLiteral("countryCode")).toString());
+        address.setMetadata(FieldMetadata::fromJSON(obj.value("metadata"_L1).toObject()));
+        address.setFormattedValue(obj.value("formattedValue"_L1).toString());
+        address.setType(obj.value("type"_L1).toString());
+        address.setPoBox(obj.value("poBox"_L1).toString());
+        address.setStreetAddress(obj.value("streetAddress"_L1).toString());
+        address.setExtendedAddress(obj.value("extendedAddress"_L1).toString());
+        address.setCity(obj.value("city"_L1).toString());
+        address.setRegion(obj.value("region"_L1).toString());
+        address.setPostalCode(obj.value("postalCode"_L1).toString());
+        address.setCountry(obj.value("country"_L1).toString());
+        address.setCountryCode(obj.value("countryCode"_L1).toString());
     }
 
     return address;
@@ -277,9 +279,9 @@ KContacts::Address Address::toKContactsAddress() const
     convertedAddress.setStreet(streetAddress());
 
     const auto addressType = type();
-    if (addressType.compare(QStringLiteral("home"), Qt::CaseInsensitive) == 0) {
+    if (addressType.compare("home"_L1, Qt::CaseInsensitive) == 0) {
         convertedAddress.setType(KContacts::Address::Home);
-    } else if (addressType.compare(QStringLiteral("work"), Qt::CaseInsensitive) == 0) {
+    } else if (addressType.compare("work"_L1, Qt::CaseInsensitive) == 0) {
         convertedAddress.setType(KContacts::Address::Work);
     }
 

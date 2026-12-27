@@ -19,6 +19,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class GroupClientData::Private : public QSharedData
 {
 public:
@@ -88,8 +90,8 @@ GroupClientData GroupClientData::fromJSON(const QJsonObject &obj)
     GroupClientData groupClientData;
 
     if (!obj.isEmpty()) {
-        groupClientData.setKey(obj.value(QStringLiteral("key")).toString());
-        groupClientData.setValue(obj.value(QStringLiteral("value")).toString());
+        groupClientData.setKey(obj.value("key"_L1).toString());
+        groupClientData.setValue(obj.value("value"_L1).toString());
     }
 
     return groupClientData;

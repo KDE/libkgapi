@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Relation::Private : public QSharedData
 {
 public:
@@ -105,11 +107,11 @@ Relation Relation::fromJSON(const QJsonObject &obj)
     Relation relation;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         relation.d->metadata = FieldMetadata::fromJSON(metadata);
-        relation.d->person = obj.value(QStringLiteral("person")).toString();
-        relation.d->type = obj.value(QStringLiteral("type")).toString();
-        relation.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        relation.d->person = obj.value("person"_L1).toString();
+        relation.d->type = obj.value("type"_L1).toString();
+        relation.d->formattedType = obj.value("formattedType"_L1).toString();
     }
 
     return relation;

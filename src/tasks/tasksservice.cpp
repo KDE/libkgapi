@@ -19,6 +19,7 @@ namespace KGAPI2
 
 namespace TasksService
 {
+using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
@@ -89,7 +90,7 @@ ObjectsList parseJSONFeed(const QByteArray &jsonFeed, FeedData &feedData)
         list = Private::parseTasksJSONFeed(feed.value(ItemsAttr).toList());
 
         if (feed.contains(NextPageTokenAttr)) {
-            QString taskListId = feedData.requestUrl.toString().remove(QStringLiteral("https://www.googleapis.com/tasks/v1/lists/"));
+            QString taskListId = feedData.requestUrl.toString().remove("https://www.googleapis.com/tasks/v1/lists/"_L1);
             taskListId = taskListId.left(taskListId.indexOf(QLatin1Char('/')));
 
             feedData.nextPageUrl = fetchAllTasksUrl(taskListId);

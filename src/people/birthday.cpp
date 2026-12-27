@@ -20,6 +20,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Birthday::Private : public QSharedData
 {
 public:
@@ -99,13 +101,13 @@ Birthday Birthday::fromJSON(const QJsonObject &obj)
     Birthday birthday;
 
     if(!obj.isEmpty()) {
-        const auto jsonMetadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto jsonMetadata = obj.value("metadata"_L1).toObject();
         birthday.setMetadata(FieldMetadata::fromJSON(jsonMetadata));
 
-        const auto jsonDate = obj.value(QStringLiteral("date")).toObject();
-        const auto year = jsonDate.value(QStringLiteral("year")).toInt();
-        const auto month = jsonDate.value(QStringLiteral("month")).toInt();
-        const auto day = jsonDate.value(QStringLiteral("day")).toInt();
+        const auto jsonDate = obj.value("date"_L1).toObject();
+        const auto year = jsonDate.value("year"_L1).toInt();
+        const auto month = jsonDate.value("month"_L1).toInt();
+        const auto day = jsonDate.value("day"_L1).toInt();
         QDate date(year, month, day);
         birthday.setDate(date);
     }

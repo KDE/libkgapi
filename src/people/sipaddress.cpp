@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class SipAddress::Private : public QSharedData
 {
 public:
@@ -105,11 +107,11 @@ SipAddress SipAddress::fromJSON(const QJsonObject &obj)
     SipAddress sipAddress;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         sipAddress.d->metadata = FieldMetadata::fromJSON(metadata);
-        sipAddress.d->value = obj.value(QStringLiteral("value")).toString();
-        sipAddress.d->type = obj.value(QStringLiteral("type")).toString();
-        sipAddress.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        sipAddress.d->value = obj.value("value"_L1).toString();
+        sipAddress.d->type = obj.value("type"_L1).toString();
+        sipAddress.d->formattedType = obj.value("formattedType"_L1).toString();
     }
     return sipAddress;
 }

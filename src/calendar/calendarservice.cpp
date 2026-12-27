@@ -34,6 +34,7 @@ namespace KGAPI2
 
 namespace CalendarService
 {
+using namespace Qt::Literals::StringLiterals;
 
 namespace Private
 {
@@ -665,10 +666,10 @@ QByteArray eventToJSON(const EventPtr &event, EventSerializeFlags flags)
     const auto rRules = event->recurrence()->rRules();
     recurrence.reserve(rRules.size() + rRules.size() + 2);
     for (KCalendarCore::RecurrenceRule *rRule : rRules) {
-        recurrence.push_back(format.toString(rRule).remove(QStringLiteral("\r\n")));
+        recurrence.push_back(format.toString(rRule).remove("\r\n"_L1));
     }
     for (KCalendarCore::RecurrenceRule *rRule : exRules) {
-        recurrence.push_back(format.toString(rRule).remove(QStringLiteral("\r\n")));
+        recurrence.push_back(format.toString(rRule).remove("\r\n"_L1));
     }
 
     QStringList dates;
@@ -796,7 +797,7 @@ ObjectsList parseEventJSONFeed(const QByteArray &jsonFeed, FeedData &feedData)
     QString timezone;
     if (data.value(kindParam) == eventsKind) {
         if (data.contains(nextPageTokenParam)) {
-            QString calendarId = feedData.requestUrl.toString().remove(QStringLiteral("https://www.googleapis.com/calendar/v3/calendars/"));
+            QString calendarId = feedData.requestUrl.toString().remove("https://www.googleapis.com/calendar/v3/calendars/"_L1);
             calendarId = calendarId.left(calendarId.indexOf(QLatin1Char('/')));
             feedData.nextPageUrl = feedData.requestUrl;
             // replace the old pageToken with a new one

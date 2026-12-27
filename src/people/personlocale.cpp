@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class PersonLocale::Private : public QSharedData
 {
 public:
@@ -90,9 +92,9 @@ PersonLocale PersonLocale::fromJSON(const QJsonObject &obj)
     PersonLocale locale;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         locale.setMetadata(FieldMetadata::fromJSON(metadata));
-        locale.setValue(obj.value(QStringLiteral("value")).toString());
+        locale.setValue(obj.value("value"_L1).toString());
     }
 
     return locale;

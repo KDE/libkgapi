@@ -19,6 +19,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 
 namespace PeopleService
 {
@@ -33,8 +35,8 @@ enum FetchType {
 
 static const QUrl GoogleApisUrl(QStringLiteral("https://people.googleapis.com"));
 static const auto PeopleV1Path = QStringLiteral("/v1/");
-static const auto PeopleBasePath = QString(PeopleV1Path % QStringLiteral("people"));
-static const auto ContactGroupsBasePath = QString(PeopleV1Path % QStringLiteral("contactGroups"));
+static const auto PeopleBasePath = QString(PeopleV1Path % "people"_L1);
+static const auto ContactGroupsBasePath = QString(PeopleV1Path % "contactGroups"_L1);
 
 static const auto AllPersonFields = QStringLiteral("addresses,"
                                                    "ageRanges,"
@@ -104,7 +106,7 @@ static const auto AllRecentlyCreatedAvailableGroupFields = QStringLiteral("clien
 
 void writeNextPageDataQuery(FetchType fetchType, FeedData &feedData, const QJsonObject &replyRootObject, const QString &syncToken = {})
 {
-    if(!replyRootObject.contains(QStringLiteral("nextPageToken"))) {
+    if(!replyRootObject.contains("nextPageToken"_L1)) {
         return;
     }
 
@@ -119,7 +121,7 @@ void writeNextPageDataQuery(FetchType fetchType, FeedData &feedData, const QJson
     }
 
     QUrlQuery query(url);
-    query.addQueryItem(QStringLiteral("pageToken"), replyRootObject.value(QStringLiteral("nextPageToken")).toString());
+    query.addQueryItem(QStringLiteral("pageToken"), replyRootObject.value("nextPageToken"_L1).toString());
 
     url.setQuery(query);
     feedData.nextPageUrl = url;
@@ -147,9 +149,9 @@ ObjectPtr JSONToPerson(const QByteArray &jsonData)
     QJsonDocument document = QJsonDocument::fromJson(jsonData);
     if(document.isObject()) {
         const auto objectifiedDocument = document.object();
-        const auto resourceName = objectifiedDocument.value(QStringLiteral("resourceName")).toString();
+        const auto resourceName = objectifiedDocument.value("resourceName"_L1).toString();
 
-        return resourceName.startsWith(QStringLiteral("people")) ? People::Person::fromJSON(objectifiedDocument) : People::PersonPtr();
+        return resourceName.startsWith("people"_L1) ? People::Person::fromJSON(objectifiedDocument) : People::PersonPtr();
     }
 
     return People::PersonPtr();
@@ -158,7 +160,7 @@ ObjectPtr JSONToPerson(const QByteArray &jsonData)
 QUrl fetchAllContactsUrl(const QString &syncToken)
 {
     QUrl url(Private::GoogleApisUrl);
-    const QString path = Private::PeopleBasePath % QStringLiteral("/me/connections");
+    const QString path = Private::PeopleBasePath % "/me/connections"_L1;
     url.setPath(path);
 
     QUrlQuery query(url);
@@ -190,7 +192,7 @@ QUrl fetchContactUrl(const QString &resourceName)
 QUrl createContactUrl()
 {
     QUrl url(Private::GoogleApisUrl);
-    const QString path = Private::PeopleBasePath % QStringLiteral(":createContact");
+    const QString path = Private::PeopleBasePath % ":createContact"_L1;
     url.setPath(path);
     return url;
 }
@@ -198,7 +200,7 @@ QUrl createContactUrl()
 QUrl updateContactUrl(const QString &resourceName, const QString &personFields)
 {
     QUrl url(Private::GoogleApisUrl);
-    url.setPath(Private::PeopleV1Path % resourceName % QStringLiteral(":updateContact"));
+    url.setPath(Private::PeopleV1Path % resourceName % ":updateContact"_L1);
 
     QUrlQuery query(url);
     query.addQueryItem(QStringLiteral("updatePersonFields"), personFields);
@@ -210,7 +212,7 @@ QUrl updateContactUrl(const QString &resourceName, const QString &personFields)
 QUrl deleteContactUrl(const QString &resourceName)
 {
     QUrl url(Private::GoogleApisUrl);
-    url.setPath(Private::PeopleV1Path % resourceName % QStringLiteral(":deleteContact"));
+    url.setPath(Private::PeopleV1Path % resourceName % ":deleteContact"_L1);
     return url;
 }
 
@@ -272,14 +274,14 @@ QUrl deleteContactGroupUrl(const QString &resourceName, const bool deleteContact
 QUrl updateContactPhotoUrl(const QString &resourceName)
 {
     QUrl url(Private::GoogleApisUrl);
-    url.setPath(Private::PeopleV1Path % resourceName % QStringLiteral(":updateContactPhoto"));
+    url.setPath(Private::PeopleV1Path % resourceName % ":updateContactPhoto"_L1);
     return url;
 }
 
 QUrl deleteContactPhotoUrl(const QString &resourceName, const QString &personFields)
 {
     QUrl url(Private::GoogleApisUrl);
-    url.setPath(Private::PeopleV1Path % resourceName % QStringLiteral(":deleteContactPhoto"));
+    url.setPath(Private::PeopleV1Path % resourceName % ":deleteContactPhoto"_L1);
 
     QUrlQuery query(url);
     query.addQueryItem(QStringLiteral("personFields"), personFields);
@@ -299,15 +301,15 @@ ObjectsList parseConnectionsJSONFeed(FeedData &feedData, const QByteArray &jsonF
     ObjectsList output;
 
     const auto rootObject = document.object();
-    const auto connections = rootObject.value(QStringLiteral("connections")).toArray();
+    const auto connections = rootObject.value("connections"_L1).toArray();
     for(const auto &connection : connections) {
         output.append(People::Person::fromJSON(connection.toObject()));
     }
 
-    feedData.totalResults = rootObject.value(QStringLiteral("totalItems")).toInt();
+    feedData.totalResults = rootObject.value("totalItems"_L1).toInt();
 
     Private::writeNextPageDataQuery(Private::PersonFetch, feedData, rootObject, syncToken);
-    feedData.syncToken = rootObject.value(QStringLiteral("nextSyncToken")).toString();
+    feedData.syncToken = rootObject.value("nextSyncToken"_L1).toString();
 
     return output;
 }
@@ -324,12 +326,12 @@ ObjectsList parseContactGroupsJSONFeed(FeedData &feedData, const QByteArray &jso
     ObjectsList output;
 
     const auto rootObject = document.object();
-    const auto contactGroups = rootObject.value(QStringLiteral("contactGroups")).toArray();
+    const auto contactGroups = rootObject.value("contactGroups"_L1).toArray();
     for(const auto &contactGroup : contactGroups) {
         output.append(People::ContactGroup::fromJSON(contactGroup.toObject()));
     }
 
-    feedData.totalResults = rootObject.value(QStringLiteral("totalItems")).toInt();
+    feedData.totalResults = rootObject.value("totalItems"_L1).toInt();
 
     Private::writeNextPageDataQuery(Private::ContactGroupFetch, feedData, rootObject);
 

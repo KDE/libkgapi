@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class FileAs::Private : public QSharedData
 {
 public:
@@ -90,9 +92,9 @@ FileAs FileAs::fromJSON(const QJsonObject &obj)
     FileAs fileAs;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         fileAs.setMetadata(FieldMetadata::fromJSON(metadata));
-        fileAs.setValue(obj.value(QStringLiteral("value")).toString());
+        fileAs.setValue(obj.value("value"_L1).toString());
     }
 
     return fileAs;

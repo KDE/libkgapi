@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Interest::Private : public QSharedData
 {
 public:
@@ -90,9 +92,9 @@ Interest Interest::fromJSON(const QJsonObject &obj)
     Interest interest;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         interest.setMetadata(FieldMetadata::fromJSON(metadata));
-        interest.setValue(obj.value(QStringLiteral("value")).toString());
+        interest.setValue(obj.value("value"_L1).toString());
     }
 
     return interest;

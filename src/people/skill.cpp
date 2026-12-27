@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Skill::Private : public QSharedData
 {
 public:
@@ -90,9 +92,9 @@ Skill Skill::fromJSON(const QJsonObject &obj)
     Skill skill;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         skill.setMetadata(FieldMetadata::fromJSON(metadata));
-        skill.setValue(obj.value(QStringLiteral("value")).toString());
+        skill.setValue(obj.value("value"_L1).toString());
     }
 
     return skill;

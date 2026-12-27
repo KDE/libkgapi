@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class ClientData::Private : public QSharedData
 {
 public:
@@ -100,10 +102,10 @@ ClientData ClientData::fromJSON(const QJsonObject &obj)
     ClientData clientData;
 
     if (!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         clientData.setMetadata(FieldMetadata::fromJSON(metadata));
-        clientData.setKey(obj.value(QStringLiteral("key")).toString());
-        clientData.setValue(obj.value(QStringLiteral("value")).toString());
+        clientData.setKey(obj.value("key"_L1).toString());
+        clientData.setValue(obj.value("value"_L1).toString());
     }
 
     return clientData;

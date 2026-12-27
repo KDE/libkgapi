@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Occupation::Private : public QSharedData
 {
 public:
@@ -90,9 +92,9 @@ Occupation Occupation::fromJSON(const QJsonObject &obj)
     Occupation occupation;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         occupation.setMetadata(FieldMetadata::fromJSON(metadata));
-        occupation.setValue(obj.value(QStringLiteral("value")).toString());
+        occupation.setValue(obj.value("value"_L1).toString());
     }
 
     return occupation;

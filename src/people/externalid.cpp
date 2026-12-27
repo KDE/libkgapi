@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class ExternalId::Private : public QSharedData
 {
 public:
@@ -105,11 +107,11 @@ ExternalId ExternalId::fromJSON(const QJsonObject &obj)
     ExternalId externalId;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         externalId.d->metadata = FieldMetadata::fromJSON(metadata);
-        externalId.d->value = obj.value(QStringLiteral("value")).toString();
-        externalId.d->type = obj.value(QStringLiteral("type")).toString();
-        externalId.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        externalId.d->value = obj.value("value"_L1).toString();
+        externalId.d->type = obj.value("type"_L1).toString();
+        externalId.d->formattedType = obj.value("formattedType"_L1).toString();
     }
 
     return externalId;

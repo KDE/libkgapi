@@ -19,6 +19,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class AgeRangeType::Private : public QSharedData
 {
 public:
@@ -88,7 +90,7 @@ AgeRangeType AgeRangeType::fromJSON(const QJsonObject &obj)
     AgeRangeType ageRangeType;
 
     if(!obj.isEmpty()) {
-        const auto val = obj.value(QStringLiteral("ageRange")).toString();
+        const auto val = obj.value("ageRange"_L1).toString();
 
         if (val == QLatin1StringView("LESS_THAN_EIGHTEEN")) {
             ageRangeType.setAgeRange(AgeRange::LESS_THAN_EIGHTEEN);
@@ -133,7 +135,7 @@ QList<AgeRangeType> AgeRangeType::fromJSONArray(const QJsonArray &data)
     for(const auto &ageRangeObj : data) {
         if(ageRangeObj.isObject()) {
             const auto objectifiedAgeRange = ageRangeObj.toObject();
-            if(objectifiedAgeRange.contains(QStringLiteral("ageRange"))) {
+            if(objectifiedAgeRange.contains("ageRange"_L1)) {
                 ageRanges.append(fromJSON(objectifiedAgeRange));
             }
         }

@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Organization::Private : public QSharedData
 {
 public:
@@ -243,36 +245,36 @@ Organization Organization::fromJSON(const QJsonObject &obj)
     Organization organization;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         organization.d->metadata = FieldMetadata::fromJSON(metadata);
-        organization.d->type = obj.value(QStringLiteral("type")).toString();
-        organization.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        organization.d->type = obj.value("type"_L1).toString();
+        organization.d->formattedType = obj.value("formattedType"_L1).toString();
 
-        const auto jsonStartDate = obj.value(QStringLiteral("startDate")).toObject();
-        const auto startYear = jsonStartDate.value(QStringLiteral("year")).toInt();
-        const auto startMonth = jsonStartDate.value(QStringLiteral("month")).toInt();
-        const auto startDay = jsonStartDate.value(QStringLiteral("day")).toInt();
+        const auto jsonStartDate = obj.value("startDate"_L1).toObject();
+        const auto startYear = jsonStartDate.value("year"_L1).toInt();
+        const auto startMonth = jsonStartDate.value("month"_L1).toInt();
+        const auto startDay = jsonStartDate.value("day"_L1).toInt();
         organization.d->startDate = QDate(startYear, startMonth, startDay);
 
-        const auto jsonEndDate = obj.value(QStringLiteral("endDate")).toObject();
-        const auto endYear = jsonEndDate.value(QStringLiteral("year")).toInt();
-        const auto endMonth = jsonEndDate.value(QStringLiteral("month")).toInt();
-        const auto endDay = jsonEndDate.value(QStringLiteral("day")).toInt();
+        const auto jsonEndDate = obj.value("endDate"_L1).toObject();
+        const auto endYear = jsonEndDate.value("year"_L1).toInt();
+        const auto endMonth = jsonEndDate.value("month"_L1).toInt();
+        const auto endDay = jsonEndDate.value("day"_L1).toInt();
         organization.d->endDate = QDate(endYear, endMonth, endDay);
 
-        organization.d->current = obj.value(QStringLiteral("current")).toBool();
-        organization.d->hasSetCurrent = obj.contains(QStringLiteral("current"));
-        organization.d->name = obj.value(QStringLiteral("name")).toString();
-        organization.d->phoneticName = obj.value(QStringLiteral("phoneticName")).toString();
-        organization.d->department = obj.value(QStringLiteral("department")).toString();
-        organization.d->title = obj.value(QStringLiteral("title")).toString();
-        organization.d->jobDescription = obj.value(QStringLiteral("jobDescription")).toString();
-        organization.d->symbol = obj.value(QStringLiteral("symbol")).toString();
-        organization.d->domain = obj.value(QStringLiteral("domain")).toString();
-        organization.d->location = obj.value(QStringLiteral("location")).toString();
-        organization.d->costCenter = obj.value(QStringLiteral("costCenter")).toString();
-        organization.d->fullTimeEquivalentMillipercent = obj.value(QStringLiteral("fullTimeEquivalentMillipercent")).toInt();
-        organization.d->hasSetFullTimeEquivalentMillipercent = obj.contains(QStringLiteral("fullTimeEquivalentMillipercent"));
+        organization.d->current = obj.value("current"_L1).toBool();
+        organization.d->hasSetCurrent = obj.contains("current"_L1);
+        organization.d->name = obj.value("name"_L1).toString();
+        organization.d->phoneticName = obj.value("phoneticName"_L1).toString();
+        organization.d->department = obj.value("department"_L1).toString();
+        organization.d->title = obj.value("title"_L1).toString();
+        organization.d->jobDescription = obj.value("jobDescription"_L1).toString();
+        organization.d->symbol = obj.value("symbol"_L1).toString();
+        organization.d->domain = obj.value("domain"_L1).toString();
+        organization.d->location = obj.value("location"_L1).toString();
+        organization.d->costCenter = obj.value("costCenter"_L1).toString();
+        organization.d->fullTimeEquivalentMillipercent = obj.value("fullTimeEquivalentMillipercent"_L1).toInt();
+        organization.d->hasSetFullTimeEquivalentMillipercent = obj.contains("fullTimeEquivalentMillipercent"_L1);
     }
 
     return organization;

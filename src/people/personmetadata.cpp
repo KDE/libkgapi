@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class PersonMetadata::Private : public QSharedData
 {
 public:
@@ -116,19 +118,19 @@ PersonMetadata PersonMetadata::fromJSON(const QJsonObject &obj)
     PersonMetadata personMetadata;
 
     if(!obj.isEmpty()) {
-        for(const auto &jsonSource : obj.value(QStringLiteral("sources")).toArray()) {
+        for(const auto &jsonSource : obj.value("sources"_L1).toArray()) {
             personMetadata.d->sources.append(Source::fromJSON(jsonSource.toObject()));
         }
 
-        for(const auto &jsonPrevResName : obj.value(QStringLiteral("previousResourceNames")).toArray()) {
+        for(const auto &jsonPrevResName : obj.value("previousResourceNames"_L1).toArray()) {
             personMetadata.d->previousResourceNames.append(jsonPrevResName.toString());
         }
 
-        for(const auto &jsonLinkedPeopleResName : obj.value(QStringLiteral("linkedPeopleResourceNames")).toArray()) {
+        for(const auto &jsonLinkedPeopleResName : obj.value("linkedPeopleResourceNames"_L1).toArray()) {
             personMetadata.d->linkedPeopleResourceNames.append(jsonLinkedPeopleResName.toString());
         }
 
-        personMetadata.d->deleted = obj.value(QStringLiteral("deleted")).toBool();
+        personMetadata.d->deleted = obj.value("deleted"_L1).toBool();
 
         // Don't add objectType here, is deprecated
     }

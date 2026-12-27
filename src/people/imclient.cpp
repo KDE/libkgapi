@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 
 struct ImClientDefinition {
     FieldMetadata metadata;
@@ -145,13 +147,13 @@ ImClient ImClient::fromJSON(const QJsonObject &obj)
 
     ImClientDefinition definition;
 
-    const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+    const auto metadata = obj.value("metadata"_L1).toObject();
     definition.metadata = FieldMetadata::fromJSON(metadata);
-    definition.username = obj.value(QStringLiteral("username")).toString();
-    definition.type = obj.value(QStringLiteral("type")).toString();
-    definition.formattedType = obj.value(QStringLiteral("formattedType")).toString();
-    definition.protocol = obj.value(QStringLiteral("protocol")).toString();
-    definition.formattedProtocol = obj.value(QStringLiteral("formattedProtocol")).toString();
+    definition.username = obj.value("username"_L1).toString();
+    definition.type = obj.value("type"_L1).toString();
+    definition.formattedType = obj.value("formattedType"_L1).toString();
+    definition.protocol = obj.value("protocol"_L1).toString();
+    definition.formattedProtocol = obj.value("formattedProtocol"_L1).toString();
 
     return ImClient(definition);
 }

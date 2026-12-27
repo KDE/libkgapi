@@ -18,6 +18,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class DomainMembership::Private : public QSharedData
 {
 public:
@@ -77,7 +79,7 @@ DomainMembership DomainMembership::fromJSON(const QJsonObject &obj)
     DomainMembership domainMembership;
 
     if(!obj.isEmpty()) {
-        domainMembership.setInViewerDomain(obj.value(QStringLiteral("inViewerDomain")).toBool());
+        domainMembership.setInViewerDomain(obj.value("inViewerDomain"_L1).toBool());
     }
 
     return domainMembership;

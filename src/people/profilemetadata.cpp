@@ -19,6 +19,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class ProfileMetadata::Private : public QSharedData
 {
 public:
@@ -78,7 +80,7 @@ ProfileMetadata ProfileMetadata::fromJSON(const QJsonObject &obj)
     ProfileMetadata profileMetadata;
 
     if(!obj.isEmpty()) {
-        const auto objectTypeEnumString = obj.value(QStringLiteral("objectType"));
+        const auto objectTypeEnumString = obj.value("objectType"_L1);
         if (objectTypeEnumString == QLatin1StringView("PERSON")) {
             profileMetadata.d->objectType = ObjectType::PERSON;
         } else if (objectTypeEnumString == QLatin1StringView("PAGE")) {
@@ -87,15 +89,15 @@ ProfileMetadata ProfileMetadata::fromJSON(const QJsonObject &obj)
             profileMetadata.d->objectType = ObjectType::OBJECT_TYPE_UNSPECIFIED;
         }
 
-        if(obj.value(QStringLiteral("userTypes")).isArray()) {
-            const auto userTypesJsonArray = obj.value(QStringLiteral("userTypes")).toArray();
+        if(obj.value("userTypes"_L1).isArray()) {
+            const auto userTypesJsonArray = obj.value("userTypes"_L1).toArray();
 
             for (const auto &userType : userTypesJsonArray) {
-                if(userType == obj.value(QStringLiteral("GOOGLE_USER"))) {
+                if(userType == obj.value("GOOGLE_USER"_L1)) {
                     profileMetadata.d->userTypes.append(UserTypes::GOOGLE_USER);
-                } else if(userType == obj.value(QStringLiteral("GPLUS_USER"))) {
+                } else if(userType == obj.value("GPLUS_USER"_L1)) {
                     profileMetadata.d->userTypes.append(UserTypes::GPLUS_USER);
-                } else if(userType == obj.value(QStringLiteral("GOOGLE_APPS_USER"))) {
+                } else if(userType == obj.value("GOOGLE_APPS_USER"_L1)) {
                     profileMetadata.d->userTypes.append(UserTypes::GOOGLE_APPS_USER);
                 } else {
                     profileMetadata.d->userTypes.append(UserTypes::USER_TYPE_UNKNOWN);

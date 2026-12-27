@@ -20,6 +20,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 
 class Q_DECL_HIDDEN PersonPhotoDeleteJob::Private
 {
@@ -93,7 +95,7 @@ ObjectsList PersonPhotoDeleteJob::handleReplyWithItems(const QNetworkReply *repl
     const auto json = QJsonDocument::fromJson(rawData);
     if (json.isObject()) {
         const auto jsonObject = json.object();
-        const auto personJson = jsonObject.value(QStringLiteral("person")).toObject();
+        const auto personJson = jsonObject.value("person"_L1).toObject();
         const auto person = Person::fromJSON(personJson);
         items << person;
     }

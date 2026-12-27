@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 
 class Location::Private : public QSharedData
 {
@@ -152,15 +154,15 @@ Location Location::fromJSON(const QJsonObject &obj)
     Location location;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         location.setMetadata(FieldMetadata::fromJSON(metadata));
-        location.setValue(obj.value(QStringLiteral("value")).toString());
-        location.setType(obj.value(QStringLiteral("type")).toString());
-        location.setCurrent(obj.value(QStringLiteral("current")).toBool());
-        location.setBuildingId(obj.value(QStringLiteral("buildingId")).toString());
-        location.setFloor(obj.value(QStringLiteral("floor")).toString());
-        location.setFloorSection(obj.value(QStringLiteral("floorSection")).toString());
-        location.setDeskCode(obj.value(QStringLiteral("deskCode")).toString());
+        location.setValue(obj.value("value"_L1).toString());
+        location.setType(obj.value("type"_L1).toString());
+        location.setCurrent(obj.value("current"_L1).toBool());
+        location.setBuildingId(obj.value("buildingId"_L1).toString());
+        location.setFloor(obj.value("floor"_L1).toString());
+        location.setFloorSection(obj.value("floorSection"_L1).toString());
+        location.setDeskCode(obj.value("deskCode"_L1).toString());
     }
 
     return location;

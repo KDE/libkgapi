@@ -55,6 +55,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Person::Private
 {
 public:
@@ -1216,105 +1218,105 @@ PersonPtr Person::fromJSON(const QJsonObject &obj)
     auto person = new Person;
 
     if (!obj.isEmpty()) {
-        person->d->resourceName = obj.value(QStringLiteral("resourceName")).toString();
-        person->d->etag = obj.value(QStringLiteral("etag")).toString();
+        person->d->resourceName = obj.value("resourceName"_L1).toString();
+        person->d->etag = obj.value("etag"_L1).toString();
 
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         person->d->metadata = PersonMetadata::fromJSON(metadata);
 
-        const auto addresses = obj.value(QStringLiteral("addresses")).toArray();
+        const auto addresses = obj.value("addresses"_L1).toArray();
         person->d->addresses = Address::fromJSONArray(addresses);
 
-        const auto ageRanges = obj.value(QStringLiteral("ageRanges")).toArray();
+        const auto ageRanges = obj.value("ageRanges"_L1).toArray();
         person->d->ageRanges = AgeRangeType::fromJSONArray(ageRanges);
 
-        const auto biographies = obj.value(QStringLiteral("biographies")).toArray();
+        const auto biographies = obj.value("biographies"_L1).toArray();
         person->d->biographies = Biography::fromJSONArray(biographies);
 
-        const auto birthdays = obj.value(QStringLiteral("birthdays")).toArray();
+        const auto birthdays = obj.value("birthdays"_L1).toArray();
         person->d->birthdays = Birthday::fromJSONArray(birthdays);
 
         // Bragging rights are deprecated and return nothing. Pass
 
-        const auto calendarUrls = obj.value(QStringLiteral("calendarUrls")).toArray();
+        const auto calendarUrls = obj.value("calendarUrls"_L1).toArray();
         person->d->calendarUrls = CalendarUrl::fromJSONArray(calendarUrls);
 
-        const auto clientData = obj.value(QStringLiteral("clientData")).toArray();
+        const auto clientData = obj.value("clientData"_L1).toArray();
         person->d->clientData = ClientData::fromJSONArray(clientData);
 
-        const auto coverPhotos = obj.value(QStringLiteral("coverPhotos")).toArray();
+        const auto coverPhotos = obj.value("coverPhotos"_L1).toArray();
         person->d->coverPhotos = CoverPhoto::fromJSONArray(coverPhotos);
 
-        const auto emailAddresses = obj.value(QStringLiteral("emailAddresses")).toArray();
+        const auto emailAddresses = obj.value("emailAddresses"_L1).toArray();
         person->d->emailAddresses = EmailAddress::fromJSONArray(emailAddresses);
 
-        const auto events = obj.value(QStringLiteral("events")).toArray();
+        const auto events = obj.value("events"_L1).toArray();
         person->d->events = Event::fromJSONArray(events);
 
-        const auto externalIds = obj.value(QStringLiteral("externalIds")).toArray();
+        const auto externalIds = obj.value("externalIds"_L1).toArray();
         person->d->externalIds = ExternalId::fromJSONArray(externalIds);
 
-        const auto fileAses = obj.value(QStringLiteral("fileAses")).toArray();
+        const auto fileAses = obj.value("fileAses"_L1).toArray();
         person->d->fileAses = FileAs::fromJSONArray(fileAses);
 
-        const auto genders = obj.value(QStringLiteral("genders")).toArray();
+        const auto genders = obj.value("genders"_L1).toArray();
         person->d->genders = Gender::fromJSONArray(genders);
 
-        const auto imClients = obj.value(QStringLiteral("imClients")).toArray();
+        const auto imClients = obj.value("imClients"_L1).toArray();
         person->d->imClients = ImClient::fromJSONArray(imClients);
 
-        const auto interests = obj.value(QStringLiteral("interests")).toArray();
+        const auto interests = obj.value("interests"_L1).toArray();
         person->d->interests = Interest::fromJSONArray(interests);
 
-        const auto locales = obj.value(QStringLiteral("locales")).toArray();
+        const auto locales = obj.value("locales"_L1).toArray();
         person->d->locales = PersonLocale::fromJSONArray(locales);
 
-        const auto locations = obj.value(QStringLiteral("locations")).toArray();
+        const auto locations = obj.value("locations"_L1).toArray();
         person->d->locations = Location::fromJSONArray(locations);
 
-        const auto memberships = obj.value(QStringLiteral("memberships")).toArray();
+        const auto memberships = obj.value("memberships"_L1).toArray();
         person->d->memberships = Membership::fromJSONArray(memberships);
 
-        const auto miscKeywords = obj.value(QStringLiteral("miscKeywords")).toArray();
+        const auto miscKeywords = obj.value("miscKeywords"_L1).toArray();
         person->d->miscKeywords = MiscKeyword::fromJSONArray(miscKeywords);
 
-        const auto names = obj.value(QStringLiteral("names")).toArray();
+        const auto names = obj.value("names"_L1).toArray();
         person->d->names = Name::fromJSONArray(names);
 
-        const auto nicknames = obj.value(QStringLiteral("nicknames")).toArray();
+        const auto nicknames = obj.value("nicknames"_L1).toArray();
         person->d->nicknames = Nickname::fromJSONArray(nicknames);
 
-        const auto occupations = obj.value(QStringLiteral("occupations")).toArray();
+        const auto occupations = obj.value("occupations"_L1).toArray();
         person->d->occupations = Occupation::fromJSONArray(occupations);
 
-        const auto organizations = obj.value(QStringLiteral("organizations")).toArray();
+        const auto organizations = obj.value("organizations"_L1).toArray();
         person->d->organizations = Organization::fromJSONArray(organizations);
 
-        const auto phoneNumbers = obj.value(QStringLiteral("phoneNumbers")).toArray();
+        const auto phoneNumbers = obj.value("phoneNumbers"_L1).toArray();
         person->d->phoneNumbers = PhoneNumber::fromJSONArray(phoneNumbers);
 
-        const auto photos = obj.value(QStringLiteral("photos")).toArray();
+        const auto photos = obj.value("photos"_L1).toArray();
         person->d->photos = Photo::fromJSONArray(photos);
 
-        const auto relations = obj.value(QStringLiteral("relations")).toArray();
+        const auto relations = obj.value("relations"_L1).toArray();
         person->d->relations = Relation::fromJSONArray(relations);
 
         // relationshipInterest is deprecated, provides no data
         // relationshipStatus is also deprecated
         // residence is also deprecated
 
-        const auto sipAddresses = obj.value(QStringLiteral("sipAddresses")).toArray();
+        const auto sipAddresses = obj.value("sipAddresses"_L1).toArray();
         person->d->sipAddresses = SipAddress::fromJSONArray(sipAddresses);
 
-        const auto skills = obj.value(QStringLiteral("skills")).toArray();
+        const auto skills = obj.value("skills"_L1).toArray();
         person->d->skills = Skill::fromJSONArray(skills);
 
         // tagline is deprecated, provides no data
 
-        const auto urls = obj.value(QStringLiteral("urls")).toArray();
+        const auto urls = obj.value("urls"_L1).toArray();
         person->d->urls = Url::fromJSONArray(urls);
 
-        const auto userDefined = obj.value(QStringLiteral("userDefined")).toArray();
+        const auto userDefined = obj.value("userDefined"_L1).toArray();
         person->d->userDefined = UserDefined::fromJSONArray(userDefined);
     }
 
@@ -1324,17 +1326,17 @@ PersonPtr Person::fromJSON(const QJsonObject &obj)
 QJsonValue Person::toJSON() const
 {
     QJsonObject returnObject;
-    returnObject.insert(QStringLiteral("resourceName"), d->resourceName);
-    returnObject.insert(QStringLiteral("etag"), d->etag);
+    returnObject.insert("resourceName"_L1, d->resourceName);
+    returnObject.insert("etag"_L1, d->etag);
 
-    returnObject.insert(QStringLiteral("metadata"), d->metadata.toJSON());
+    returnObject.insert("metadata"_L1, d->metadata.toJSON());
 
     QJsonArray addressesArray;
     for (const auto &address : std::as_const(d->addresses)) {
         addressesArray.append(address.toJSON());
     }
     if (!addressesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("addresses"), addressesArray);
+        returnObject.insert("addresses"_L1, addressesArray);
     }
 
     /* Output only field
@@ -1343,7 +1345,7 @@ QJsonValue Person::toJSON() const
         ageRangesArray.append(ageRange.toJSON());
     }
     if (!ageRangesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("ageRanges"), ageRangesArray);
+        returnObject.insert("ageRanges"_L1, ageRangesArray);
     }
     */
 
@@ -1352,7 +1354,7 @@ QJsonValue Person::toJSON() const
         biographiesArray.append(biography.toJSON());
     }
     if (!biographiesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("biographies"), biographiesArray);
+        returnObject.insert("biographies"_L1, biographiesArray);
     }
 
     QJsonArray birthdaysArray;
@@ -1360,7 +1362,7 @@ QJsonValue Person::toJSON() const
         birthdaysArray.append(birthday.toJSON());
     }
     if (!birthdaysArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("birthdays"), birthdaysArray);
+        returnObject.insert("birthdays"_L1, birthdaysArray);
     }
 
     QJsonArray calendarUrlsArray;
@@ -1368,7 +1370,7 @@ QJsonValue Person::toJSON() const
         calendarUrlsArray.append(calendarUrl.toJSON());
     }
     if (!calendarUrlsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("calendarUrls"), calendarUrlsArray);
+        returnObject.insert("calendarUrls"_L1, calendarUrlsArray);
     }
 
     QJsonArray clientDataArray;
@@ -1376,7 +1378,7 @@ QJsonValue Person::toJSON() const
         clientDataArray.append(clientData.toJSON());
     }
     if (!clientDataArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("clientData"), clientDataArray);
+        returnObject.insert("clientData"_L1, clientDataArray);
     }
 
     /* Output only field
@@ -1385,7 +1387,7 @@ QJsonValue Person::toJSON() const
         coverPhotosArray.append(coverPhoto.toJSON());
     }
     if (!coverPhotosArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("coverPhotos"), coverPhotosArray);
+        returnObject.insert("coverPhotos"_L1, coverPhotosArray);
     }
     */
 
@@ -1394,7 +1396,7 @@ QJsonValue Person::toJSON() const
         emailAddressesArray.append(emailAddress.toJSON());
     }
     if (!emailAddressesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("emailAddresses"), emailAddressesArray);
+        returnObject.insert("emailAddresses"_L1, emailAddressesArray);
     }
 
     QJsonArray eventsArray;
@@ -1402,7 +1404,7 @@ QJsonValue Person::toJSON() const
         eventsArray.append(event.toJSON());
     }
     if (!eventsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("events"), eventsArray);
+        returnObject.insert("events"_L1, eventsArray);
     }
 
     QJsonArray externalIdsArray;
@@ -1410,7 +1412,7 @@ QJsonValue Person::toJSON() const
         externalIdsArray.append(externalId.toJSON());
     }
     if (!externalIdsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("externalIds"), externalIdsArray);
+        returnObject.insert("externalIds"_L1, externalIdsArray);
     }
 
     QJsonArray fileAsesArray;
@@ -1418,7 +1420,7 @@ QJsonValue Person::toJSON() const
         fileAsesArray.append(fileAs.toJSON());
     }
     if (!fileAsesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("fileAses"), fileAsesArray);
+        returnObject.insert("fileAses"_L1, fileAsesArray);
     }
 
     QJsonArray gendersArray;
@@ -1426,7 +1428,7 @@ QJsonValue Person::toJSON() const
         gendersArray.append(gender.toJSON());
     }
     if (!gendersArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("genders"), gendersArray);
+        returnObject.insert("genders"_L1, gendersArray);
     }
 
     QJsonArray imClientsArray;
@@ -1434,7 +1436,7 @@ QJsonValue Person::toJSON() const
         imClientsArray.append(imClient.toJSON());
     }
     if (!imClientsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("imClients"), imClientsArray);
+        returnObject.insert("imClients"_L1, imClientsArray);
     }
 
     QJsonArray interestsArray;
@@ -1442,7 +1444,7 @@ QJsonValue Person::toJSON() const
         interestsArray.append(interest.toJSON());
     }
     if (!interestsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("interests"), interestsArray);
+        returnObject.insert("interests"_L1, interestsArray);
     }
 
     QJsonArray localesArray;
@@ -1450,7 +1452,7 @@ QJsonValue Person::toJSON() const
         localesArray.append(locale.toJSON());
     }
     if (!localesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("locales"), localesArray);
+        returnObject.insert("locales"_L1, localesArray);
     }
 
     QJsonArray locationsArray;
@@ -1458,7 +1460,7 @@ QJsonValue Person::toJSON() const
         locationsArray.append(location.toJSON());
     }
     if (!locationsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("locations"), locationsArray);
+        returnObject.insert("locations"_L1, locationsArray);
     }
 
     QJsonArray membershipsArray;
@@ -1466,7 +1468,7 @@ QJsonValue Person::toJSON() const
         membershipsArray.append(membership.toJSON());
     }
     if (!membershipsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("memberships"), membershipsArray);
+        returnObject.insert("memberships"_L1, membershipsArray);
     }
 
     QJsonArray miscKeywordsArray;
@@ -1474,7 +1476,7 @@ QJsonValue Person::toJSON() const
         miscKeywordsArray.append(miscKeyword.toJSON());
     }
     if (!miscKeywordsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("miscKeywords"), miscKeywordsArray);
+        returnObject.insert("miscKeywords"_L1, miscKeywordsArray);
     }
 
     QJsonArray namesArray;
@@ -1482,7 +1484,7 @@ QJsonValue Person::toJSON() const
         namesArray.append(name.toJSON());
     }
     if (!namesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("names"), namesArray);
+        returnObject.insert("names"_L1, namesArray);
     }
 
     QJsonArray nicknamesArray;
@@ -1490,7 +1492,7 @@ QJsonValue Person::toJSON() const
         nicknamesArray.append(nickname.toJSON());
     }
     if (!nicknamesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("nicknames"), nicknamesArray);
+        returnObject.insert("nicknames"_L1, nicknamesArray);
     }
 
     QJsonArray occupationsArray;
@@ -1498,7 +1500,7 @@ QJsonValue Person::toJSON() const
         occupationsArray.append(occupation.toJSON());
     }
     if (!occupationsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("occupations"), occupationsArray);
+        returnObject.insert("occupations"_L1, occupationsArray);
     }
 
     QJsonArray organizationsArray;
@@ -1506,7 +1508,7 @@ QJsonValue Person::toJSON() const
         organizationsArray.append(organization.toJSON());
     }
     if (!organizationsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("organizations"), organizationsArray);
+        returnObject.insert("organizations"_L1, organizationsArray);
     }
 
     QJsonArray phoneNumbersArray;
@@ -1514,7 +1516,7 @@ QJsonValue Person::toJSON() const
         phoneNumbersArray.append(phoneNumber.toJSON());
     }
     if (!phoneNumbersArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("phoneNumbers"), phoneNumbersArray);
+        returnObject.insert("phoneNumbers"_L1, phoneNumbersArray);
     }
 
     /* Output only field
@@ -1523,7 +1525,7 @@ QJsonValue Person::toJSON() const
         photosArray.append(photo.toJSON());
     }
     if (!photosArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("photos"), photosArray);
+        returnObject.insert("photos"_L1, photosArray);
     }
     */
 
@@ -1532,7 +1534,7 @@ QJsonValue Person::toJSON() const
         relationsArray.append(relation.toJSON());
     }
     if (!relationsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("relations"), relationsArray);
+        returnObject.insert("relations"_L1, relationsArray);
     }
 
     // relationshipInterest is deprecated, provides no data
@@ -1544,7 +1546,7 @@ QJsonValue Person::toJSON() const
         sipAddressesArray.append(sipAddress.toJSON());
     }
     if (!sipAddressesArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("sipAddresses"), sipAddressesArray);
+        returnObject.insert("sipAddresses"_L1, sipAddressesArray);
     }
 
     QJsonArray skillsArray;
@@ -1552,7 +1554,7 @@ QJsonValue Person::toJSON() const
         skillsArray.append(skill.toJSON());
     }
     if (!skillsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("skills"), skillsArray);
+        returnObject.insert("skills"_L1, skillsArray);
     }
 
     QJsonArray urlsArray;
@@ -1560,7 +1562,7 @@ QJsonValue Person::toJSON() const
         urlsArray.append(url.toJSON());
     }
     if (!urlsArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("urls"), urlsArray);
+        returnObject.insert("urls"_L1, urlsArray);
     }
 
     QJsonArray userDefinedArray;
@@ -1568,7 +1570,7 @@ QJsonValue Person::toJSON() const
         userDefinedArray.append(userDefined.toJSON());
     }
     if (!userDefinedArray.isEmpty()) {
-        returnObject.insert(QStringLiteral("userDefined"), userDefinedArray);
+        returnObject.insert("userDefined"_L1, userDefinedArray);
     }
 
     return returnObject;

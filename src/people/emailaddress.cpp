@@ -23,6 +23,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class EmailAddress::Private : public QSharedData
 {
 public:
@@ -118,12 +120,12 @@ EmailAddress EmailAddress::fromJSON(const QJsonObject &obj)
     EmailAddress emailAddress;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         emailAddress.d->metadata = FieldMetadata::fromJSON(metadata);
-        emailAddress.d->value = obj.value(QStringLiteral("value")).toString();
-        emailAddress.d->type = obj.value(QStringLiteral("type")).toString();
-        emailAddress.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
-        emailAddress.d->displayName = obj.value(QStringLiteral("displayName")).toString();
+        emailAddress.d->value = obj.value("value"_L1).toString();
+        emailAddress.d->type = obj.value("type"_L1).toString();
+        emailAddress.d->formattedType = obj.value("formattedType"_L1).toString();
+        emailAddress.d->displayName = obj.value("displayName"_L1).toString();
     }
 
     return emailAddress;
@@ -163,11 +165,11 @@ KContacts::Email EmailAddress::toKContactsEmail() const
 
     const auto emailType = type();
 
-    if (emailType.compare(QStringLiteral("home"), Qt::CaseInsensitive) == 0) {
+    if (emailType.compare("home"_L1, Qt::CaseInsensitive) == 0) {
         convertedEmail.setType(KContacts::Email::Home);
-    } else if (emailType.compare(QStringLiteral("work"), Qt::CaseInsensitive) == 0) {
+    } else if (emailType.compare("work"_L1, Qt::CaseInsensitive) == 0) {
         convertedEmail.setType(KContacts::Email::Work);
-    } else if (emailType.compare(QStringLiteral("other"), Qt::CaseInsensitive) == 0) {
+    } else if (emailType.compare("other"_L1, Qt::CaseInsensitive) == 0) {
         convertedEmail.setType(KContacts::Email::Other);
     }
 

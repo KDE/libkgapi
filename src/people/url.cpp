@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Url::Private : public QSharedData
 {
 public:
@@ -105,11 +107,11 @@ Url Url::fromJSON(const QJsonObject &obj)
     Url url;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         url.d->metadata = FieldMetadata::fromJSON(metadata);
-        url.d->value = obj.value(QStringLiteral("value")).toString();
-        url.d->type = obj.value(QStringLiteral("type")).toString();
-        url.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        url.d->value = obj.value("value"_L1).toString();
+        url.d->type = obj.value("type"_L1).toString();
+        url.d->formattedType = obj.value("formattedType"_L1).toString();
     }
 
     return url;

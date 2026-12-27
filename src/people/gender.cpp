@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Gender::Private : public QSharedData
 {
 public:
@@ -105,11 +107,11 @@ Gender Gender::fromJSON(const QJsonObject &obj)
     Gender gender;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         gender.d->metadata = FieldMetadata::fromJSON(metadata);
-        gender.d->value = obj.value(QStringLiteral("value")).toString();
-        gender.d->formattedValue = obj.value(QStringLiteral("formattedValue")).toString();
-        gender.d->addressMeAs = obj.value(QStringLiteral("addressMeAs")).toString();
+        gender.d->value = obj.value("value"_L1).toString();
+        gender.d->formattedValue = obj.value("formattedValue"_L1).toString();
+        gender.d->addressMeAs = obj.value("addressMeAs"_L1).toString();
     }
 
     return gender;

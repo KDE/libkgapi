@@ -23,6 +23,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Name::Private : public QSharedData
 {
 public:
@@ -216,22 +218,22 @@ Name Name::fromJSON(const QJsonObject &obj)
     Name name;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         name.d->metadata = FieldMetadata::fromJSON(metadata);
-        name.d->displayName = obj.value(QStringLiteral("displayName")).toString();
-        name.d->displayNameLastFirst = obj.value(QStringLiteral("displayNameLastFirst")).toString();
-        name.d->unstructuredName = obj.value(QStringLiteral("unstructuredName")).toString();
-        name.d->familyName = obj.value(QStringLiteral("familyName")).toString();
-        name.d->givenName = obj.value(QStringLiteral("givenName")).toString();
-        name.d->middleName = obj.value(QStringLiteral("middleName")).toString();
-        name.d->honorificPrefix = obj.value(QStringLiteral("honorificPrefix")).toString();
-        name.d->honorificSuffix = obj.value(QStringLiteral("honorificSuffix")).toString();
-        name.d->phoneticFullName = obj.value(QStringLiteral("phoneticFullName")).toString();
-        name.d->phoneticFamilyName = obj.value(QStringLiteral("phoneticFamilyName")).toString();
-        name.d->phoneticGivenName = obj.value(QStringLiteral("phoneticGivenName")).toString();
-        name.d->phoneticMiddleName = obj.value(QStringLiteral("phoneticMiddleName")).toString();
-        name.d->phoneticHonorificPrefix = obj.value(QStringLiteral("phoneticHonorificPrefix")).toString();
-        name.d->phoneticHonorificSuffix = obj.value(QStringLiteral("phoneticHonorificSuffix")).toString();
+        name.d->displayName = obj.value("displayName"_L1).toString();
+        name.d->displayNameLastFirst = obj.value("displayNameLastFirst"_L1).toString();
+        name.d->unstructuredName = obj.value("unstructuredName"_L1).toString();
+        name.d->familyName = obj.value("familyName"_L1).toString();
+        name.d->givenName = obj.value("givenName"_L1).toString();
+        name.d->middleName = obj.value("middleName"_L1).toString();
+        name.d->honorificPrefix = obj.value("honorificPrefix"_L1).toString();
+        name.d->honorificSuffix = obj.value("honorificSuffix"_L1).toString();
+        name.d->phoneticFullName = obj.value("phoneticFullName"_L1).toString();
+        name.d->phoneticFamilyName = obj.value("phoneticFamilyName"_L1).toString();
+        name.d->phoneticGivenName = obj.value("phoneticGivenName"_L1).toString();
+        name.d->phoneticMiddleName = obj.value("phoneticMiddleName"_L1).toString();
+        name.d->phoneticHonorificPrefix = obj.value("phoneticHonorificPrefix"_L1).toString();
+        name.d->phoneticHonorificSuffix = obj.value("phoneticHonorificSuffix"_L1).toString();
     }
 
     return name;

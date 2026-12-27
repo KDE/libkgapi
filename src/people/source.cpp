@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Source::Private : public QSharedData
 {
 public:
@@ -110,7 +112,7 @@ Source Source::fromJSON(const QJsonObject &obj)
     Source source;
 
     if(!obj.isEmpty()) {
-        const auto typeEnumString = obj.value(QStringLiteral("type"));
+        const auto typeEnumString = obj.value("type"_L1);
 
         if (typeEnumString == QLatin1StringView("ACCOUNT")) {
             source.d->type = Type::ACCOUNT;
@@ -128,10 +130,10 @@ Source Source::fromJSON(const QJsonObject &obj)
             source.d->type = Type::SOURCE_TYPE_UNSPECIFIED;
         }
 
-        source.d->id = obj.value(QStringLiteral("id")).toString();
-        source.d->etag = obj.value(QStringLiteral("etag")).toString();
-        source.d->updateTime = obj.value(QStringLiteral("id")).toString();
-        source.d->profileMetadata = ProfileMetadata::fromJSON(obj.value(QStringLiteral("profileMetadata")).toObject());
+        source.d->id = obj.value("id"_L1).toString();
+        source.d->etag = obj.value("etag"_L1).toString();
+        source.d->updateTime = obj.value("id"_L1).toString();
+        source.d->profileMetadata = ProfileMetadata::fromJSON(obj.value("profileMetadata"_L1).toObject());
     }
 
     return source;

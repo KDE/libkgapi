@@ -19,6 +19,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class FieldMetadata::Private : public QSharedData
 {
 public:
@@ -98,10 +100,10 @@ FieldMetadata FieldMetadata::fromJSON(const QJsonObject &obj)
     FieldMetadata fieldMetadata;
 
     if(!obj.isEmpty()) {
-        fieldMetadata.d->primary = obj.value(QStringLiteral("primary")).toBool();
-        fieldMetadata.d->sourcePrimary = obj.value(QStringLiteral("sourcePrimary")).toBool();
-        fieldMetadata.d->verified = obj.value(QStringLiteral("verified")).toBool();
-        fieldMetadata.d->source = Source::fromJSON(obj.value(QStringLiteral("source")).toObject());
+        fieldMetadata.d->primary = obj.value("primary"_L1).toBool();
+        fieldMetadata.d->sourcePrimary = obj.value("sourcePrimary"_L1).toBool();
+        fieldMetadata.d->verified = obj.value("verified"_L1).toBool();
+        fieldMetadata.d->source = Source::fromJSON(obj.value("source"_L1).toObject());
     }
 
     return fieldMetadata;

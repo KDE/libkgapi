@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Nickname::Private : public QSharedData
 {
 public:
@@ -100,11 +102,11 @@ Nickname Nickname::fromJSON(const QJsonObject &obj)
     Nickname nickname;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         nickname.setMetadata(FieldMetadata::fromJSON(metadata));
-        nickname.setValue(obj.value(QStringLiteral("value")).toString());
+        nickname.setValue(obj.value("value"_L1).toString());
 
-        const auto type = obj.value(QStringLiteral("type")).toString();
+        const auto type = obj.value("type"_L1).toString();
         if (type == QLatin1StringView("MAIDEN_NAME")) {
             nickname.setType(Nickname::Type::MAIDEN_NAME);
         } else if (type == QLatin1StringView("INITIALS")) {

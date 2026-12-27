@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Event::Private : public QSharedData
 {
 public:
@@ -105,17 +107,17 @@ Event Event::fromJSON(const QJsonObject &obj)
     Event event;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         event.d->metadata = FieldMetadata::fromJSON(metadata);
 
-        const auto jsonDate = obj.value(QStringLiteral("date")).toObject();
-        const auto year = jsonDate.value(QStringLiteral("year")).toInt();
-        const auto month = jsonDate.value(QStringLiteral("month")).toInt();
-        const auto day = jsonDate.value(QStringLiteral("day")).toInt();
+        const auto jsonDate = obj.value("date"_L1).toObject();
+        const auto year = jsonDate.value("year"_L1).toInt();
+        const auto month = jsonDate.value("month"_L1).toInt();
+        const auto day = jsonDate.value("day"_L1).toInt();
         event.d->date = QDate(year, month, day);
 
-        event.d->type = obj.value(QStringLiteral("type")).toString();
-        event.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        event.d->type = obj.value("type"_L1).toString();
+        event.d->formattedType = obj.value("formattedType"_L1).toString();
     }
 
     return event;

@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Biography::Private : public QSharedData
 {
 public:
@@ -100,12 +102,12 @@ Biography Biography::fromJSON(const QJsonObject &obj)
     Biography biography;
 
     if(!obj.isEmpty()) {
-        const auto jsonMetadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto jsonMetadata = obj.value("metadata"_L1).toObject();
 
         biography.setMetadata(FieldMetadata::fromJSON(jsonMetadata));
-        biography.setValue(obj.value(QStringLiteral("value")).toString());
+        biography.setValue(obj.value("value"_L1).toString());
 
-        const auto jsonContentType = obj.value(QStringLiteral("contentType"));
+        const auto jsonContentType = obj.value("contentType"_L1);
         if (jsonContentType == QLatin1StringView("TEXT_PLAIN")) {
             biography.setContentType(ContentType::TEXT_PLAIN);
         } else if (jsonContentType == QLatin1StringView("TEXT_HTML")) {

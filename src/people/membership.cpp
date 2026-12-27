@@ -23,6 +23,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 
 struct MembershipDefinition
 {
@@ -116,13 +118,13 @@ Membership Membership::fromJSON(const QJsonObject &obj)
 
     MembershipDefinition definition;
 
-    const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+    const auto metadata = obj.value("metadata"_L1).toObject();
     definition.metadata = FieldMetadata::fromJSON(metadata);
 
-    const auto contactGroupMembership = obj.value(QStringLiteral("contactGroupMembership")).toObject();
+    const auto contactGroupMembership = obj.value("contactGroupMembership"_L1).toObject();
     definition.contactGroupMembership = ContactGroupMembership::fromJSON(contactGroupMembership);
 
-    const auto domainMembership = obj.value(QStringLiteral("domainMembership")).toObject();
+    const auto domainMembership = obj.value("domainMembership"_L1).toObject();
     definition.domainMembership = DomainMembership::fromJSON(domainMembership);
 
     return Membership(definition);

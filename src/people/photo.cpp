@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class Photo::Private : public QSharedData
 {
 public:
@@ -100,10 +102,10 @@ Photo Photo::fromJSON(const QJsonObject &obj)
     Photo photo;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         photo.setMetadata(FieldMetadata::fromJSON(metadata));
-        photo.setUrl(obj.value(QStringLiteral("url")).toString());
-        photo.setIsDefault(obj.value(QStringLiteral("default")).toBool());
+        photo.setUrl(obj.value("url"_L1).toString());
+        photo.setIsDefault(obj.value("default"_L1).toBool());
     }
 
     return photo;

@@ -19,6 +19,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class ContactGroupMembership::Private : public QSharedData
 {
 public:
@@ -83,8 +85,8 @@ ContactGroupMembership ContactGroupMembership::fromJSON(const QJsonObject &obj)
     ContactGroupMembership contactGroupMembership;
 
     if(!obj.isEmpty()) {
-        contactGroupMembership.d->contactGroupId = obj.value(QStringLiteral("contactGroupId")).toString();
-        contactGroupMembership.d->contactGroupResourceName = obj.value(QStringLiteral("contactGroupResourceName")).toString();
+        contactGroupMembership.d->contactGroupId = obj.value("contactGroupId"_L1).toString();
+        contactGroupMembership.d->contactGroupResourceName = obj.value("contactGroupResourceName"_L1).toString();
     }
 
     return contactGroupMembership;

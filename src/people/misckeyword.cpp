@@ -21,6 +21,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 
 struct MiscKeywordDefinition
 {
@@ -126,11 +128,11 @@ MiscKeyword MiscKeyword::fromJSON(const QJsonObject &obj)
 
     MiscKeywordDefinition definition;
 
-    const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+    const auto metadata = obj.value("metadata"_L1).toObject();
     definition.metadata = FieldMetadata::fromJSON(metadata);
-    definition.value = obj.value(QStringLiteral("value")).toString();
+    definition.value = obj.value("value"_L1).toString();
 
-    const auto type = obj.value(QStringLiteral("type")).toString();
+    const auto type = obj.value("type"_L1).toString();
     if (type == QLatin1StringView("OUTLOOK_BILLING_INFORMATION")) {
         definition.type = Type::OUTLOOK_BILLING_INFORMATION;
     } else if (type == QLatin1StringView("OUTLOOK_DIRECTORY_SERVER")) {
@@ -157,7 +159,7 @@ MiscKeyword MiscKeyword::fromJSON(const QJsonObject &obj)
         definition.type = Type::TYPE_UNSPECIFIED;
     }
 
-    definition.formattedType = obj.value(QStringLiteral("formattedType")).toString();
+    definition.formattedType = obj.value("formattedType"_L1).toString();
 
     return MiscKeyword(definition);
 }

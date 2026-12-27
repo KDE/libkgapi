@@ -23,6 +23,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class PhoneNumber::Private : public QSharedData
 {
 public:
@@ -113,12 +115,12 @@ PhoneNumber PhoneNumber::fromJSON(const QJsonObject &obj)
     PhoneNumber phoneNumber;
 
     if(!obj.isEmpty()) {
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         phoneNumber.d->metadata = FieldMetadata::fromJSON(metadata);
-        phoneNumber.d->value = obj.value(QStringLiteral("value")).toString();
-        phoneNumber.d->canonicalForm = obj.value(QStringLiteral("canonicalForm")).toString();
-        phoneNumber.d->type = obj.value(QStringLiteral("type")).toString();
-        phoneNumber.d->formattedType = obj.value(QStringLiteral("formattedType")).toString();
+        phoneNumber.d->value = obj.value("value"_L1).toString();
+        phoneNumber.d->canonicalForm = obj.value("canonicalForm"_L1).toString();
+        phoneNumber.d->type = obj.value("type"_L1).toString();
+        phoneNumber.d->formattedType = obj.value("formattedType"_L1).toString();
     }
 
     return phoneNumber;
@@ -200,23 +202,23 @@ KContacts::PhoneNumber PhoneNumber::toKContactsPhoneNumber() const
     convertedPhoneNumber.setNumber(value());
 
     const auto phoneType = type();
-    if (phoneType.compare(QStringLiteral("home"), Qt::CaseInsensitive) == 0) {
+    if (phoneType.compare("home"_L1, Qt::CaseInsensitive) == 0) {
         convertedPhoneNumber.setType(KContacts::PhoneNumber::Home);
-    } else if (phoneType.compare(QStringLiteral("work"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("workMobile"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("workPager"), Qt::CaseInsensitive) == 0) {
+    } else if (phoneType.compare("work"_L1, Qt::CaseInsensitive) == 0 ||
+               phoneType.compare("workMobile"_L1, Qt::CaseInsensitive) == 0 ||
+               phoneType.compare("workPager"_L1, Qt::CaseInsensitive) == 0) {
         convertedPhoneNumber.setType(KContacts::PhoneNumber::Work);
-    } else if (phoneType.compare(QStringLiteral("mobile"), Qt::CaseInsensitive) == 0) {
+    } else if (phoneType.compare("mobile"_L1, Qt::CaseInsensitive) == 0) {
         convertedPhoneNumber.setType(KContacts::PhoneNumber::Cell);
-    } else if (phoneType.compare(QStringLiteral("homeFax"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("workFax"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("otherFax"), Qt::CaseInsensitive) == 0) {
+    } else if (phoneType.compare("homeFax"_L1, Qt::CaseInsensitive) == 0 ||
+               phoneType.compare("workFax"_L1, Qt::CaseInsensitive) == 0 ||
+               phoneType.compare("otherFax"_L1, Qt::CaseInsensitive) == 0) {
         convertedPhoneNumber.setType(KContacts::PhoneNumber::Fax);
-    } else if (phoneType.compare(QStringLiteral("pager"), Qt::CaseInsensitive) == 0) {
+    } else if (phoneType.compare("pager"_L1, Qt::CaseInsensitive) == 0) {
         convertedPhoneNumber.setType(KContacts::PhoneNumber::Pager);
-    } else if (phoneType.compare(QStringLiteral("main"), Qt::CaseInsensitive) == 0) {
+    } else if (phoneType.compare("main"_L1, Qt::CaseInsensitive) == 0) {
         convertedPhoneNumber.setType(KContacts::PhoneNumber::Pref);
-    } else if (phoneType.compare(QStringLiteral("googleVoice"), Qt::CaseInsensitive) == 0) {
+    } else if (phoneType.compare("googleVoice"_L1, Qt::CaseInsensitive) == 0) {
         convertedPhoneNumber.setType(KContacts::PhoneNumber::Voice);
     }
 

@@ -22,6 +22,8 @@
 
 namespace KGAPI2::People
 {
+using namespace Qt::Literals::StringLiterals;
+
 class ContactGroup::Private
 {
 public:
@@ -150,19 +152,19 @@ ContactGroupPtr ContactGroup::fromJSON(const QJsonObject &obj)
     auto contactGroup = new ContactGroup;
 
     if (!obj.isEmpty()) {
-        contactGroup->d->resourceName = obj.value(QStringLiteral("resourceName")).toString();
-        contactGroup->d->etag = obj.value(QStringLiteral("etag")).toString();
+        contactGroup->d->resourceName = obj.value("resourceName"_L1).toString();
+        contactGroup->d->etag = obj.value("etag"_L1).toString();
 
-        const auto metadata = obj.value(QStringLiteral("metadata")).toObject();
+        const auto metadata = obj.value("metadata"_L1).toObject();
         contactGroup->d->metadata = ContactGroupMetadata::fromJSON(metadata);
 
-        const auto groupType = obj.value(QStringLiteral("groupType"));
+        const auto groupType = obj.value("groupType"_L1);
         contactGroup->d->groupType = ContactGroup::GroupType(groupType.toInt());
 
-        contactGroup->d->name = obj.value(QStringLiteral("name")).toString();
-        contactGroup->d->formattedName = obj.value(QStringLiteral("formattedName")).toString();
+        contactGroup->d->name = obj.value("name"_L1).toString();
+        contactGroup->d->formattedName = obj.value("formattedName"_L1).toString();
 
-        const auto memberResourceNames = obj.value(QStringLiteral("memberResourceNames")).toArray();
+        const auto memberResourceNames = obj.value("memberResourceNames"_L1).toArray();
         std::transform(memberResourceNames.cbegin(),
                        memberResourceNames.cend(),
                        std::back_inserter(contactGroup->d->memberResourceNames),
@@ -170,9 +172,9 @@ ContactGroupPtr ContactGroup::fromJSON(const QJsonObject &obj)
                            return jsonMemberResourceName.toString();
                        });
 
-        contactGroup->d->memberCount = obj.value(QStringLiteral("memberCount")).toInt();
+        contactGroup->d->memberCount = obj.value("memberCount"_L1).toInt();
 
-        const auto clientData = obj.value(QStringLiteral("clientData")).toArray();
+        const auto clientData = obj.value("clientData"_L1).toArray();
         contactGroup->d->clientData = GroupClientData::fromJSONArray(clientData);
     }
 
