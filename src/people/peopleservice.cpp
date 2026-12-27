@@ -104,7 +104,8 @@ static const auto AllRecentlyCreatedAvailableGroupFields = QStringLiteral("clien
 
 void writeNextPageDataQuery(FetchType fetchType, FeedData &feedData, const QJsonObject &replyRootObject, const QString &syncToken = {})
 {
-    if(!replyRootObject.contains(QStringLiteral("nextPageToken"))) {
+    const auto pageToken = replyRootObject.value(QStringLiteral("nextPageToken")).toString();
+    if (pageToken.isEmpty()) {
         return;
     }
 
@@ -119,7 +120,7 @@ void writeNextPageDataQuery(FetchType fetchType, FeedData &feedData, const QJson
     }
 
     QUrlQuery query(url);
-    query.addQueryItem(QStringLiteral("pageToken"), replyRootObject.value(QStringLiteral("nextPageToken")).toString());
+    query.addQueryItem(QStringLiteral("pageToken"), pageToken);
 
     url.setQuery(query);
     feedData.nextPageUrl = url;
