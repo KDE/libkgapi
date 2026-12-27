@@ -290,8 +290,10 @@ QByteArray taskToJSON(const TaskPtr &task)
         output.insert(DueAttr, task->dtDue().date().startOfDay(QTimeZone::UTC).toString(DatetimeFormat));
     }
 
-    if ((task->status() == KCalendarCore::Incidence::StatusCompleted) && task->completed().isValid()) {
-        output.insert(CompletedAttrVal, task->completed().toUTC().toString(DatetimeFormat));
+    if (task->isCompleted()) {
+        if (task->hasCompletedDate()) {
+            output.insert(CompletedAttrVal, task->completed().toUTC().toString(DatetimeFormat));
+        }
         output.insert(StatusAttr, CompletedAttrVal);
     } else {
         output.insert(StatusAttr, NeedsActionAttrVal);

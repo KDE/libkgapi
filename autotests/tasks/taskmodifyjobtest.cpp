@@ -34,6 +34,23 @@ private Q_SLOTS:
         NetworkAccessManagerFactory::setFactory(new FakeNetworkAccessManagerFactory);
     }
 
+    void testCompletionWithoutTimestamp()
+    {
+        const auto task = TaskPtr::create();
+        task->setCompleted(true);
+        auto json = QJsonDocument::fromJson(TasksService::taskToJSON(task)).object();
+        QCOMPARE(json.value(QStringLiteral("status")).toString(), QStringLiteral("completed"));
+        QVERIFY(!json.contains(QStringLiteral("completed")));
+
+        task->setCompleted(false);
+        json = QJsonDocument::fromJson(TasksService::taskToJSON(task)).object();
+        QCOMPARE(json.value(QStringLiteral("status")).toString(), QStringLiteral("needsAction"));
+
+        task->setPercentComplete(100);
+        json = QJsonDocument::fromJson(TasksService::taskToJSON(task)).object();
+        QCOMPARE(json.value(QStringLiteral("status")).toString(), QStringLiteral("completed"));
+    }
+
     void testDateOnlyDue()
     {
         const auto task = TaskPtr::create();
