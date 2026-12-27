@@ -169,9 +169,10 @@ KContacts::Email EmailAddress::toKContactsEmail() const
         convertedEmail.setType(KContacts::Email::Home);
     } else if (emailType.compare("work"_L1, Qt::CaseInsensitive) == 0) {
         convertedEmail.setType(KContacts::Email::Work);
-    } else if (emailType.compare("other"_L1, Qt::CaseInsensitive) == 0) {
+    } else {
         convertedEmail.setType(KContacts::Email::Other);
     }
+    convertedEmail.setPreferred(metadata().primary());
 
     return convertedEmail;
 }
@@ -181,17 +182,12 @@ EmailAddress EmailAddress::fromKContactsEmail(const KContacts::Email &email)
     EmailAddress convertedEmail;
     convertedEmail.setValue(email.mail());
 
-    switch(email.type()) {
-    case KContacts::Email::Home:
+    if (email.type().testFlag(KContacts::Email::Home)) {
         convertedEmail.setType(QStringLiteral("home"));
-        break;
-    case KContacts::Email::Work:
+    } else if (email.type().testFlag(KContacts::Email::Work)) {
         convertedEmail.setType(QStringLiteral("work"));
-        break;
-    case KContacts::Email::Other:
-    default:
+    } else {
         convertedEmail.setType(QStringLiteral("other"));
-        break;
     }
 
     return convertedEmail;
