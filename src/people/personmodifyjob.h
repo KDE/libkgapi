@@ -23,6 +23,12 @@ public:
     explicit PersonModifyJob(const PersonList &people, const AccountPtr &account, QObject* parent = nullptr);
     ~PersonModifyJob();
 
+    /**
+     * Restrict updates to the given People API fields. Each selected field is
+     * replaced, including when its value is empty. Defaults to all writable fields.
+     */
+    void setUpdatePersonFields(const QStringList &fields);
+
 protected:
     void start() override;
 

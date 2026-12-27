@@ -18,6 +18,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <optional>
 
 namespace KGAPI2::People
 {
@@ -29,6 +30,7 @@ public:
     void processNextPerson();
 
     QueueHelper<PersonPtr> people;
+    std::optional<QStringList> fields;
 
 private:
     PersonModifyJob * const q;
@@ -47,12 +49,21 @@ void PersonModifyJob::Private::processNextPerson()
     }
 
     const auto person = people.current();
-    const auto modifyUrl = PeopleService::updateContactUrl(person->resourceName(), PeopleService::allUpdatablePersonFields());
+    const auto mask = fields ? fields->join(QLatin1Char(',')) : PeopleService::allUpdatablePersonFields();
+    const auto modifyUrl = PeopleService::updateContactUrl(person->resourceName(), mask);
     QNetworkRequest request(modifyUrl);
     request.setRawHeader("Host", "people.googleapis.com");
 
-    const auto personJson = QJsonDocument(person->toJSON().toObject());
-    const auto rawData = personJson.toJson();
+    auto data = person->toJSON().toObject();
+    if (fields) {
+        const auto keys = data.keys();
+        for (const auto &key : keys) {
+            if (key != QLatin1StringView("resourceName") && key != QLatin1StringView("metadata") && key != QLatin1StringView("etag") && !fields->contains(key)) {
+                data.remove(key);
+            }
+        }
+    }
+    const auto rawData = QJsonDocument(data).toJson();
     q->enqueueRequest(request, rawData, QStringLiteral("application/json"));
 }
 
@@ -72,8 +83,19 @@ PersonModifyJob::PersonModifyJob(const PersonPtr &person, const AccountPtr &acco
 
 PersonModifyJob::~PersonModifyJob() = default;
 
+void PersonModifyJob::setUpdatePersonFields(const QStringList &fields)
+{
+    d->fields = fields;
+}
+
 void PersonModifyJob::start()
 {
+    if (d->fields && d->fields->isEmpty()) {
+        setError(KGAPI2::BadRequest);
+        setErrorString(tr("No contact fields were selected for update."));
+        emitFinished();
+        return;
+    }
     d->processNextPerson();
 }
 

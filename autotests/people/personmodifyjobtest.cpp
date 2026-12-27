@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
  */
 
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QObject>
 #include <QTest>
 
@@ -32,6 +34,25 @@ private Q_SLOTS:
     void initTestCase()
     {
         NetworkAccessManagerFactory::setFactory(new FakeNetworkAccessManagerFactory);
+    }
+
+    void testMembershipsOnly()
+    {
+        const auto person = TestUtils::personFromFile(QFINDTESTDATA("data/person1_modify_data.json"));
+        auto scenario = scenarioFromFile(QFINDTESTDATA("data/person1_modify_request.txt"), QFINDTESTDATA("data/person1_modify_response.txt"));
+        scenario.requestUrl.setQuery(QStringLiteral("updatePersonFields=memberships&prettyPrint=false"));
+        const auto data = QJsonDocument::fromJson(scenario.requestData).object();
+        QJsonObject patch;
+        for (const auto &key : {"resourceName", "etag", "metadata", "memberships"}) {
+            patch.insert(QLatin1StringView(key), data.value(QLatin1StringView(key)));
+        }
+        scenario.requestData = QJsonDocument(patch).toJson();
+        FakeNetworkAccessManagerFactory::get()->setScenarios({scenario});
+        const auto account = AccountPtr::create(QStringLiteral("MockAccount"), QStringLiteral("MockToken"));
+        auto job = new PersonModifyJob(person, account);
+        job->setUpdatePersonFields({QStringLiteral("memberships")});
+        QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::NoError);
     }
 
     void testModify_data()
