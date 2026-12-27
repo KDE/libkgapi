@@ -90,13 +90,16 @@ void AuthJob::dispatchRequest(QNetworkAccessManager * /*accessManager*/,
 
 void AuthJob::start()
 {
-    if (d->account->refreshToken().isEmpty() || (d->account->m_scopesChanged == true)) {
+    if (d->account->refreshToken().isEmpty() || d->account->m_scopesChanged) {
         d->account->addScope(Account::accountInfoEmailScopeUrl());
 
         auto job = new FullAuthenticationJob(d->account, d->apiKey, d->secretKey, this);
         job->setUsername(d->username);
         job->setServerPort(kgapiTcpAuthServerPort);
         connect(job, &Job::finished, this, [this](Job *job) {
+            if (!job->error()) {
+                d->account->m_scopesChanged = false;
+            }
             d->jobFinished<FullAuthenticationJob>(job);
         });
     } else {
