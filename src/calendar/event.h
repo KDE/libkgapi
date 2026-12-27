@@ -96,6 +96,18 @@ public:
     void setId(const QString &id);
 
     /**
+     * @brief Returns the Google ID of the recurring event this instance belongs to.
+     * @since 6.10
+     */
+    [[nodiscard]] QString recurringEventId() const;
+
+    /**
+     * @brief Sets the Google ID of the recurring event this instance belongs to.
+     * @since 6.10
+     */
+    void setRecurringEventId(const QString &id);
+
+    /**
      * @brief Returns the hangout link for Google Meet.
      */
     [[nodiscard]] QString hangoutLink() const;

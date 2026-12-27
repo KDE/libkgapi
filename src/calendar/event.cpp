@@ -15,6 +15,7 @@ using namespace KGAPI2;
 namespace
 {
 constexpr const char *EventIdProperty = "EventId";
+constexpr const char *RecurringEventIdProperty = "RecurringEventId";
 constexpr const char *EventHangoutLinkProperty = "EventHangoutLink";
 constexpr const char *EventTypeProperty = "EventType";
 }
@@ -103,6 +104,16 @@ QString Event::id() const
 void Event::setId(const QString &id)
 {
     setCustomProperty("LIBKGAPI", EventIdProperty, id);
+}
+
+QString Event::recurringEventId() const
+{
+    return customProperty("LIBKGAPI", RecurringEventIdProperty);
+}
+
+void Event::setRecurringEventId(const QString &id)
+{
+    setCustomProperty("LIBKGAPI", RecurringEventIdProperty, id);
 }
 
 QString Event::hangoutLink() const
