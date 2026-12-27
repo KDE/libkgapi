@@ -21,6 +21,7 @@ public:
     QNetworkAccessManager *networkAccessManager(QObject *parent) const override
     {
         auto nam = new QNetworkAccessManager(parent);
+        nam->setTransferTimeout();
         nam->setStrictTransportSecurityEnabled(true);
         nam->setRedirectPolicy(QNetworkRequest::NoLessSafeRedirectPolicy);
         return nam;

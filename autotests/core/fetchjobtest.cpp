@@ -113,6 +113,19 @@ private Q_SLOTS:
         QVERIFY(!FakeNetworkAccessManagerFactory::get()->hasScenario());
     }
 
+    void testInterruptedResponse()
+    {
+        const QUrl url(QStringLiteral("https://example.test/request/data?prettyPrint=false"));
+        FakeNetworkAccessManager::Scenario interrupted(url, QNetworkAccessManager::GetOperation, {}, 200, "Partial response", false);
+        interrupted.networkError = QNetworkReply::TimeoutError;
+        FakeNetworkAccessManagerFactory::get()->setScenarios({interrupted});
+
+        auto job = new TestFetchJob(url);
+        QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::NetworkError);
+        QVERIFY(job->response().isEmpty());
+    }
+
     void testAuthenticatedFetch_data()
     {
         QTest::addColumn<QList<FakeNetworkAccessManager::Scenario>>("scenarios");

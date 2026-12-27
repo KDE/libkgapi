@@ -13,6 +13,9 @@ FakeNetworkReply::FakeNetworkReply(const FakeNetworkAccessManager::Scenario &sce
     setUrl(scenario.requestUrl);
     setOperation(scenario.requestMethod);
     setAttribute(QNetworkRequest::HttpStatusCodeAttribute, scenario.responseCode);
+    if (scenario.networkError != QNetworkReply::NoError) {
+        setError(scenario.networkError, QStringLiteral("Interrupted transfer"));
+    }
     setHeader(QNetworkRequest::ContentLengthHeader, scenario.responseData.size());
     if (scenario.responseData.startsWith('<')) {
         setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/atom+xml"));

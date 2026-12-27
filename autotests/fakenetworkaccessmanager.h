@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <QList>
 #include <QNetworkAccessManager>
+#include <QNetworkReply>
 #include <QUrl>
 
 class FakeNetworkAccessManager : public QNetworkAccessManager
@@ -42,6 +43,7 @@ public:
         QList<std::pair<QByteArray, QByteArray>> requestHeaders;
         QByteArray requestData;
         int responseCode = -1;
+        QNetworkReply::NetworkError networkError = QNetworkReply::NoError;
         QList<std::pair<QByteArray, QByteArray>> responseHeaders;
         QByteArray responseData;
         bool needsAuth = true;
