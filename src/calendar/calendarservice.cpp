@@ -423,22 +423,16 @@ ParsedDt parseDt(const QVariantMap &data, const QString &timezone, bool isDtEnd)
         return {dt, true};
     } else if (data.contains(dateTimeParam)) {
         auto dt = Utils::rfc3339DateFromString(data.value(dateTimeParam).toString());
-        // If there's a timezone specified in the "start" entity, then use it
-        if (data.contains(timeZoneParam)) {
-            const QTimeZone tz = QTimeZone(data.value(timeZoneParam).toString().toUtf8());
-            if (tz.isValid()) {
-                dt = dt.toTimeZone(tz);
-            } else {
-                qCWarning(KGAPIDebug) << "Invalid timezone" << data.value(timeZoneParam).toString();
-            }
-
-            // Otherwise try to fallback to calendar-wide timezone
-        } else if (!timezone.isEmpty()) {
-            const QTimeZone tz(timezone.toUtf8());
-            if (tz.isValid()) {
+        const auto zoneId = data.value(timeZoneParam, timezone).toString();
+        if (!zoneId.isEmpty()) {
+            const QTimeZone tz(zoneId.toUtf8());
+            if (!tz.isValid()) {
+                qCWarning(KGAPIDebug) << "Invalid timezone" << zoneId;
+            } else if (dt.timeSpec() == Qt::LocalTime) {
+                // An offset-free dateTime is a wall time in the specified zone.
                 dt.setTimeZone(tz);
             } else {
-                qCWarning(KGAPIDebug) << "Invalid timezone" << timezone;
+                dt = dt.toTimeZone(tz);
             }
         }
         return {dt, false};
