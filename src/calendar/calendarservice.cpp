@@ -628,6 +628,9 @@ ObjectPtr Private::JSONToEvent(const QVariantMap &data, const QString &timezone)
 
     if (const auto eventType = data.value(eventTypeParam).toString(); !eventType.isEmpty()) {
         event->setEventType(eventTypeFromString(eventType));
+        if (event->eventType() == Event::EventType::Birthday) {
+            event->setBirthdayProperties(QJsonObject::fromVariantMap(data.value(QStringLiteral("birthdayProperties")).toMap()));
+        }
     } else {
         event->setEventType(Event::EventType::Default);
     }
@@ -825,6 +828,15 @@ QByteArray eventToJSON(const EventPtr &event, EventSerializeFlags flags)
     // eventType not allowed in update, only in create
     if (!data.contains(idParam)) {
         data.insert(eventTypeParam, eventTypeToString(event->eventType()));
+    } else if (event->eventType() == Event::EventType::Birthday) {
+        // A birthday PATCH must leave the series and contact-managed dates alone.
+        QVariantMap patch{{eventSummaryParam, data.value(eventSummaryParam)}, {eventRemindersParam, data.value(eventRemindersParam)}};
+        const auto properties = event->birthdayProperties();
+        if (properties.value(QStringLiteral("contact")).toString().isEmpty() && properties.value(QStringLiteral("type")).toString() != u"self") {
+            patch.insert(eventStartPram, data.value(eventStartPram));
+            patch.insert(eventEndParam, data.value(eventEndParam));
+        }
+        data = patch;
     }
 
     /* TODO: Implement support for additional features:

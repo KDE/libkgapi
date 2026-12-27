@@ -74,6 +74,8 @@ class KGAPICALENDAR_EXPORT EventModifyJob : public KGAPI2::ModifyJob
      */
     void start() override;
 
+    void dispatchRequest(QNetworkAccessManager *accessManager, const QNetworkRequest &request, const QByteArray &data, const QString &contentType) override;
+
     /**
      * @brief KGAPI2::ModifyJob::handleReplyWithItems implementation
      *

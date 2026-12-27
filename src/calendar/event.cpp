@@ -10,6 +10,8 @@
 #include "calendarservice.h"
 #include "debug.h"
 
+#include <QJsonDocument>
+
 using namespace KGAPI2;
 
 namespace
@@ -18,6 +20,7 @@ constexpr const char *EventIdProperty = "EventId";
 constexpr const char *RecurringEventIdProperty = "RecurringEventId";
 constexpr const char *EventHangoutLinkProperty = "EventHangoutLink";
 constexpr const char *EventTypeProperty = "EventType";
+constexpr const char *BirthdayProperties = "BirthdayProperties";
 }
 
 class Q_DECL_HIDDEN Event::Private
@@ -134,4 +137,18 @@ Event::EventType Event::eventType() const
 void Event::setEventType(EventType type)
 {
     setCustomProperty("LIBKGAPI", EventTypeProperty, CalendarService::eventTypeToString(type));
+}
+
+QJsonObject Event::birthdayProperties() const
+{
+    return QJsonDocument::fromJson(customProperty("LIBKGAPI", BirthdayProperties).toUtf8()).object();
+}
+
+void Event::setBirthdayProperties(const QJsonObject &properties)
+{
+    if (properties.isEmpty()) {
+        removeCustomProperty("LIBKGAPI", BirthdayProperties);
+    } else {
+        setCustomProperty("LIBKGAPI", BirthdayProperties, QString::fromUtf8(QJsonDocument(properties).toJson(QJsonDocument::Compact)));
+    }
 }
