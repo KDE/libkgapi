@@ -14,6 +14,7 @@
 
 #include <KCalendarCore/Alarm>
 #include <KCalendarCore/Attendee>
+#include <KCalendarCore/Conference>
 #include <KCalendarCore/Event>
 #include <KCalendarCore/ICalFormat>
 #include <KCalendarCore/Person>
@@ -452,6 +453,30 @@ void setEventCategories(EventPtr &event, const QVariantMap &properties)
     }
 }
 
+QUrl googleConferenceUrl(const QVariantMap &data)
+{
+    const auto isGoogleVideo = [](const QUrl &url) {
+        return url.isValid() && url.scheme() == QLatin1StringView("https") && url.userInfo().isEmpty()
+            && (url.host() == QLatin1StringView("meet.google.com") || url.host() == QLatin1StringView("hangouts.google.com"));
+    };
+    const QUrl link(data.value(hangoutLinkParam).toString(), QUrl::StrictMode);
+    if (isGoogleVideo(link)) {
+        return link;
+    }
+
+    const auto entries = data.value(QStringLiteral("conferenceData")).toMap().value(QStringLiteral("entryPoints")).toList();
+    for (const auto &entry : entries) {
+        const auto point = entry.toMap();
+        if (point.value(QStringLiteral("entryPointType")).toString() == QLatin1StringView("video")) {
+            const QUrl url(point.value(QStringLiteral("uri")).toString(), QUrl::StrictMode);
+            if (isGoogleVideo(url)) {
+                return url;
+            }
+        }
+    }
+    return {};
+}
+
 } // namespace
 
 ObjectPtr Private::JSONToEvent(const QVariantMap &data, const QString &timezone)
@@ -459,7 +484,12 @@ ObjectPtr Private::JSONToEvent(const QVariantMap &data, const QString &timezone)
     auto event = EventPtr::create();
 
     event->setId(data.value(idParam).toString());
-    event->setHangoutLink(data.value(hangoutLinkParam).toString());
+    const auto conference = googleConferenceUrl(data);
+    if (!conference.isEmpty()) {
+        event->setHangoutLink(conference.toString(QUrl::FullyEncoded));
+        event->setUrl(conference);
+        event->addConference(KCalendarCore::Conference(conference, QStringLiteral("Google Meet"), {QStringLiteral("AUDIO"), QStringLiteral("VIDEO")}));
+    }
     event->setUid(data.value(eventiCalUIDParam).toString());
     event->setEtag(data.value(etagParam).toString());
 
