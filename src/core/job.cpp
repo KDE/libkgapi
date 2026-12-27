@@ -17,6 +17,7 @@
 #include <QCoreApplication>
 #include <QFile>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QTextStream>
 #include <QUrlQuery>
 
@@ -195,9 +196,11 @@ void Job::Private::_k_replyReceived(QNetworkReply *reply)
 
     case KGAPI2::BadRequest: /** << Bad request - malformed data, API changed, something went wrong... */
         if (!q->handleError(replyCode, rawData)) {
-            qCWarning(KGAPIDebug) << "Bad request" << reply->url() << ", Google replied '" << rawData << "'";
+            const auto error = QJsonDocument::fromJson(rawData).object().value(QStringLiteral("error")).toObject();
+            const auto message = error.value(QStringLiteral("message")).toString().trimmed();
+            qCWarning(KGAPIDebug) << "Bad request.";
             q->setError(KGAPI2::BadRequest);
-            q->setErrorString(tr("Bad request."));
+            q->setErrorString(message.isEmpty() ? tr("Bad request.") : message);
             q->emitFinished();
             return;
         }

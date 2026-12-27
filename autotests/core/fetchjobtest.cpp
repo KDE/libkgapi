@@ -113,6 +113,28 @@ private Q_SLOTS:
         QVERIFY(!FakeNetworkAccessManagerFactory::get()->hasScenario());
     }
 
+    void testBadRequest_data()
+    {
+        QTest::addColumn<QByteArray>("response");
+        QTest::addColumn<QString>("expected");
+        QTest::newRow("calendar") << QByteArray(R"({"error":{"code":400,"message":"Missing attendee."}})") << QStringLiteral("Missing attendee.");
+        QTest::newRow("no message") << QByteArray(R"({"error":"invalid_request"})") << QStringLiteral("Bad request.");
+        QTest::newRow("invalid response") << QByteArray("<html>Something went wrong</html>") << QStringLiteral("Bad request.");
+    }
+
+    void testBadRequest()
+    {
+        QFETCH(QByteArray, response);
+        QFETCH(QString, expected);
+        const QUrl url(QStringLiteral("https://example.test/request/data?prettyPrint=false"));
+        FakeNetworkAccessManagerFactory::get()->setScenarios({{url, QNetworkAccessManager::GetOperation, {}, KGAPI2::BadRequest, response, false}});
+
+        auto job = new TestFetchJob(url);
+        QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::BadRequest);
+        QCOMPARE(job->errorString(), expected);
+    }
+
     void testInterruptedResponse()
     {
         const QUrl url(QStringLiteral("https://example.test/request/data?prettyPrint=false"));
