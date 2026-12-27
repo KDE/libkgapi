@@ -4,8 +4,11 @@
  * SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
  */
 
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QObject>
 #include <QTest>
+#include <QTimeZone>
 
 #include "fakenetworkaccessmanagerfactory.h"
 #include "taskstestutils.h"
@@ -14,6 +17,7 @@
 #include "account.h"
 #include "task.h"
 #include "taskmodifyjob.h"
+#include "tasksservice.h"
 #include "types.h"
 
 using namespace KGAPI2;
@@ -28,6 +32,20 @@ private Q_SLOTS:
     void initTestCase()
     {
         NetworkAccessManagerFactory::setFactory(new FakeNetworkAccessManagerFactory);
+    }
+
+    void testDateOnlyDue()
+    {
+        const auto task = TaskPtr::create();
+        const QDate date(2026, 4, 20);
+        task->setAllDay(true);
+        task->setDtDue(date.startOfDay(QTimeZone("Asia/Tokyo")));
+        const auto json = TasksService::taskToJSON(task);
+        QCOMPARE(QJsonDocument::fromJson(json).object().value(QStringLiteral("due")).toString(), QStringLiteral("2026-04-20T00:00:00.000Z"));
+        const auto result = TasksService::JSONToTask(json);
+        QVERIFY(result);
+        QVERIFY(result->allDay());
+        QCOMPARE(result->dtDue(), date.startOfDay());
     }
 
     void testModify_data()
