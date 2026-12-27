@@ -17,6 +17,7 @@
 #include <KCalendarCore/Conference>
 #include <KCalendarCore/Event>
 #include <KCalendarCore/ICalFormat>
+#include <KCalendarCore/Period>
 #include <KCalendarCore/Person>
 #include <KCalendarCore/Recurrence>
 #include <KCalendarCore/RecurrenceRule>
@@ -39,7 +40,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace Private
 {
-KCalendarCore::DateList parseRDate(const QString &rule);
+void parseRDate(const QString &rule, const EventPtr &event);
 
 ObjectPtr JSONToCalendar(const QVariantMap &data);
 ObjectPtr JSONToEvent(const QVariantMap &data, const QString &timezone = QString());
@@ -589,12 +590,8 @@ ObjectPtr Private::JSONToEvent(const QVariantMap &data, const QString &timezone)
             Q_UNUSED(ok)
             recurrenceRule->setRRule(rec);
             event->recurrence()->addExRule(recurrenceRule.release());
-        } else if (recView.left(6) == QLatin1StringView("EXDATE")) {
-            KCalendarCore::DateList exdates = Private::parseRDate(rec);
-            event->recurrence()->setExDates(exdates);
-        } else if (recView.left(5) == QLatin1StringView("RDATE")) {
-            KCalendarCore::DateList rdates = Private::parseRDate(rec);
-            event->recurrence()->setRDates(rdates);
+        } else if (recView.startsWith(QLatin1StringView("EXDATE")) || recView.startsWith(QLatin1StringView("RDATE"))) {
+            Private::parseRDate(rec, event);
         }
     }
 
@@ -666,6 +663,39 @@ QVariantMap serializeDt(const EventPtr &event, const QDateTime &dt, SerializeDtF
     return rv;
 }
 
+void appendRecurrenceDates(QStringList &rules, const KCalendarCore::Recurrence *recurrence, bool exclude)
+{
+    const auto property = exclude ? QStringLiteral("EXDATE") : QStringLiteral("RDATE");
+    QStringList dates;
+    const auto allDay = exclude ? recurrence->exDates() : recurrence->rDates();
+    for (const auto &date : allDay) {
+        dates.append(date.toString(QStringLiteral("yyyyMMdd")));
+    }
+    if (!dates.isEmpty()) {
+        rules.append(property + QStringLiteral(";VALUE=DATE:") + dates.join(QLatin1Char(',')));
+    }
+
+    const auto utcFormat = QStringLiteral("yyyyMMdd'T'HHmmss'Z'");
+    QStringList times;
+    QStringList periods;
+    const auto timed = exclude ? recurrence->exDateTimes() : recurrence->rDateTimes();
+    for (const auto &time : timed) {
+        const auto start = time.toUTC().toString(utcFormat);
+        const auto period = exclude ? KCalendarCore::Period() : recurrence->rDateTimePeriod(time);
+        if (period.isValid()) {
+            periods.append(start + QLatin1Char('/') + period.end().toUTC().toString(utcFormat));
+        } else {
+            times.append(start);
+        }
+    }
+    if (!times.isEmpty()) {
+        rules.append(property + QLatin1Char(':') + times.join(QLatin1Char(',')));
+    }
+    if (!periods.isEmpty()) {
+        rules.append(QStringLiteral("RDATE;VALUE=PERIOD:") + periods.join(QLatin1Char(',')));
+    }
+}
+
 } // namespace
 
 QByteArray eventToJSON(const EventPtr &event, EventSerializeFlags flags)
@@ -692,39 +722,23 @@ QByteArray eventToJSON(const EventPtr &event, EventSerializeFlags flags)
     data.insert(eventDescriptionParam, event->description());
     data.insert(eventLocationParam, event->location());
 
-    QVariantList recurrence;
+    QStringList recurrence;
     KCalendarCore::ICalFormat format;
     const auto exRules = event->recurrence()->exRules();
     const auto rRules = event->recurrence()->rRules();
-    recurrence.reserve(rRules.size() + rRules.size() + 2);
+    recurrence.reserve(rRules.size() + exRules.size() + 4);
     for (KCalendarCore::RecurrenceRule *rRule : rRules) {
         recurrence.push_back(format.toString(rRule).remove("\r\n"_L1));
     }
-    for (KCalendarCore::RecurrenceRule *rRule : exRules) {
-        recurrence.push_back(format.toString(rRule).remove("\r\n"_L1));
+    for (KCalendarCore::RecurrenceRule *exRule : exRules) {
+        const auto rule = format.toString(exRule).remove(QStringLiteral("\r\n"));
+        if (rule.startsWith(QLatin1StringView("RRULE:"))) {
+            recurrence.push_back(QStringLiteral("EXRULE:") + rule.mid(6));
+        }
     }
 
-    QStringList dates;
-    const auto rDates = event->recurrence()->rDates();
-    dates.reserve(rDates.size());
-    for (const auto &rDate : rDates) {
-        dates.push_back(rDate.toString(QStringLiteral("yyyyMMdd")));
-    }
-
-    if (!dates.isEmpty()) {
-        recurrence.push_back(QString(QStringLiteral("RDATE;VALUE=DATA:") + dates.join(QLatin1Char(','))));
-    }
-
-    dates.clear();
-    const auto exDates = event->recurrence()->exDates();
-    dates.reserve(exDates.size());
-    for (const auto &exDate : exDates) {
-        dates.push_back(exDate.toString(QStringLiteral("yyyyMMdd")));
-    }
-
-    if (!dates.isEmpty()) {
-        recurrence.push_back(QString(QStringLiteral("EXDATE;VALUE=DATE:") + dates.join(QLatin1Char(','))));
-    }
+    appendRecurrenceDates(recurrence, event->recurrence(), false);
+    appendRecurrenceDates(recurrence, event->recurrence(), true);
 
     if (!recurrence.isEmpty()) {
         data.insert(eventRecurrenceParam, recurrence);
@@ -902,50 +916,76 @@ Event::EventType eventTypeFromString(const QString &eventType)
 
 /******************************** PRIVATE ***************************************/
 
-KCalendarCore::DateList Private::parseRDate(const QString &rule)
+void Private::parseRDate(const QString &rule, const EventPtr &event)
 {
-    KCalendarCore::DateList list;
-    QTimeZone tz;
-    QStringView value;
-    const auto left = QStringView(rule).left(rule.indexOf(QLatin1Char(':')));
-
-    const auto params = left.split(QLatin1Char(';'));
-    for (const auto &param : params) {
-        if (param.startsWith(QLatin1StringView("VALUE"))) {
-            value = param.mid(param.indexOf(QLatin1Char('=')) + 1);
-        } else if (param.startsWith(QLatin1StringView("TZID"))) {
-            auto _name = param.mid(param.indexOf(QLatin1Char('=')) + 1);
-            tz = QTimeZone(_name.toUtf8());
+    const auto separator = rule.indexOf(QLatin1Char(':'));
+    if (separator < 0) {
+        return;
+    }
+    const auto params = QStringView(rule).left(separator).split(QLatin1Char(';'));
+    const bool exclude = params.first() == QLatin1StringView("EXDATE");
+    if (!exclude && params.first() != QLatin1StringView("RDATE")) {
+        return;
+    }
+    auto zone = event->dtStart().timeZone();
+    for (const auto param : params) {
+        if (param.startsWith(QLatin1StringView("TZID="))) {
+            auto id = param.mid(5);
+            if (id.size() >= 2 && id.startsWith(QLatin1Char('"')) && id.endsWith(QLatin1Char('"'))) {
+                id = id.mid(1, id.size() - 2);
+            }
+            zone = QTimeZone(id.toUtf8());
         }
     }
-    const auto datesStr = QStringView(rule).mid(rule.lastIndexOf(QLatin1Char(':')) + 1);
-    const auto dates = datesStr.split(QLatin1Char(','));
-    for (const auto &date : dates) {
-        QDate dt;
 
-        if (value == QLatin1StringView("DATE")) {
-            dt = QDate::fromString(date.toString(), QStringLiteral("yyyyMMdd"));
-        } else if (value == QLatin1StringView("PERIOD")) {
-            const auto start = date.left(date.indexOf(QLatin1Char('/')));
-            QDateTime kdt = Utils::rfc3339DateFromString(start.toString());
-            if (tz.isValid()) {
-                kdt.setTimeZone(tz);
+    auto parseTime = [&zone](QStringView value) -> QDateTime {
+        const bool utc = value.endsWith(QLatin1Char('Z'));
+        if (utc) {
+            value.chop(1);
+        }
+        if (value.size() != 15 || value.at(8) != QLatin1Char('T')) {
+            return {};
+        }
+        const auto date = QDate::fromString(value.left(8).toString(), QStringLiteral("yyyyMMdd"));
+        const auto time = QTime::fromString(value.mid(9).toString(), QStringLiteral("HHmmss"));
+        if (!date.isValid() || !time.isValid()) {
+            return {};
+        }
+        return QDateTime(date, time, utc ? QTimeZone::utc() : zone);
+    };
+
+    auto recurrence = event->recurrence();
+    const auto values = QStringView(rule).mid(separator + 1).split(QLatin1Char(','));
+    for (const auto value : values) {
+        if (value.size() == 8) {
+            const auto date = QDate::fromString(value.toString(), QStringLiteral("yyyyMMdd"));
+            if (date.isValid()) {
+                if (exclude) {
+                    recurrence->addExDate(date);
+                } else {
+                    recurrence->addRDate(date);
+                }
             }
-
-            dt = kdt.date();
+            continue;
+        }
+        const auto slash = value.indexOf(QLatin1Char('/'));
+        const auto start = parseTime(slash < 0 ? value : value.left(slash));
+        if (!start.isValid()) {
+            continue;
+        }
+        if (exclude) {
+            recurrence->addExDateTime(start);
+        } else if (slash < 0) {
+            recurrence->addRDateTime(start);
         } else {
-            QDateTime kdt = Utils::rfc3339DateFromString(date.toString());
-            if (tz.isValid()) {
-                kdt.setTimeZone(tz);
+            const auto length = value.mid(slash + 1);
+            const auto end = length.startsWith(QLatin1Char('P')) ? KCalendarCore::ICalFormat().durationFromString(length.toString()).end(start)
+                                                                : parseTime(length);
+            if (end.isValid() && end > start) {
+                recurrence->addRDateTimePeriod(KCalendarCore::Period(start, end));
             }
-
-            dt = kdt.date();
         }
-
-        list.push_back(dt);
     }
-
-    return list;
 }
 
 namespace

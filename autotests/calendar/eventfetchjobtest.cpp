@@ -4,9 +4,12 @@
  * SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
  */
 
+#include <QJsonDocument>
 #include <QObject>
 #include <QTest>
 #include <QTimeZone>
+
+#include <KCalendarCore/Recurrence>
 
 #include "calendartestutils.h"
 #include "fakenetworkaccessmanagerfactory.h"
@@ -148,6 +151,37 @@ private Q_SLOTS:
         QCOMPARE(event->dtStart().time(), QTime(15, 0));
         QCOMPARE(event->dtEnd().time(), QTime(16, 0));
         QCOMPARE(event->recurrenceId(), event->dtStart());
+    }
+
+    void testTimedRecurrenceDates()
+    {
+        const auto event = CalendarService::JSONToEvent(
+            "{\"kind\":\"calendar#event\",\"start\":{\"dateTime\":\"2026-03-01T10:00:00\",\"timeZone\":\"America/New_York\"},"
+            "\"end\":{\"dateTime\":\"2026-03-01T11:00:00\",\"timeZone\":\"America/New_York\"},"
+            "\"recurrence\":[\"RRULE:FREQ=DAILY\",\"EXDATE;TZID=America/New_York:20260302T100000,20260309T100000\","
+            "\"EXDATE:20260310T140000Z\",\"RDATE:20260311T180000Z\",\"RDATE;VALUE=PERIOD:20260312T180000Z/PT1H\"]}");
+        QVERIFY(event);
+        const auto recurrence = event->recurrence();
+        QCOMPARE(recurrence->exDateTimes().size(), 3);
+        QVERIFY(recurrence->exDates().isEmpty());
+        QCOMPARE(recurrence->rDateTimes().size(), 2);
+        const auto result = QJsonDocument::fromJson(CalendarService::eventToJSON(event)).toVariant().toMap();
+        const auto rules = result.value(QStringLiteral("recurrence")).toStringList();
+        QVERIFY(rules.contains(QStringLiteral("EXDATE:20260302T150000Z,20260309T140000Z,20260310T140000Z")));
+        QVERIFY(rules.contains(QStringLiteral("RDATE:20260311T180000Z")));
+        QVERIFY(rules.contains(QStringLiteral("RDATE;VALUE=PERIOD:20260312T180000Z/20260312T190000Z")));
+    }
+
+    void testAllDayRecurrenceDates()
+    {
+        const auto event = CalendarService::JSONToEvent(
+            "{\"kind\":\"calendar#event\",\"start\":{\"date\":\"2026-03-01\"},\"end\":{\"date\":\"2026-03-02\"},"
+            "\"recurrence\":[\"RRULE:FREQ=WEEKLY\",\"RDATE;VALUE=DATE:20260305\",\"RDATE;VALUE=DATE:20260306\",\"EXDATE;VALUE=DATE:20260308\"]}");
+        QVERIFY(event);
+        const auto result = QJsonDocument::fromJson(CalendarService::eventToJSON(event)).toVariant().toMap();
+        const auto rules = result.value(QStringLiteral("recurrence")).toStringList();
+        QVERIFY(rules.contains(QStringLiteral("RDATE;VALUE=DATE:20260305,20260306")));
+        QVERIFY(rules.contains(QStringLiteral("EXDATE;VALUE=DATE:20260308")));
     }
 
     void testCancelledInstances()
