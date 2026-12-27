@@ -20,6 +20,8 @@ public:
 
     QString uid;
     QString title;
+    QString titleOverride;
+    QString dataOwner;
     QString details;
     QString timezone;
     QString location;
@@ -50,8 +52,12 @@ bool Calendar::operator==(const Calendar &other) const
         qCDebug(KGAPIDebug) << "UIDs don't match";
         return false;
     }
-    if (d->title != other.d->title) {
+    if (d->title != other.d->title || d->titleOverride != other.d->titleOverride) {
         qCDebug(KGAPIDebug) << "Titles don't match";
+        return false;
+    }
+    if (d->dataOwner != other.d->dataOwner) {
+        qCDebug(KGAPIDebug) << "Calendar owners don't match";
         return false;
     }
     if (d->details != other.d->details) {
@@ -112,6 +118,26 @@ QString Calendar::title() const
 void Calendar::setTitle(const QString &title)
 {
     d->title = title;
+}
+
+QString Calendar::displayTitle() const
+{
+    return d->titleOverride.isEmpty() ? d->title : d->titleOverride;
+}
+
+void Calendar::setTitleOverride(const QString &title)
+{
+    d->titleOverride = title;
+}
+
+QString Calendar::dataOwner() const
+{
+    return d->dataOwner;
+}
+
+void Calendar::setDataOwner(const QString &owner)
+{
+    d->dataOwner = owner;
 }
 
 QString Calendar::details() const

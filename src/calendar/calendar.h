@@ -68,6 +68,14 @@ public:
      */
     void setTitle(const QString &title);
 
+    /** The name chosen by the current user, or the shared title if none was set. */
+    [[nodiscard]] QString displayTitle() const;
+    void setTitleOverride(const QString &title);
+
+    /** The owner's email address, when supplied for a secondary calendar. */
+    [[nodiscard]] QString dataOwner() const;
+    void setDataOwner(const QString &owner);
+
     /**
      * @brief Returns detailed description of the calendar.
      */

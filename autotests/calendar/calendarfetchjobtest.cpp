@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
  */
 
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QObject>
 #include <QTest>
 
@@ -14,6 +16,7 @@
 #include "account.h"
 #include "calendar.h"
 #include "calendarfetchjob.h"
+#include "calendarservice.h"
 #include "types.h"
 
 #include <iostream>
@@ -30,6 +33,22 @@ private Q_SLOTS:
     void initTestCase()
     {
         NetworkAccessManagerFactory::setFactory(new FakeNetworkAccessManagerFactory);
+    }
+
+    void testPersonalCalendarName()
+    {
+        const auto calendar = CalendarService::JSONToCalendar(
+            "{\"kind\":\"calendar#calendarListEntry\",\"summary\":\"Work\","
+            "\"summaryOverride\":\"Shared team\",\"dataOwner\":\"team@example.org\"}");
+        QVERIFY(calendar);
+        QCOMPARE(calendar->displayTitle(), QStringLiteral("Shared team"));
+        QCOMPARE(calendar->dataOwner(), QStringLiteral("team@example.org"));
+        const auto json = QJsonDocument::fromJson(CalendarService::calendarToJSON(calendar)).object();
+        QCOMPARE(json.value(QStringLiteral("summary")).toString(), QStringLiteral("Work"));
+        QVERIFY(!json.contains(QStringLiteral("summaryOverride")));
+        QVERIFY(!json.contains(QStringLiteral("dataOwner")));
+        calendar->setTitleOverride({});
+        QCOMPARE(calendar->displayTitle(), calendar->title());
     }
 
     void testFetchAll()

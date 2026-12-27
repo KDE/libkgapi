@@ -307,6 +307,8 @@ ObjectPtr Private::JSONToCalendar(const QVariantMap &data)
     calendar->setUid(id);
     calendar->setEtag(data.value(etagParam).toString());
     calendar->setTitle(data.value(calendarSummaryParam).toString());
+    calendar->setTitleOverride(data.value(QStringLiteral("summaryOverride")).toString());
+    calendar->setDataOwner(data.value(QStringLiteral("dataOwner")).toString());
     calendar->setDetails(data.value(calendarDescriptionParam).toString());
     calendar->setLocation(data.value(calendarLocationParam).toString());
     calendar->setTimezone(data.value(calendarTimezoneParam).toString());
