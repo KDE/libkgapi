@@ -489,6 +489,12 @@ ObjectPtr Private::JSONToEvent(const QVariantMap &data, const QString &timezone)
     if (data.contains(eventOriginalStartTimeParam)) {
         const auto recurrenceId = parseDt(data.value(eventOriginalStartTimeParam).toMap(), timezone, false);
         event->setRecurrenceId(recurrenceId.dt);
+        if (!dtStart.dt.isValid()) {
+            event->setAllDay(recurrenceId.isAllDay);
+        }
+    }
+    if (data.contains(eventRecurringEventIdParam)) {
+        event->setRecurringEventId(data.value(eventRecurringEventIdParam).toString());
     }
 
     if (data.value(eventTransparencyParam).toString() == transparentTransparency) {

@@ -126,6 +126,29 @@ private Q_SLOTS:
         QCOMPARE(event->recurrenceId(), event->dtStart());
     }
 
+    void testCancelledInstances()
+    {
+        FeedData feed;
+        const auto events = CalendarService::parseEventJSONFeed(
+            "{\"kind\":\"calendar#events\",\"timeZone\":\"America/New_York\",\"items\":["
+            "{\"id\":\"one\",\"status\":\"cancelled\",\"recurringEventId\":\"series\","
+            "\"originalStartTime\":{\"dateTime\":\"2026-07-01T19:00:00Z\"}},"
+            "{\"id\":\"two\",\"status\":\"cancelled\",\"recurringEventId\":\"holiday\","
+            "\"originalStartTime\":{\"date\":\"2026-07-02\"}}]}",
+            feed);
+        QCOMPARE(events.size(), 2);
+        const auto timed = events.at(0).dynamicCast<Event>();
+        QVERIFY(timed->deleted());
+        QCOMPARE(timed->recurringEventId(), QStringLiteral("series"));
+        QCOMPARE(timed->recurrenceId().toUTC(), QDateTime(QDate(2026, 7, 1), QTime(19, 0), QTimeZone::UTC));
+        QVERIFY(!timed->allDay());
+        const auto allDay = events.at(1).dynamicCast<Event>();
+        QVERIFY(allDay->deleted());
+        QVERIFY(allDay->allDay());
+        QCOMPARE(allDay->recurringEventId(), QStringLiteral("holiday"));
+        QCOMPARE(allDay->recurrenceId().date(), QDate(2026, 7, 2));
+    }
+
     void testAnniversary()
     {
         const auto event = CalendarService::JSONToEvent(
