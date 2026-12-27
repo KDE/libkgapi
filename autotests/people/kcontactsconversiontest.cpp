@@ -8,6 +8,7 @@
 #include <QTest>
 
 #include "people/person.h"
+#include "people/biography.h"
 #include "people/emailaddress.h"
 #include "people/phonenumber.h"
 #include "people/address.h"
@@ -25,6 +26,20 @@ class KContactsConversionTest : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void testNotes()
+    {
+        KContacts::Addressee contact;
+        contact.setNote(QStringLiteral("First line\nSecond line"));
+        const auto person = Person::fromKContactsAddressee(contact);
+        QCOMPARE(person->biographies().size(), 1);
+        QCOMPARE(person->biographies().constFirst().contentType(), Biography::ContentType::TEXT_PLAIN);
+        QCOMPARE(person->toKContactsAddressee().note(), contact.note());
+
+        contact.setNote({});
+        person->setFromKContactsAddressee(contact);
+        QVERIFY(person->biographies().isEmpty());
+    }
+
     void testEmailConversion()
     {
         EmailAddress email;
