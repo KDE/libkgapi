@@ -14,6 +14,7 @@
 #include "address.h"
 #include "agerangetype.h"
 #include "biography.h"
+#include "fieldmetadata.h"
 #include "birthday.h"
 #include "braggingrights.h"
 #include "calendarurl.h"
@@ -117,6 +118,12 @@ public:
         KContacts::Addressee addressee;
 
         setKContactAddresseeNameFields(addressee);
+        if (!biographies.isEmpty()) {
+            const auto primary = std::find_if(biographies.cbegin(), biographies.cend(), [](const Biography &biography) {
+                return biography.metadata().primary();
+            });
+            addressee.setNote((primary == biographies.cend() ? biographies.constFirst() : *primary).value());
+        }
         setKContactAddresseeNicknameFields(addressee);
         setKContactAddresseeBirthdayFields(addressee);
         setKContactAddresseeEmailFields(addressee);
@@ -139,6 +146,14 @@ public:
             names.clear();
         } else {
             names = {Name::fromKContactsAddressee(addressee)};
+        }
+
+        biographies.clear();
+        if (!addressee.note().isEmpty()) {
+            Biography biography;
+            biography.setContentType(Biography::ContentType::TEXT_PLAIN);
+            biography.setValue(addressee.note());
+            biographies.append(biography);
         }
 
         const auto addresseeNickName = addressee.nickName();
