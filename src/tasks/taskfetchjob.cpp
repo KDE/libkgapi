@@ -22,6 +22,7 @@ namespace
 {
 const auto ShowDeletedParam = QStringLiteral("showDeleted");
 const auto ShowCompletedParam = QStringLiteral("showCompleted");
+const auto ShowHiddenParam = QStringLiteral("showHidden");
 const auto UpdatedMinParam = QStringLiteral("updatedMin");
 const auto CompletedMinParam = QStringLiteral("completedMin");
 const auto CompletedMaxParam = QStringLiteral("completedMax");
@@ -29,7 +30,6 @@ const auto DueMinParam = QStringLiteral("dueMin");
 const auto DueMaxParam = QStringLiteral("dueMax");
 
 constexpr bool FetchDeletedDefault = false;
-constexpr bool FetchCompletedDefault = false;
 }
 
 class Q_DECL_HIDDEN TaskFetchJob::Private
@@ -170,8 +170,10 @@ void TaskFetchJob::start()
         if (d->fetchDeleted != FetchDeletedDefault) {
             query.addQueryItem(ShowDeletedParam, Utils::bool2Str(d->fetchDeleted));
         }
-        if (d->fetchCompleted != FetchCompletedDefault) {
-            query.addQueryItem(ShowCompletedParam, Utils::bool2Str(d->fetchCompleted));
+        query.addQueryItem(ShowCompletedParam, Utils::bool2Str(d->fetchCompleted));
+        if (d->fetchCompleted) {
+            // Google hides tasks completed in its own clients.
+            query.addQueryItem(ShowHiddenParam, Utils::bool2Str(true));
         }
         if (d->updatedTimestamp > 0) {
             query.addQueryItem(UpdatedMinParam, Utils::ts2Str(d->updatedTimestamp));

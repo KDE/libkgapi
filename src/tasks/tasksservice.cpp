@@ -89,11 +89,9 @@ ObjectsList parseJSONFeed(const QByteArray &jsonFeed, FeedData &feedData)
         list = Private::parseTasksJSONFeed(feed.value(ItemsAttr).toList());
 
         if (feed.contains(NextPageTokenAttr)) {
-            QString taskListId = feedData.requestUrl.toString().remove(QStringLiteral("https://www.googleapis.com/tasks/v1/lists/"));
-            taskListId = taskListId.left(taskListId.indexOf(QLatin1Char('/')));
-
-            feedData.nextPageUrl = fetchAllTasksUrl(taskListId);
+            feedData.nextPageUrl = feedData.requestUrl;
             QUrlQuery query(feedData.nextPageUrl);
+            query.removeAllQueryItems(PageTokenParam);
             query.addQueryItem(PageTokenParam, feed.value(NextPageTokenAttr).toString());
             if (query.queryItemValue(MaxResultsParam).isEmpty()) {
                 query.addQueryItem(MaxResultsParam, MaxResultsParamValueDefault);
