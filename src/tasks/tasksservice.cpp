@@ -11,6 +11,7 @@
 #include "utils.h"
 
 #include <QJsonDocument>
+#include <QTimeZone>
 #include <QUrlQuery>
 #include <QVariant>
 
@@ -226,7 +227,7 @@ ObjectPtr Private::JSONToTask(const QVariantMap &jsonData)
 
     // "due" is date-only -- no time-of-day given.
     task->setAllDay(true);
-    task->setDtDue(Utils::rfc3339DateFromString(jsonData.value(DueAttr).toString()));
+    task->setDtDue(Utils::rfc3339DateFromString(jsonData.value(DueAttr).toString()).date().startOfDay());
 
     if (task->status() == KCalendarCore::Incidence::StatusCompleted) {
         task->setCompleted(Utils::rfc3339DateFromString(jsonData.value(CompletedAttrVal).toString()));
@@ -285,7 +286,7 @@ QByteArray taskToJSON(const TaskPtr &task)
     }
 
     if (task->dtDue().isValid()) {
-        output.insert(DueAttr, task->dtDue().toUTC().toString(DatetimeFormat));
+        output.insert(DueAttr, task->dtDue().date().startOfDay(QTimeZone::UTC).toString(DatetimeFormat));
     }
 
     if ((task->status() == KCalendarCore::Incidence::StatusCompleted) && task->completed().isValid()) {
