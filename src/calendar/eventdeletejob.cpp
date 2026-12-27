@@ -71,6 +71,18 @@ void EventDeleteJob::start()
     enqueueRequest(request);
 }
 
+bool EventDeleteJob::handleError(int errorCode, const QByteArray &rawData)
+{
+    if (errorCode != KGAPI2::Gone) {
+        return DeleteJob::handleError(errorCode, rawData);
+    }
+
+    // Google returns 410 when an event has already been deleted.
+    d->eventsIds.currentProcessed();
+    start();
+    return true;
+}
+
 void EventDeleteJob::handleReply(const QNetworkReply *reply, const QByteArray &rawData)
 {
     d->eventsIds.currentProcessed();

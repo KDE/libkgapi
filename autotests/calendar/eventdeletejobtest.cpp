@@ -36,6 +36,13 @@ private Q_SLOTS:
         QTest::addColumn<EventsList>("events");
         QTest::addColumn<bool>("idOnly");
 
+        auto gone = scenarioFromFile(QFINDTESTDATA("data/event1_delete_request.txt"), QFINDTESTDATA("data/event1_delete_response.txt"));
+        gone.responseCode = 410;
+        const auto next = scenarioFromFile(QFINDTESTDATA("data/event2_delete_request.txt"), QFINDTESTDATA("data/event2_delete_response.txt"));
+        QTest::newRow("already deleted first event") << QList<FakeNetworkAccessManager::Scenario>{gone, next}
+                                                    << EventsList{eventFromFile(QFINDTESTDATA("data/event1.json")), eventFromFile(QFINDTESTDATA("data/event2.json"))}
+                                                    << true;
+
         QTest::newRow("simple event") << QList<FakeNetworkAccessManager::Scenario>{scenarioFromFile(QFINDTESTDATA("data/event1_delete_request.txt"),
                                                                                                     QFINDTESTDATA("data/event1_delete_response.txt"))}
                                       << EventsList{eventFromFile(QFINDTESTDATA("data/event1.json"))} << false;
@@ -83,6 +90,7 @@ private Q_SLOTS:
             }
         }
         QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::NoError);
     }
 };
 
