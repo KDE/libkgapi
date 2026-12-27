@@ -45,6 +45,13 @@ class KGAPICALENDAR_EXPORT EventFetchJob : public KGAPI2::FetchJob
     Q_PROPERTY(bool fetchDeleted READ fetchDeleted WRITE setFetchDeleted)
 
     /**
+     * Include Google birthdays, anniversaries and other significant dates in event lists.
+     * Disabled by default to avoid duplicates with contact-based birthday calendars.
+     * Use a full sync when changing this filter.
+     */
+    Q_PROPERTY(bool fetchBirthdays READ fetchBirthdays WRITE setFetchBirthdays)
+
+    /**
      * @brief Timestamp to fetch only events modified since then
      *
      * When set, this job will only fetch events that have been modified since
@@ -167,6 +174,9 @@ public:
      * @brief Returns whether deleted events are fetched.
      */
     [[nodiscard]] bool fetchDeleted();
+
+    void setFetchBirthdays(bool fetchBirthdays);
+    [[nodiscard]] bool fetchBirthdays() const;
 
     /**
      * @brief Sets the job to fetch only events modified since @p timestamp

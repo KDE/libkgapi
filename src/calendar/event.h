@@ -32,7 +32,8 @@ public:
         Default,        //< Regular event
         FocusTime,      //< Focus time event
         OutOfOffice,    //< Out of office event
-        WorkingLocation //< Working location event
+        WorkingLocation, //< Working location event
+        Birthday         //< Birthday, anniversary or other significant date
     };
     Q_ENUM(EventType)
 

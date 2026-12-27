@@ -837,6 +837,8 @@ QString eventTypeToString(Event::EventType eventType)
         return QStringLiteral("outOfOffice");
     case Event::EventType::WorkingLocation:
         return QStringLiteral("workingLocation");
+    case Event::EventType::Birthday:
+        return QStringLiteral("birthday");
     }
 
     Q_UNREACHABLE();
@@ -854,6 +856,9 @@ Event::EventType eventTypeFromString(const QString &eventType)
     }
     if (eventTypeLc == u"focustime") {
         return Event::EventType::FocusTime;
+    }
+    if (eventTypeLc == u"birthday") {
+        return Event::EventType::Birthday;
     }
     if (eventTypeLc == u"workinglocation") {
         return Event::EventType::WorkingLocation;

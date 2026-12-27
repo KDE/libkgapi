@@ -12,6 +12,7 @@
 #include "testutils.h"
 
 #include "account.h"
+#include "calendarservice.h"
 #include "event.h"
 #include "eventfetchjob.h"
 #include "types.h"
@@ -30,15 +31,30 @@ private Q_SLOTS:
         NetworkAccessManagerFactory::setFactory(new FakeNetworkAccessManagerFactory);
     }
 
+    void testFetchAll_data()
+    {
+        QTest::addColumn<bool>("fetchBirthdays");
+        QTest::newRow("default") << false;
+        QTest::newRow("include birthdays") << true;
+    }
+
     void testFetchAll()
     {
-        FakeNetworkAccessManagerFactory::get()->setScenarios(
-            {scenarioFromFile(QFINDTESTDATA("data/events_fetch_page1_request.txt"), QFINDTESTDATA("data/events_fetch_page1_response.txt")),
-             scenarioFromFile(QFINDTESTDATA("data/events_fetch_page2_request.txt"), QFINDTESTDATA("data/events_fetch_page2_response.txt"))});
+        QFETCH(bool, fetchBirthdays);
+        auto first = scenarioFromFile(QFINDTESTDATA("data/events_fetch_page1_request.txt"), QFINDTESTDATA("data/events_fetch_page1_response.txt"));
+        auto second = scenarioFromFile(QFINDTESTDATA("data/events_fetch_page2_request.txt"), QFINDTESTDATA("data/events_fetch_page2_response.txt"));
+        if (!fetchBirthdays) {
+            for (auto *scenario : {&first, &second}) {
+                scenario->requestUrl.setQuery(scenario->requestUrl.query().remove(QStringLiteral("eventTypes=birthday&")));
+            }
+        }
+        FakeNetworkAccessManagerFactory::get()->setScenarios({first, second});
         const EventsList events = {eventFromFile(QFINDTESTDATA("data/event1.json")), eventFromFile(QFINDTESTDATA("data/event2.json"))};
 
         auto account = AccountPtr::create(QStringLiteral("MockAccount"), QStringLiteral("MockToken"));
         auto job = new EventFetchJob(QStringLiteral("MockAccount"), account);
+        QVERIFY(!job->fetchBirthdays());
+        job->setFetchBirthdays(fetchBirthdays);
         QVERIFY(execJob(job));
         const auto items = job->items();
         QCOMPARE(items.count(), events.count());
@@ -48,6 +64,17 @@ private Q_SLOTS:
             QVERIFY(returnedEvent);
             QCOMPARE(*returnedEvent, *expectedEvent);
         }
+    }
+
+    void testAnniversary()
+    {
+        const auto event = CalendarService::JSONToEvent(
+            "{\"kind\":\"calendar#event\",\"id\":\"anniversary\",\"eventType\":\"birthday\","
+            "\"birthdayProperties\":{\"type\":\"anniversary\"},"
+            "\"start\":{\"date\":\"2026-04-20\"},\"end\":{\"date\":\"2026-04-21\"}}");
+        QVERIFY(event);
+        QCOMPARE(event->eventType(), Event::EventType::Birthday);
+        QCOMPARE(CalendarService::eventTypeToString(event->eventType()), QStringLiteral("birthday"));
     }
 
     void testFetchSingle()

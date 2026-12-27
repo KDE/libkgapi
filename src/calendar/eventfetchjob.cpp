@@ -27,6 +27,7 @@ public:
     QString filter;
     QString syncToken;
     QList<Event::EventType> eventTypes = { Event::EventType::Default, Event::EventType::FocusTime, Event::EventType::OutOfOffice };
+    bool fetchBirthdays = false;
     bool fetchDeleted = true;
     quint64 updatedTimestamp = 0;
     quint64 timeMin = 0;
@@ -63,6 +64,21 @@ void EventFetchJob::setFetchDeleted(bool fetchDeleted)
 bool EventFetchJob::fetchDeleted()
 {
     return d->fetchDeleted;
+}
+
+void EventFetchJob::setFetchBirthdays(bool fetchBirthdays)
+{
+    if (isRunning()) {
+        qCWarning(KGAPIDebug) << "Can't modify fetchBirthdays property when job is running";
+        return;
+    }
+
+    d->fetchBirthdays = fetchBirthdays;
+}
+
+bool EventFetchJob::fetchBirthdays() const
+{
+    return d->fetchBirthdays;
 }
 
 void EventFetchJob::setFetchOnlyUpdated(quint64 timestamp)
@@ -160,6 +176,9 @@ void EventFetchJob::start()
         }
         for (const auto eventType : std::as_const(d->eventTypes)) {
             query.addQueryItem(QStringLiteral("eventTypes"), CalendarService::eventTypeToString(eventType));
+        }
+        if (d->fetchBirthdays) {
+            query.addQueryItem(QStringLiteral("eventTypes"), CalendarService::eventTypeToString(Event::EventType::Birthday));
         }
         url.setQuery(query);
     } else {
