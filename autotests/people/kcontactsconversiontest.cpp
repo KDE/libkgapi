@@ -78,6 +78,25 @@ private Q_SLOTS:
         QCOMPARE(kphone.type(), KContacts::PhoneNumber::Cell);
     }
 
+    void testPhoneLabels()
+    {
+        using Phone = KContacts::PhoneNumber;
+        const auto check = [](const QString &label, Phone::Type type) {
+            PhoneNumber phone;
+            phone.setType(label);
+            auto number = phone.toKContactsPhoneNumber();
+            QCOMPARE(number.type(), type);
+            number.setType(type | Phone::Pref | Phone::Voice);
+            QCOMPARE(PhoneNumber::fromKContactsPhoneNumber(number).type(), label);
+        };
+        check(QStringLiteral("workMobile"), Phone::Work | Phone::Cell);
+        check(QStringLiteral("workPager"), Phone::Work | Phone::Pager);
+        check(QStringLiteral("homeFax"), Phone::Home | Phone::Fax);
+        check(QStringLiteral("workFax"), Phone::Work | Phone::Fax);
+        check(QStringLiteral("mobile"), Phone::Cell);
+        check(QStringLiteral("other"), Phone::Undefined);
+    }
+
     void testAddressConversion()
     {
         Address addr;

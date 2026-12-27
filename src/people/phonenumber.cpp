@@ -150,35 +150,40 @@ QJsonValue PhoneNumber::toJSON() const
     return obj;
 }
 
+namespace
+{
+using Phone = KContacts::PhoneNumber;
+// Match the most specific combination before individual flags such as Work or Pref.
+constexpr struct {
+    QLatin1StringView label;
+    Phone::Type flags;
+} phoneTypes[] = {
+    {QLatin1StringView("workMobile"), Phone::Work | Phone::Cell},
+    {QLatin1StringView("workPager"), Phone::Work | Phone::Pager},
+    {QLatin1StringView("workFax"), Phone::Work | Phone::Fax},
+    {QLatin1StringView("homeFax"), Phone::Home | Phone::Fax},
+    {QLatin1StringView("otherFax"), Phone::Fax},
+    {QLatin1StringView("mobile"), Phone::Cell},
+    {QLatin1StringView("pager"), Phone::Pager},
+    {QLatin1StringView("home"), Phone::Home},
+    {QLatin1StringView("work"), Phone::Work},
+    {QLatin1StringView("other"), Phone::Undefined},
+    {QLatin1StringView("main"), Phone::Pref},
+    {QLatin1StringView("googleVoice"), Phone::Voice},
+};
+}
+
 PhoneNumber PhoneNumber::fromKContactsPhoneNumber(const KContacts::PhoneNumber &phoneNumber)
 {
     PhoneNumber convertedPhoneNumber;
     convertedPhoneNumber.setValue(phoneNumber.number());
-
-    switch(phoneNumber.type()) {
-    case KContacts::PhoneNumber::Home:
-        convertedPhoneNumber.setType(QStringLiteral("home"));
-        break;
-    case KContacts::PhoneNumber::Work:
-        convertedPhoneNumber.setType(QStringLiteral("work"));
-        break;
-    case KContacts::PhoneNumber::Cell:
-        convertedPhoneNumber.setType(QStringLiteral("mobile"));
-        break;
-    case KContacts::PhoneNumber::Fax:
-        convertedPhoneNumber.setType(QStringLiteral("otherFax"));
-        break;
-    case KContacts::PhoneNumber::Pager:
-        convertedPhoneNumber.setType(QStringLiteral("pager"));
-        break;
-    case KContacts::PhoneNumber::Pref:
-        convertedPhoneNumber.setType(QStringLiteral("main"));
-        break;
-    case KContacts::PhoneNumber::Voice: // Unclear if it would be Google Voice
-    default:
-        break;
+    for (const auto &entry : phoneTypes) {
+        if (phoneNumber.type().testFlags(entry.flags)) {
+            convertedPhoneNumber.setType(entry.label.toString());
+            return convertedPhoneNumber;
+        }
     }
-
+    convertedPhoneNumber.setType(QStringLiteral("other"));
     return convertedPhoneNumber;
 }
 
@@ -196,31 +201,17 @@ QList<PhoneNumber> PhoneNumber::fromKContactsPhoneNumberList(const QList<KContac
 
 KContacts::PhoneNumber PhoneNumber::toKContactsPhoneNumber() const
 {
-    KContacts::PhoneNumber convertedPhoneNumber;
-    convertedPhoneNumber.setNumber(value());
-
-    const auto phoneType = type();
-    if (phoneType.compare(QStringLiteral("home"), Qt::CaseInsensitive) == 0) {
-        convertedPhoneNumber.setType(KContacts::PhoneNumber::Home);
-    } else if (phoneType.compare(QStringLiteral("work"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("workMobile"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("workPager"), Qt::CaseInsensitive) == 0) {
-        convertedPhoneNumber.setType(KContacts::PhoneNumber::Work);
-    } else if (phoneType.compare(QStringLiteral("mobile"), Qt::CaseInsensitive) == 0) {
-        convertedPhoneNumber.setType(KContacts::PhoneNumber::Cell);
-    } else if (phoneType.compare(QStringLiteral("homeFax"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("workFax"), Qt::CaseInsensitive) == 0 ||
-               phoneType.compare(QStringLiteral("otherFax"), Qt::CaseInsensitive) == 0) {
-        convertedPhoneNumber.setType(KContacts::PhoneNumber::Fax);
-    } else if (phoneType.compare(QStringLiteral("pager"), Qt::CaseInsensitive) == 0) {
-        convertedPhoneNumber.setType(KContacts::PhoneNumber::Pager);
-    } else if (phoneType.compare(QStringLiteral("main"), Qt::CaseInsensitive) == 0) {
-        convertedPhoneNumber.setType(KContacts::PhoneNumber::Pref);
-    } else if (phoneType.compare(QStringLiteral("googleVoice"), Qt::CaseInsensitive) == 0) {
-        convertedPhoneNumber.setType(KContacts::PhoneNumber::Voice);
+    Phone::Type flags = Phone::Undefined;
+    for (const auto &entry : phoneTypes) {
+        if (type().compare(entry.label, Qt::CaseInsensitive) == 0) {
+            flags = entry.flags;
+            break;
+        }
     }
-
-    return convertedPhoneNumber;
+    if (metadata().primary()) {
+        flags |= Phone::Pref;
+    }
+    return Phone(value(), flags);
 }
 
 } // namespace KGAPI2::People
