@@ -116,10 +116,22 @@ public:
         auto job = new AuthJob(account, apiKey, apiSecret);
         promise->d->job = job;
         job->setUsername(account->accountName());
-        connect(job, &AuthJob::finished, q, [this, job, apiKey, promise]() {
+        connect(job, &AuthJob::finished, q, [this, job, apiKey, apiSecret, promise]() {
             job->deleteLater();
+            if (job->error() == InvalidGrant) {
+                const auto account = job->account();
+                account->setAccessToken({});
+                account->setRefreshToken({});
+                account->setExpireDateTime({});
+                if (!mStore->storeAccount(apiKey, account)) {
+                    promise->d->setError(tr("Failed to clear the expired credentials"));
+                    return;
+                }
+                updateAccount(promise, apiKey, apiSecret, account, {});
+                return;
+            }
             if (job->error() != KGAPI2::NoError) {
-                promise->d->setError(tr("Failed to authenticate additional scopes"));
+                promise->d->setError(job->errorString());
                 return;
             }
 

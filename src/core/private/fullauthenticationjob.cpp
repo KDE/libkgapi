@@ -227,6 +227,8 @@ void FullAuthenticationJob::start()
     query.addQueryItem(QStringLiteral("redirect_uri"), QStringLiteral("http://127.0.0.1:%1").arg(d->mServerPort));
     query.addQueryItem(QStringLiteral("scope"), scopes.join(QLatin1Char(' ')));
     query.addQueryItem(QStringLiteral("response_type"), QStringLiteral("code"));
+    query.addQueryItem(QStringLiteral("access_type"), QStringLiteral("offline"));
+    query.addQueryItem(QStringLiteral("prompt"), QStringLiteral("consent"));
     if (!d->mUsername.isEmpty()) {
         query.addQueryItem(QStringLiteral("login_hint"), d->mUsername);
     }

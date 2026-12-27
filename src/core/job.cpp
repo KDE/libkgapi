@@ -160,6 +160,13 @@ void Job::Private::_k_replyReceived(QNetworkReply *reply)
         }
     }
 
+    if (replyCode == 0 && reply->error() != QNetworkReply::NoError) {
+        q->setError(NetworkError);
+        q->setErrorString(reply->errorString());
+        q->emitFinished();
+        return;
+    }
+
     const QByteArray rawData = reply->readAll();
 
     qCDebug(KGAPIDebug) << "Received reply from" << reply->url();

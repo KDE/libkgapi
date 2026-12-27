@@ -25,6 +25,7 @@ public:
     AccountPtr account() const;
 
 protected:
+    bool handleError(int statusCode, const QByteArray &rawData) override;
     void handleReply(const QNetworkReply *reply, const QByteArray &rawData) override;
     void dispatchRequest(QNetworkAccessManager *accessManager, const QNetworkRequest &request, const QByteArray &data, const QString &contentType) override;
     void start() override;
