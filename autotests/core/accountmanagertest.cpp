@@ -4,10 +4,14 @@
  * SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
  */
 
+#include <QDesktopServices>
 #include <QList>
 #include <QObject>
+#include <QPointer>
 #include <QSignalSpy>
 #include <QTest>
+
+#include <functional>
 
 #include "account.h"
 #include "accountmanager.h"
@@ -54,6 +58,31 @@ private:
     FakeAccountStorageFactory mStorageFactory;
 };
 
+class UrlHandler : public QObject
+{
+    Q_OBJECT
+public:
+    explicit UrlHandler(const std::function<void()> &callback)
+        : mCallback(callback)
+    {
+        QDesktopServices::setUrlHandler(QStringLiteral("https"), this, "open");
+    }
+
+    ~UrlHandler() override
+    {
+        QDesktopServices::unsetUrlHandler(QStringLiteral("https"));
+    }
+
+public Q_SLOTS:
+    void open(const QUrl &)
+    {
+        mCallback();
+    }
+
+private:
+    std::function<void()> mCallback;
+};
+
 class AccountManagerTest : public QObject
 {
     Q_OBJECT
@@ -90,6 +119,45 @@ private Q_SLOTS:
         const auto storeAccount = accountManager.fakeStore()->mStore.value(ApiKey1 + Account1);
         QVERIFY(storeAccount);
         QCOMPARE(*storeAccount, *account);
+    }
+
+    void testCancel()
+    {
+        int browserOpened = 0;
+        UrlHandler handler([&browserOpened] {
+            ++browserOpened;
+        });
+
+        TestableAccountManager accountManager;
+        const auto getAccount = [&accountManager] {
+            return accountManager.getAccount(ApiKey1, SecretKey1, Account1, {Account::peopleScopeUrl()});
+        };
+
+        // Before the request was started
+        QPointer<AccountPromise> promise = getAccount();
+        QSignalSpy earlySpy(promise.get(), &AccountPromise::finished);
+        promise->cancel();
+        promise->cancel();
+        QCOMPARE(earlySpy.count(), 1);
+        QVERIFY(promise->hasError());
+        QTRY_VERIFY(!promise);
+        QTest::qWait(50);
+        QCOMPARE(browserOpened, 0);
+
+        // While waiting for the user
+        promise = getAccount();
+        QTRY_COMPARE(browserOpened, 1);
+        QSignalSpy spy(promise.get(), &AccountPromise::finished);
+        promise->cancel();
+        QCOMPARE(spy.count(), 1);
+        QVERIFY(promise->hasError());
+        QVERIFY(!promise->account());
+
+        // The next request doesn't reuse the canceled one
+        const auto nextPromise = getAccount();
+        QVERIFY(nextPromise != promise);
+        QTRY_COMPARE(browserOpened, 2);
+        nextPromise->cancel();
     }
 
     void testGetExistingAccount()

@@ -37,6 +37,16 @@ public:
     bool hasError() const;
     QString errorText() const;
 
+    /**
+     * @brief Cancels the request, for example when the user gave up authenticating
+     *
+     * Emits @p finished() with an error, for everyone waiting for this account.
+     * Does nothing if the request has already finished.
+     *
+     * @since 6.10
+     */
+    void cancel();
+
 Q_SIGNALS:
     /**
      * @brief The retrieval has finished and the Account can be retrieved.
