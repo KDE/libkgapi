@@ -46,6 +46,8 @@ private Q_SLOTS:
             const auto returnedTask = items.at(i).dynamicCast<Task>();
             const auto expectedTask = tasks.at(i);
             QVERIFY(returnedTask);
+            // Not provided by the API, defaults to the current time
+            returnedTask->setCreated(expectedTask->created());
             QCOMPARE(*returnedTask, *expectedTask);
         }
     }
@@ -65,6 +67,8 @@ private Q_SLOTS:
         QCOMPARE(items.count(), 1);
         const auto returnedTask = items.at(0).dynamicCast<Task>();
         QVERIFY(returnedTask);
+        // Not provided by the API, defaults to the current time
+        returnedTask->setCreated(task->created());
         QCOMPARE(*returnedTask, *task);
     }
 };
