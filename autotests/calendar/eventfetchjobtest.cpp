@@ -6,6 +6,7 @@
 
 #include <QObject>
 #include <QTest>
+#include <QTimeZone>
 
 #include "calendartestutils.h"
 #include "fakenetworkaccessmanagerfactory.h"
@@ -106,6 +107,23 @@ private Q_SLOTS:
         QCOMPARE(job->isIncremental(), !expired);
         QCOMPARE(job->syncToken(), QStringLiteral("next-token"));
         QCOMPARE(job->items().size(), expired ? 1 : 2);
+    }
+
+    void testCalendarTimeZone()
+    {
+        FeedData feed;
+        const auto events = CalendarService::parseEventJSONFeed(
+            "{\"kind\":\"calendar#events\",\"timeZone\":\"America/New_York\",\"items\":[{"
+            "\"start\":{\"dateTime\":\"2026-07-01T16:00:00-03:00\"},"
+            "\"end\":{\"dateTime\":\"2026-07-01T16:00:00\",\"timeZone\":\"America/New_York\"},"
+            "\"originalStartTime\":{\"dateTime\":\"2026-07-01T19:00:00Z\"}}]}",
+            feed);
+        QCOMPARE(events.size(), 1);
+        const auto event = events.constFirst().dynamicCast<Event>();
+        QCOMPARE(event->dtStart().timeZone(), QTimeZone("America/New_York"));
+        QCOMPARE(event->dtStart().time(), QTime(15, 0));
+        QCOMPARE(event->dtEnd().time(), QTime(16, 0));
+        QCOMPARE(event->recurrenceId(), event->dtStart());
     }
 
     void testAnniversary()
