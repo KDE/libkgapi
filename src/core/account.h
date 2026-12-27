@@ -213,9 +213,7 @@ private:
      * determine whether completely new process of authentication is needed,
      * or whether just refreshing tokens is enough.
      *
-     * When m_scopesChanged is \p true and AuthJob successffulyperforms full
-     * re-authentication it sets this attribute to \p false and next time it
-     * will just refresh existing tokens until the scopes are changed again.
+     * AuthJob resets this flag after successful full authentication.
      */
     bool m_scopesChanged; // krazy:exclude=dpointer
 

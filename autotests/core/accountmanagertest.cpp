@@ -119,6 +119,14 @@ private Q_SLOTS:
         const auto storeAccount = accountManager.fakeStore()->mStore.value(ApiKey1 + Account1);
         QVERIFY(storeAccount);
         QCOMPARE(*storeAccount, *account);
+
+        FakeNetworkAccessManagerFactory::get()->setScenarios(
+            {scenarioFromFile(QFINDTESTDATA("data/accountmanager_refresh_request.txt"), QFINDTESTDATA("data/accountmanager_refresh_response.txt"), false)});
+        const auto refresh = accountManager.refreshTokens(ApiKey1, SecretKey1, Account1);
+        QSignalSpy refreshed(refresh, &AccountPromise::finished);
+        QVERIFY(refreshed.wait());
+        QVERIFY(refresh->account());
+        QCOMPARE(refresh->account()->accessToken(), QStringLiteral("NewAccessToken"));
     }
 
     void testCancel()
