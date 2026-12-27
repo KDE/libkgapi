@@ -52,6 +52,20 @@ private Q_SLOTS:
         }
     }
 
+    void testFetchIncompleteOnly()
+    {
+        auto scenario = scenarioFromFile(QFINDTESTDATA("data/tasks_fetch_page1_request.txt"), QFINDTESTDATA("data/tasks_fetch_page2_response.txt"));
+        scenario.requestUrl.setQuery(QStringLiteral("showDeleted=true&showCompleted=false&prettyPrint=false"));
+        FakeNetworkAccessManagerFactory::get()->setScenarios({scenario});
+
+        auto account = AccountPtr::create(QStringLiteral("MockAccount"), QStringLiteral("MockToken"));
+        auto job = new TaskFetchJob(QStringLiteral("MockAccount"), account);
+        job->setFetchCompleted(false);
+        QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::NoError);
+        QCOMPARE(job->items().size(), 1);
+    }
+
     void testFetchSingle()
     {
         FakeNetworkAccessManagerFactory::get()->setScenarios(
