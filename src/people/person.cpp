@@ -44,6 +44,7 @@
 #include "residence.h"
 #include "sipaddress.h"
 #include "skill.h"
+#include "source.h"
 #include "tagline.h"
 #include "url.h"
 #include "userdefined.h"
@@ -57,6 +58,40 @@
 namespace KGAPI2::People
 {
 using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+// Google replaces a whole list at once. Keep details KContacts cannot represent on unchanged entries.
+template<typename T, typename Project>
+QList<T> mergeContactFields(QList<T> original, const QList<T> &edited, Project project)
+{
+    if (original.isEmpty() || edited.isEmpty()) {
+        return edited;
+    }
+
+    QList<T> projected;
+    projected.reserve(original.size());
+    std::transform(original.cbegin(), original.cend(), std::back_inserter(projected), project);
+
+    QList<T> result;
+    result.reserve(edited.size());
+    for (const auto &entry : edited) {
+        const auto index = projected.indexOf(entry);
+        if (index < 0) {
+            result.append(entry);
+            continue;
+        }
+        projected.removeAt(index);
+        const auto match = original.takeAt(index);
+        // Do not copy read-only profile data into the contact.
+        const auto source = match.metadata().source().type();
+        if (source == Source::Type::CONTACT || source == Source::Type::SOURCE_TYPE_UNSPECIFIED) {
+            result.append(match);
+        }
+    }
+    return result;
+}
+}
 
 class Person::Private
 {
@@ -176,9 +211,15 @@ public:
             birthdays = {birthday};
         }
 
-        emailAddresses = EmailAddress::fromKContactsEmailList(addressee.emailList());
-        phoneNumbers = PhoneNumber::fromKContactsPhoneNumberList(addressee.phoneNumbers());
-        addresses = Address::fromKContactsAddressList(addressee.addresses());
+        emailAddresses = mergeContactFields(std::move(emailAddresses), EmailAddress::fromKContactsEmailList(addressee.emailList()), [](const EmailAddress &email) {
+            return EmailAddress::fromKContactsEmail(email.toKContactsEmail());
+        });
+        phoneNumbers = mergeContactFields(std::move(phoneNumbers), PhoneNumber::fromKContactsPhoneNumberList(addressee.phoneNumbers()), [](const PhoneNumber &phone) {
+            return PhoneNumber::fromKContactsPhoneNumber(phone.toKContactsPhoneNumber());
+        });
+        addresses = mergeContactFields(std::move(addresses), Address::fromKContactsAddressList(addressee.addresses()), [](const Address &address) {
+            return Address::fromKContactsAddress(address.toKContactsAddress());
+        });
 
         const auto addresseeProfession = addressee.profession();
         if (addresseeProfession.isEmpty()) {
