@@ -186,6 +186,8 @@ enum Error {
     NetworkError = 8, ///< LibKGAPI error - standard network request returned a different code than 200.
     AuthCancelled = 9, ///< LibKGAPI error - when the authentication dialog is canceled.
 
+    InvalidGrant = 10, ///< The refresh token was rejected and a new sign-in is required.
+
     /* Following error codes identify Google errors */
     OK = 200, ///< Request successfully executed.
     Created = 201, ///< Create request successfully executed.

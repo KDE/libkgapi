@@ -197,6 +197,72 @@ private Q_SLOTS:
         QCOMPARE(*promise->account(), *insertedAccount);
     }
 
+    void testReauthenticateAfterInvalidGrant()
+    {
+        FakeAuthBrowser authBrowser;
+        auto scenario = scenarioFromFile(QFINDTESTDATA("data/accountmanager_refresh_request.txt"), QFINDTESTDATA("data/accountmanager_refresh_response.txt"), false);
+        scenario.responseCode = 400;
+        scenario.responseData = "{\"error\":\"invalid_grant\"}";
+        auto signIn = scenarioFromFile(QFINDTESTDATA("data/accountmanager_part1_request.txt"), QFINDTESTDATA("data/accountmanager_part1_response.txt"), false);
+        signIn.responseData.replace("FakeRefreshToken", "ReplacementToken");
+        FakeNetworkAccessManagerFactory::get()->setScenarios(
+            {scenario, signIn, scenarioFromFile(QFINDTESTDATA("data/accountinfo_fetch_request.txt"), QFINDTESTDATA("data/accountinfo_fetch_response.txt"))});
+
+        TestableAccountManager accountManager;
+        auto account = accountManager.fakeStore()->generateAccount(ApiKey1, Account1, {Account::calendarScopeUrl()});
+        account->setRefreshToken(QStringLiteral("FakeRefreshToken"));
+        auto promise = accountManager.refreshTokens(ApiKey1, SecretKey1, Account1);
+        QSignalSpy spy(promise, &AccountPromise::finished);
+        QVERIFY(spy.wait());
+        QVERIFY(promise->account());
+        QCOMPARE(promise->account()->accessToken(), QStringLiteral("FakeAccessToken"));
+        QCOMPARE(accountManager.fakeStore()->mStore.value(ApiKey1 + Account1)->refreshToken(), QStringLiteral("ReplacementToken"));
+    }
+
+    void testInvalidGrant()
+    {
+        auto scenario = scenarioFromFile(QFINDTESTDATA("data/accountmanager_refresh_request.txt"), QFINDTESTDATA("data/accountmanager_refresh_response.txt"), false);
+        scenario.responseCode = 400;
+        scenario.responseData = "{\"error\":\"invalid_grant\"}";
+        FakeNetworkAccessManagerFactory::get()->setScenarios({scenario});
+
+        TestableAccountManager accountManager;
+        auto account = accountManager.fakeStore()->generateAccount(ApiKey1, Account1, {Account::calendarScopeUrl()});
+        account->setRefreshToken(QStringLiteral("FakeRefreshToken"));
+        bool browserOpened = false;
+        UrlHandler handler([&browserOpened] {
+            browserOpened = true;
+        });
+        auto promise = accountManager.refreshTokens(ApiKey1, SecretKey1, Account1);
+        QSignalSpy spy(promise, &AccountPromise::finished);
+        QTRY_VERIFY(browserOpened);
+        const auto stored = accountManager.fakeStore()->mStore.value(ApiKey1 + Account1);
+        QVERIFY(stored);
+        QVERIFY(stored->refreshToken().isEmpty());
+        QVERIFY(stored->accessToken().isEmpty());
+        QVERIFY(stored->expireDateTime().isNull());
+        QCOMPARE(spy.count(), 0);
+        promise->cancel();
+        QCOMPARE(spy.count(), 1);
+    }
+
+    void testOtherRefreshError()
+    {
+        auto scenario = scenarioFromFile(QFINDTESTDATA("data/accountmanager_refresh_request.txt"), QFINDTESTDATA("data/accountmanager_refresh_response.txt"), false);
+        scenario.responseCode = 400;
+        scenario.responseData = "{\"error\":\"invalid_client\"}";
+        FakeNetworkAccessManagerFactory::get()->setScenarios({scenario});
+
+        TestableAccountManager accountManager;
+        auto account = accountManager.fakeStore()->generateAccount(ApiKey1, Account1, {Account::calendarScopeUrl()});
+        account->setRefreshToken(QStringLiteral("FakeRefreshToken"));
+        auto promise = accountManager.refreshTokens(ApiKey1, SecretKey1, Account1);
+        QSignalSpy spy(promise, &AccountPromise::finished);
+        QVERIFY(spy.wait());
+        QVERIFY(promise->hasError());
+        QCOMPARE(account->refreshToken(), QStringLiteral("FakeRefreshToken"));
+    }
+
     void testRefreshTokens()
     {
         FakeAuthBrowser authBrowser;

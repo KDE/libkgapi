@@ -12,6 +12,7 @@
 #include "refreshtokensjob_p.h"
 
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QNetworkAccessManager>
 #include <QNetworkCookieJar>
 #include <QNetworkRequest>
@@ -80,6 +81,16 @@ void RefreshTokensJob::start()
     qCDebug(KGAPIDebug) << "Requesting token refresh.";
 
     enqueueRequest(request, params.toString(QUrl::FullyEncoded).toLatin1());
+}
+
+bool RefreshTokensJob::handleError(int statusCode, const QByteArray &rawData)
+{
+    if (statusCode != BadRequest || QJsonDocument::fromJson(rawData).object().value(QStringLiteral("error")).toString() != QLatin1StringView("invalid_grant")) {
+        return false;
+    }
+
+    d->emitError(InvalidGrant, tr("The refresh token is no longer valid. Sign in again."));
+    return true;
 }
 
 void RefreshTokensJob::handleReply(const QNetworkReply *reply, const QByteArray &rawData)
