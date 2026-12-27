@@ -3,6 +3,7 @@ Content-type: application/json; charset=UTF-8
 
 {
   "kind": "calendar#events",
+  "nextSyncToken": "next-token",
   "defaultReminders": [
     {
       "minutes": 10,
