@@ -6,6 +6,7 @@
 
 #include <QObject>
 #include <QTest>
+#include <QUrlQuery>
 
 #include <KContacts/Picture>
 
@@ -33,6 +34,45 @@ private Q_SLOTS:
     void initTestCase()
     {
         NetworkAccessManagerFactory::setFactory(new FakeNetworkAccessManagerFactory);
+    }
+
+    void testExpiredSyncToken()
+    {
+        const auto token = QStringLiteral("old");
+        auto url = PeopleService::fetchAllContactsUrl(token);
+        QUrlQuery query(url);
+        query.addQueryItem(QStringLiteral("prettyPrint"), QStringLiteral("false"));
+        url.setQuery(query);
+        auto nextPage = PeopleService::fetchAllContactsUrl(token);
+        QUrlQuery pageQuery(nextPage);
+        pageQuery.addQueryItem(QStringLiteral("pageToken"), QStringLiteral("more"));
+        pageQuery.addQueryItem(QStringLiteral("prettyPrint"), QStringLiteral("false"));
+        nextPage.setQuery(pageQuery);
+        const auto full = scenarioFromFile(QFINDTESTDATA("data/connections_initial_fetch_request.txt"), QFINDTESTDATA("data/connections_full_fetch_response.txt"));
+        FakeNetworkAccessManagerFactory::get()->setScenarios({
+            {url, QNetworkAccessManager::GetOperation, {}, 200, R"({"connections":[{"resourceName":"people/old"}],"nextPageToken":"more"})"},
+            {nextPage, QNetworkAccessManager::GetOperation, {}, 400, R"({"error":{"details":[{"reason":"EXPIRED_SYNC_TOKEN"}]}})"},
+            full,
+        });
+
+        auto job = new PersonFetchJob(AccountPtr::create(QStringLiteral("MockAccount"), QStringLiteral("MockToken")));
+        job->setSyncToken(token);
+        QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::NoError);
+        QVERIFY(job->syncToken().isEmpty());
+        QVERIFY(!job->receivedSyncToken().isEmpty());
+        QCOMPARE(job->items().size(), 2);
+    }
+
+    void testInvalidRequestWithoutSyncToken()
+    {
+        auto request = scenarioFromFile(QFINDTESTDATA("data/connections_initial_fetch_request.txt"), QFINDTESTDATA("data/connections_full_fetch_response.txt"));
+        request.responseCode = KGAPI2::BadRequest;
+        request.responseData = R"({"error":{"status":"INVALID_ARGUMENT"}})";
+        FakeNetworkAccessManagerFactory::get()->setScenarios({request});
+        auto job = new PersonFetchJob(AccountPtr::create(QStringLiteral("MockAccount"), QStringLiteral("MockToken")));
+        QVERIFY(execJob(job));
+        QCOMPARE(job->error(), KGAPI2::BadRequest);
     }
 
     void testFetch_data()

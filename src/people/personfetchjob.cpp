@@ -134,27 +134,34 @@ QString PersonFetchJob::receivedSyncToken() const
 
 void PersonFetchJob::start()
 {
+    d->receivedSyncToken.clear();
     d->startFetch();
 }
 
 bool PersonFetchJob::handleError(int statusCode, const QByteArray &rawData)
 {
+    if (!d->personResourceName.isEmpty() || d->syncToken.isEmpty()) {
+        return FetchJob::handleError(statusCode, rawData);
+    }
+
+    bool expired = statusCode == KGAPI2::Gone;
     if (statusCode == KGAPI2::BadRequest) {
         const auto error = QJsonDocument::fromJson(rawData);
-        if (error[u"error"][u"status"].toString() == u"INVALID_ARGUMENT") {
-            qCDebug(KGAPIDebug) << "Sync token is invalid, redoing request with no syncToken";
-            d->syncToken.clear();
-            d->startFetch();
-            return true;
-        }
+        expired = error[u"error"][u"status"].toString() == u"INVALID_ARGUMENT";
         for (const auto detail : error[u"error"][u"details"].toArray()) {
             if (detail[u"reason"].toString() == u"EXPIRED_SYNC_TOKEN") {
-                qCDebug(KGAPIDebug) << "Sync token expired, redoing request with no syncToken";
-                d->syncToken.clear();
-                d->startFetch();
-                return true;
+                expired = true;
+                break;
             }
         }
+    }
+
+    if (expired) {
+        // Discard any incremental pages before starting the full sync.
+        setSyncToken({});
+        FetchJob::aboutToStart();
+        start();
+        return true;
     }
 
     return FetchJob::handleError(statusCode, rawData);
