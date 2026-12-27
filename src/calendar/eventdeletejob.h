@@ -84,6 +84,7 @@ protected:
      * @brief KGAPI2::Job::start implementation
      */
     void start() override;
+    bool handleError(int errorCode, const QByteArray &rawData) override;
 
     /**
      * @brief KGAPI2::Job::handleReply implementation
