@@ -98,7 +98,7 @@ msgctxt "KGAPI2::EventCreateJob|"
 msgid "Invalid response content type"
 msgstr ""
 
-#: src/calendar/eventfetchjob.cpp:201
+#: src/calendar/eventfetchjob.cpp:230
 msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr ""
@@ -128,35 +128,35 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr ""
 
-#: src/core/accountmanager.cpp:95
+#: src/core/accountmanager.cpp:100
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to authenticate additional scopes"
+msgid "Failed to clear the expired credentials"
 msgstr ""
 
-#: src/core/accountmanager.cpp:211 src/core/accountmanager.cpp:250
-#: src/core/accountmanager.cpp:273
+#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
+#: src/core/accountmanager.cpp:285
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr ""
 
-#: src/core/authjob.cpp:105
+#: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
 msgid "Account name is empty"
 msgstr ""
 
-#: src/core/job.cpp:192
+#: src/core/job.cpp:203
 #, fuzzy
 #| msgid "Bad request."
 msgctxt "KGAPI2::Job|"
 msgid "Bad request."
 msgstr "खराब विनंती."
 
-#: src/core/job.cpp:202
+#: src/core/job.cpp:213
 msgctxt "KGAPI2::Job|"
 msgid "Invalid authentication."
 msgstr ""
 
-#: src/core/job.cpp:213
+#: src/core/job.cpp:224
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -165,7 +165,7 @@ msgid ""
 "Google replied '%1'"
 msgstr ""
 
-#: src/core/job.cpp:224
+#: src/core/job.cpp:235
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -174,7 +174,7 @@ msgid ""
 "Google replied '%1'"
 msgstr ""
 
-#: src/core/job.cpp:235
+#: src/core/job.cpp:246
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -183,7 +183,7 @@ msgid ""
 "Google replied '%1'"
 msgstr ""
 
-#: src/core/job.cpp:246
+#: src/core/job.cpp:257
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -192,7 +192,7 @@ msgid ""
 "Google replied '%1'"
 msgstr ""
 
-#: src/core/job.cpp:257
+#: src/core/job.cpp:268
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -201,7 +201,7 @@ msgid ""
 "Google replied '%1'"
 msgstr ""
 
-#: src/core/job.cpp:276
+#: src/core/job.cpp:287
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -210,7 +210,7 @@ msgid ""
 "Google replied '%1'"
 msgstr ""
 
-#: src/core/job.cpp:300
+#: src/core/job.cpp:311
 #, fuzzy, qt-format
 #| msgid "Unknown service '%1'"
 msgctxt "KGAPI2::Job|"
@@ -271,6 +271,11 @@ msgid "Failed to parse server response."
 msgstr ""
 
 #: src/core/private/refreshtokensjob.cpp:92
+msgctxt "KGAPI2::RefreshTokensJob|"
+msgid "The refresh token is no longer valid. Sign in again."
+msgstr ""
+
+#: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "Failed to parse newly fetched tokens"
 msgstr ""
@@ -435,7 +440,12 @@ msgctxt "KGAPI2::People::PersonCreateJob|"
 msgid "Invalid response content type"
 msgstr ""
 
-#: src/people/personmodifyjob.cpp:104
+#: src/people/personmodifyjob.cpp:95
+msgctxt "KGAPI2::People::PersonModifyJob|"
+msgid "No contact fields were selected for update."
+msgstr ""
+
+#: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "Invalid response content type"
 msgstr ""
@@ -455,7 +465,7 @@ msgctxt "KGAPI2::TaskCreateJob|"
 msgid "Invalid response content type"
 msgstr ""
 
-#: src/tasks/taskfetchjob.cpp:216
+#: src/tasks/taskfetchjob.cpp:218
 msgctxt "KGAPI2::TaskFetchJob|"
 msgid "Invalid response content type"
 msgstr ""

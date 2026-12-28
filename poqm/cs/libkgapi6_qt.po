@@ -101,7 +101,7 @@ msgctxt "KGAPI2::EventCreateJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
-#: src/calendar/eventfetchjob.cpp:201
+#: src/calendar/eventfetchjob.cpp:230
 msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
@@ -131,33 +131,36 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
-#: src/core/accountmanager.cpp:95
+#: src/core/accountmanager.cpp:100
+#, fuzzy
+#| msgctxt "KGAPI2::NewTokensFetchJob|"
+#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to authenticate additional scopes"
-msgstr "Nepodařilo se ověřit další rozsahy"
+msgid "Failed to clear the expired credentials"
+msgstr "Selhala analýza odpovědi serveru."
 
-#: src/core/accountmanager.cpp:211 src/core/accountmanager.cpp:250
-#: src/core/accountmanager.cpp:273
+#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
+#: src/core/accountmanager.cpp:285
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "Nepodařilo se otevřít úložiště účtů"
 
-#: src/core/authjob.cpp:105
+#: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
 msgid "Account name is empty"
 msgstr "Název účtu je prázdný"
 
-#: src/core/job.cpp:192
+#: src/core/job.cpp:203
 msgctxt "KGAPI2::Job|"
 msgid "Bad request."
 msgstr "Neplatný požadavek."
 
-#: src/core/job.cpp:202
+#: src/core/job.cpp:213
 msgctxt "KGAPI2::Job|"
 msgid "Invalid authentication."
 msgstr "Neplatné ověření."
 
-#: src/core/job.cpp:213
+#: src/core/job.cpp:224
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -169,7 +172,7 @@ msgstr ""
 "\n"
 "Google odpověděl '%1'"
 
-#: src/core/job.cpp:224
+#: src/core/job.cpp:235
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -181,7 +184,7 @@ msgstr ""
 "\n"
 "Google odpověděl '%1'"
 
-#: src/core/job.cpp:235
+#: src/core/job.cpp:246
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -193,7 +196,7 @@ msgstr ""
 "\n"
 "Google odpověděl '%1'"
 
-#: src/core/job.cpp:246
+#: src/core/job.cpp:257
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -205,7 +208,7 @@ msgstr ""
 "\n"
 "Google odpověděl '%1'"
 
-#: src/core/job.cpp:257
+#: src/core/job.cpp:268
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -217,7 +220,7 @@ msgstr ""
 "\n"
 "Google odpověděl '%1'"
 
-#: src/core/job.cpp:276
+#: src/core/job.cpp:287
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -229,7 +232,7 @@ msgstr ""
 "\n"
 "Google odpověděl '%1'"
 
-#: src/core/job.cpp:300
+#: src/core/job.cpp:311
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -288,6 +291,11 @@ msgid "Failed to parse server response."
 msgstr "Selhala analýza odpovědi serveru."
 
 #: src/core/private/refreshtokensjob.cpp:92
+msgctxt "KGAPI2::RefreshTokensJob|"
+msgid "The refresh token is no longer valid. Sign in again."
+msgstr ""
+
+#: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "Failed to parse newly fetched tokens"
 msgstr "Selhala analýza nově stažených tokenů"
@@ -452,7 +460,12 @@ msgctxt "KGAPI2::People::PersonCreateJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
-#: src/people/personmodifyjob.cpp:104
+#: src/people/personmodifyjob.cpp:95
+msgctxt "KGAPI2::People::PersonModifyJob|"
+msgid "No contact fields were selected for update."
+msgstr ""
+
+#: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
@@ -472,7 +485,7 @@ msgctxt "KGAPI2::TaskCreateJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
-#: src/tasks/taskfetchjob.cpp:216
+#: src/tasks/taskfetchjob.cpp:218
 msgctxt "KGAPI2::TaskFetchJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
@@ -496,3 +509,7 @@ msgstr "Neplatný typ obsahu odpovědi"
 msgctxt "KGAPI2::TaskModifyJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
+
+#~ msgctxt "KGAPI2::AccountManager|"
+#~ msgid "Failed to authenticate additional scopes"
+#~ msgstr "Nepodařilo se ověřit další rozsahy"
