@@ -98,12 +98,12 @@ msgctxt "KGAPI2::EventCreateJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
 
-#: src/calendar/eventfetchjob.cpp:201
+#: src/calendar/eventfetchjob.cpp:230
 msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 msgctxt "KGAPI2::EventModifyJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
@@ -128,53 +128,52 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
 
-#: src/core/accountmanager.cpp:96
-msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to authenticate additional scopes"
-msgstr "Failed to authenticate additional scopes"
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgctxt "KGAPI2::FullAuthenticationJob|"
+#| msgid "Authentication successful"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "Authentication successful"
 
-#: src/core/accountmanager.cpp:212 src/core/accountmanager.cpp:251
-#: src/core/accountmanager.cpp:274
+#: src/core/accountmanager.cpp:127
+#, fuzzy
+#| msgctxt "KGAPI2::NewTokensFetchJob|"
+#| msgid "Failed to parse server response."
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to clear the expired credentials"
+msgstr "Failed to parse server response."
+
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "Failed to open account store"
 
-#: src/core/authjob.cpp:105
+#: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
 msgid "Account name is empty"
 msgstr "Account name is empty"
 
-#: src/core/job.cpp:192
+#: src/core/job.cpp:203
 msgctxt "KGAPI2::Job|"
 msgid "Bad request."
 msgstr "Bad request."
 
-#: src/core/job.cpp:202
+#: src/core/job.cpp:213
 msgctxt "KGAPI2::Job|"
 msgid "Invalid authentication."
 msgstr "Invalid authentication."
-
-#: src/core/job.cpp:213
-#, qt-format
-msgctxt "KGAPI2::Job|"
-msgid ""
-"Requested resource is forbidden.\n"
-"\n"
-"Google replied '%1'"
-msgstr ""
-"Requested resource is forbidden.\n"
-"\n"
-"Google replied '%1'"
 
 #: src/core/job.cpp:224
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
-"Requested resource does not exist.\n"
+"Requested resource is forbidden.\n"
 "\n"
 "Google replied '%1'"
 msgstr ""
-"Requested resource does not exist.\n"
+"Requested resource is forbidden.\n"
 "\n"
 "Google replied '%1'"
 
@@ -182,6 +181,18 @@ msgstr ""
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
+"Requested resource does not exist.\n"
+"\n"
+"Google replied '%1'"
+msgstr ""
+"Requested resource does not exist.\n"
+"\n"
+"Google replied '%1'"
+
+#: src/core/job.cpp:246
+#, qt-format
+msgctxt "KGAPI2::Job|"
+msgid ""
 "Conflict. Remote resource is newer than local.\n"
 "\n"
 "Google replied '%1'"
@@ -190,7 +201,7 @@ msgstr ""
 "\n"
 "Google replied '%1'"
 
-#: src/core/job.cpp:246
+#: src/core/job.cpp:257
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -202,7 +213,7 @@ msgstr ""
 "\n"
 "Google replied '%1'"
 
-#: src/core/job.cpp:257
+#: src/core/job.cpp:268
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -214,7 +225,7 @@ msgstr ""
 "\n"
 "Google replied '%1'"
 
-#: src/core/job.cpp:276
+#: src/core/job.cpp:287
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -226,7 +237,7 @@ msgstr ""
 "\n"
 "Google replied '%1'"
 
-#: src/core/job.cpp:300
+#: src/core/job.cpp:311
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -285,6 +296,11 @@ msgid "Failed to parse server response."
 msgstr "Failed to parse server response."
 
 #: src/core/private/refreshtokensjob.cpp:92
+msgctxt "KGAPI2::RefreshTokensJob|"
+msgid "The refresh token is no longer valid. Sign in again."
+msgstr ""
+
+#: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "Failed to parse newly fetched tokens"
 msgstr "Failed to parse newly fetched tokens"
@@ -449,17 +465,22 @@ msgctxt "KGAPI2::People::PersonCreateJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
 
-#: src/people/personmodifyjob.cpp:104
+#: src/people/personmodifyjob.cpp:95
+msgctxt "KGAPI2::People::PersonModifyJob|"
+msgid "No contact fields were selected for update."
+msgstr ""
+
+#: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
 
-#: src/people/personphotodeletejob.cpp:87
+#: src/people/personphotodeletejob.cpp:89
 msgctxt "KGAPI2::People::PersonPhotoDeleteJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
 
-#: src/people/personphotoupdatejob.cpp:97
+#: src/people/personphotoupdatejob.cpp:99
 msgctxt "KGAPI2::People::PersonPhotoUpdateJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
@@ -469,7 +490,7 @@ msgctxt "KGAPI2::TaskCreateJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
 
-#: src/tasks/taskfetchjob.cpp:216
+#: src/tasks/taskfetchjob.cpp:218
 msgctxt "KGAPI2::TaskFetchJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
@@ -493,6 +514,10 @@ msgstr "Invalid response content type"
 msgctxt "KGAPI2::TaskModifyJob|"
 msgid "Invalid response content type"
 msgstr "Invalid response content type"
+
+#~ msgctxt "KGAPI2::AccountManager|"
+#~ msgid "Failed to authenticate additional scopes"
+#~ msgstr "Failed to authenticate additional scopes"
 
 #~ msgctxt "KGAPI2::ContactCreateJob|"
 #~ msgid "Invalid response content type"

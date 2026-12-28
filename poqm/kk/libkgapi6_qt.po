@@ -130,14 +130,14 @@ msgctxt "KGAPI2::EventCreateJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/calendar/eventfetchjob.cpp:201
+#: src/calendar/eventfetchjob.cpp:230
 #, fuzzy
 #| msgid "Unknown reply content type."
 msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 #, fuzzy
 #| msgid "Unknown reply content type."
 msgctxt "KGAPI2::EventModifyJob|"
@@ -170,37 +170,46 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/core/accountmanager.cpp:96
-msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to authenticate additional scopes"
-msgstr ""
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgid "Authentication cancelled"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "Аутентификация доғарылды"
 
-#: src/core/accountmanager.cpp:212 src/core/accountmanager.cpp:251
-#: src/core/accountmanager.cpp:274
+#: src/core/accountmanager.cpp:127
+#, fuzzy
+#| msgid "Failed to parse newly fetched tokens"
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to clear the expired credentials"
+msgstr "Жаңа келген сөйлемді талдау жаңылысы"
+
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 #, fuzzy
 #| msgid "Failed to parse newly fetched tokens"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "Жаңа келген сөйлемді талдау жаңылысы"
 
-#: src/core/authjob.cpp:105
+#: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
 msgid "Account name is empty"
 msgstr ""
 
-#: src/core/job.cpp:192
+#: src/core/job.cpp:203
 #, fuzzy
 #| msgid "Bad request."
 msgctxt "KGAPI2::Job|"
 msgid "Bad request."
 msgstr "Жарамсыз талап"
 
-#: src/core/job.cpp:202
+#: src/core/job.cpp:213
 msgctxt "KGAPI2::Job|"
 msgid "Invalid authentication."
 msgstr ""
 
-#: src/core/job.cpp:213
+#: src/core/job.cpp:224
 #, fuzzy, qt-format
 #| msgid ""
 #| "Requested resource is forbidden.\n"
@@ -216,7 +225,7 @@ msgstr ""
 "\n"
 "Google жауабы '%1'"
 
-#: src/core/job.cpp:224
+#: src/core/job.cpp:235
 #, fuzzy, qt-format
 #| msgid ""
 #| "Requested resource does not exist.\n"
@@ -232,7 +241,7 @@ msgstr ""
 "\n"
 "Google жауабы '%1'"
 
-#: src/core/job.cpp:235
+#: src/core/job.cpp:246
 #, fuzzy, qt-format
 #| msgid ""
 #| "Conflict. Remote resource is newer than local.\n"
@@ -248,7 +257,7 @@ msgstr ""
 "\n"
 "Google жауабы '%1'"
 
-#: src/core/job.cpp:246
+#: src/core/job.cpp:257
 #, fuzzy, qt-format
 #| msgid ""
 #| "Requested resource does not exist anymore.\n"
@@ -264,7 +273,7 @@ msgstr ""
 "\n"
 "Google жауабы '%1'"
 
-#: src/core/job.cpp:257
+#: src/core/job.cpp:268
 #, fuzzy, qt-format
 #| msgid ""
 #| "Internal server error. Try again later.\n"
@@ -280,7 +289,7 @@ msgstr ""
 "\n"
 "Google жауабы '%1'"
 
-#: src/core/job.cpp:276
+#: src/core/job.cpp:287
 #, fuzzy, qt-format
 #| msgid ""
 #| "User quota exceeded. Try again later.\n"
@@ -296,7 +305,7 @@ msgstr ""
 "\n"
 "Google жауабы '%1'"
 
-#: src/core/job.cpp:300
+#: src/core/job.cpp:311
 #, fuzzy, qt-format
 #| msgid ""
 #| "Unknown error.\n"
@@ -365,6 +374,11 @@ msgid "Failed to parse server response."
 msgstr "Жаңа келген сөйлемді талдау жаңылысы"
 
 #: src/core/private/refreshtokensjob.cpp:92
+msgctxt "KGAPI2::RefreshTokensJob|"
+msgid "The refresh token is no longer valid. Sign in again."
+msgstr ""
+
+#: src/core/private/refreshtokensjob.cpp:103
 #, fuzzy
 #| msgid "Failed to parse newly fetched tokens"
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -589,21 +603,26 @@ msgctxt "KGAPI2::People::PersonCreateJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/people/personmodifyjob.cpp:104
+#: src/people/personmodifyjob.cpp:95
+msgctxt "KGAPI2::People::PersonModifyJob|"
+msgid "No contact fields were selected for update."
+msgstr ""
+
+#: src/people/personmodifyjob.cpp:126
 #, fuzzy
 #| msgid "Unknown reply content type."
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/people/personphotodeletejob.cpp:87
+#: src/people/personphotodeletejob.cpp:89
 #, fuzzy
 #| msgid "Unknown reply content type."
 msgctxt "KGAPI2::People::PersonPhotoDeleteJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/people/personphotoupdatejob.cpp:97
+#: src/people/personphotoupdatejob.cpp:99
 #, fuzzy
 #| msgid "Unknown reply content type."
 msgctxt "KGAPI2::People::PersonPhotoUpdateJob|"
@@ -617,7 +636,7 @@ msgctxt "KGAPI2::TaskCreateJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/tasks/taskfetchjob.cpp:216
+#: src/tasks/taskfetchjob.cpp:218
 #, fuzzy
 #| msgid "Unknown reply content type."
 msgctxt "KGAPI2::TaskFetchJob|"

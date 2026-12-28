@@ -93,12 +93,12 @@ msgctxt "KGAPI2::EventCreateJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
 
-#: src/calendar/eventfetchjob.cpp:201
+#: src/calendar/eventfetchjob.cpp:230
 msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 msgctxt "KGAPI2::EventModifyJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
@@ -123,33 +123,44 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
 
-#: src/core/accountmanager.cpp:96
-msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to authenticate additional scopes"
-msgstr "დამატებითი დიაპაზონების ავთენტიკაციის შეცდომა"
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgctxt "KGAPI2::FullAuthenticationJob|"
+#| msgid "Authentication successful"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "ავთენტიკაცია წარმატებულია"
 
-#: src/core/accountmanager.cpp:212 src/core/accountmanager.cpp:251
-#: src/core/accountmanager.cpp:274
+#: src/core/accountmanager.cpp:127
+#, fuzzy
+#| msgctxt "KGAPI2::NewTokensFetchJob|"
+#| msgid "Failed to parse server response."
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to clear the expired credentials"
+msgstr "სერვერის პასუხის დამუშავების შეცდომა."
+
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "ანგარიშის მაღაზიის გახსნის შეცდომა"
 
-#: src/core/authjob.cpp:105
+#: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
 msgid "Account name is empty"
 msgstr "ანგარიშის სახელი ცარიელია"
 
-#: src/core/job.cpp:192
+#: src/core/job.cpp:203
 msgctxt "KGAPI2::Job|"
 msgid "Bad request."
 msgstr "ცუდი მოთხოვნა."
 
-#: src/core/job.cpp:202
+#: src/core/job.cpp:213
 msgctxt "KGAPI2::Job|"
 msgid "Invalid authentication."
 msgstr "არასწორი ავთენტიკაცია."
 
-#: src/core/job.cpp:213
+#: src/core/job.cpp:224
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -161,7 +172,7 @@ msgstr ""
 "\n"
 "Google-ის პასუხია: \"%1\""
 
-#: src/core/job.cpp:224
+#: src/core/job.cpp:235
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -173,7 +184,7 @@ msgstr ""
 "\n"
 "Google-ის პასუხია: \"%1\""
 
-#: src/core/job.cpp:235
+#: src/core/job.cpp:246
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -185,7 +196,7 @@ msgstr ""
 "\n"
 "Google-ის პასუხია \"%1\""
 
-#: src/core/job.cpp:246
+#: src/core/job.cpp:257
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -197,7 +208,7 @@ msgstr ""
 "\n"
 "Google-ის პასუხი: \"%1\""
 
-#: src/core/job.cpp:257
+#: src/core/job.cpp:268
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -209,7 +220,7 @@ msgstr ""
 "\n"
 "Google-ის პასუხი: \"%1\""
 
-#: src/core/job.cpp:276
+#: src/core/job.cpp:287
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -221,7 +232,7 @@ msgstr ""
 "\n"
 "Google-ის პასუხია: \"%1\""
 
-#: src/core/job.cpp:300
+#: src/core/job.cpp:311
 #, qt-format
 msgctxt "KGAPI2::Job|"
 msgid ""
@@ -280,6 +291,11 @@ msgid "Failed to parse server response."
 msgstr "სერვერის პასუხის დამუშავების შეცდომა."
 
 #: src/core/private/refreshtokensjob.cpp:92
+msgctxt "KGAPI2::RefreshTokensJob|"
+msgid "The refresh token is no longer valid. Sign in again."
+msgstr ""
+
+#: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "Failed to parse newly fetched tokens"
 msgstr "ახლად გამოთხოვილი კოდების დამუშავების შეცდომა"
@@ -444,17 +460,22 @@ msgctxt "KGAPI2::People::PersonCreateJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
 
-#: src/people/personmodifyjob.cpp:104
+#: src/people/personmodifyjob.cpp:95
+msgctxt "KGAPI2::People::PersonModifyJob|"
+msgid "No contact fields were selected for update."
+msgstr ""
+
+#: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
 
-#: src/people/personphotodeletejob.cpp:87
+#: src/people/personphotodeletejob.cpp:89
 msgctxt "KGAPI2::People::PersonPhotoDeleteJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
 
-#: src/people/personphotoupdatejob.cpp:97
+#: src/people/personphotoupdatejob.cpp:99
 msgctxt "KGAPI2::People::PersonPhotoUpdateJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
@@ -464,7 +485,7 @@ msgctxt "KGAPI2::TaskCreateJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
 
-#: src/tasks/taskfetchjob.cpp:216
+#: src/tasks/taskfetchjob.cpp:218
 msgctxt "KGAPI2::TaskFetchJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
@@ -488,6 +509,10 @@ msgstr "პასუხის შემცველობის არასწ�
 msgctxt "KGAPI2::TaskModifyJob|"
 msgid "Invalid response content type"
 msgstr "პასუხის შემცველობის არასწორი ტიპი"
+
+#~ msgctxt "KGAPI2::AccountManager|"
+#~ msgid "Failed to authenticate additional scopes"
+#~ msgstr "დამატებითი დიაპაზონების ავთენტიკაციის შეცდომა"
 
 #~ msgctxt "KGAPI2::ContactCreateJob|"
 #~ msgid "Invalid response content type"
