@@ -10,6 +10,8 @@
 #include "debug.h"
 
 #include <QDateTime>
+#include <QHash>
+#include <QPointer>
 #include <QTimer>
 
 #include <functional>
@@ -50,12 +52,35 @@ public:
         return mRunning;
     }
 
+    bool isFinished() const
+    {
+        return mFinished;
+    }
+
+    void cancel()
+    {
+        if (mFinished) {
+            return;
+        }
+        mFinished = true;
+        if (job) {
+            job->disconnect();
+            job->deleteLater();
+        }
+        error = tr("Authentication was canceled");
+        // Not delayed, so that the account can be requested again right away
+        Q_EMIT q->finished(q);
+        q->deleteLater();
+    }
+
     QString error;
     AccountPtr account;
+    QPointer<AuthJob> job;
 
 private:
     void emitFinished()
     {
+        mFinished = true;
         QTimer::singleShot(0, q, [this]() {
             Q_EMIT q->finished(q);
             q->deleteLater();
@@ -63,6 +88,7 @@ private:
     }
 
     bool mRunning = false;
+    bool mFinished = false;
     AccountPromise *const q;
 };
 
@@ -88,6 +114,7 @@ public:
             }
         }
         auto job = new AuthJob(account, apiKey, apiSecret);
+        promise->d->job = job;
         job->setUsername(account->accountName());
         connect(job, &AuthJob::finished, q, [this, job, apiKey, apiSecret, promise]() {
             job->deleteLater();
@@ -193,6 +220,11 @@ QString AccountPromise::errorText() const
     return d->error;
 }
 
+void AccountPromise::cancel()
+{
+    d->cancel();
+}
+
 AccountManager::AccountManager(QObject *parent)
     : QObject(parent)
     , d(new Private(this))
@@ -217,8 +249,11 @@ AccountPromise *AccountManager::getAccount(const QString &apiKey, const QString 
     if (!promise->d->isRunning()) {
         // Start the process asynchronously so that caller has a chance to connect
         // to AccountPromise signals.
-        QTimer::singleShot(0, this, [this, promise, apiKey, apiSecret, accountName, scopes]() {
+        QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, apiSecret, accountName, scopes]() {
             d->ensureStore([this, promise, apiKey, apiSecret, accountName, scopes](bool storeOpened) {
+                if (!promise || promise->d->isFinished()) {
+                    return; // canceled
+                }
                 if (!storeOpened) {
                     promise->d->setError(tr("Failed to open account store"));
                     return;
@@ -256,8 +291,11 @@ AccountPromise *AccountManager::refreshTokens(const QString &apiKey, const QStri
 {
     auto promise = d->createPromise(apiKey, accountName);
     if (!promise->d->isRunning()) {
-        QTimer::singleShot(0, this, [this, promise, apiKey, apiSecret, accountName]() {
+        QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, apiSecret, accountName]() {
             d->ensureStore([this, apiKey, promise, apiSecret, accountName](bool storeOpened) {
+                if (!promise || promise->d->isFinished()) {
+                    return; // canceled
+                }
                 if (!storeOpened) {
                     promise->d->setError(tr("Failed to open account store"));
                     return;
@@ -279,8 +317,11 @@ AccountPromise *AccountManager::refreshTokens(const QString &apiKey, const QStri
 AccountPromise *AccountManager::findAccount(const QString &apiKey, const QString &accountName, const QList<QUrl> &scopes)
 {
     auto promise = new AccountPromise(this);
-    QTimer::singleShot(0, this, [this, promise, apiKey, accountName, scopes]() {
+    QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, accountName, scopes]() {
         d->ensureStore([this, promise, apiKey, accountName, scopes](bool storeOpened) {
+            if (!promise || promise->d->isFinished()) {
+                return; // canceled
+            }
             if (!storeOpened) {
                 promise->d->setError(tr("Failed to open account store"));
                 return;
