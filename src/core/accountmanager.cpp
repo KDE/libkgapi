@@ -14,8 +14,6 @@
 #include <QPointer>
 #include <QTimer>
 
-#include <functional>
-
 namespace KGAPI2
 {
 
@@ -118,25 +116,32 @@ public:
         job->setUsername(account->accountName());
         connect(job, &AuthJob::finished, q, [this, job, apiKey, apiSecret, promise]() {
             job->deleteLater();
-            if (job->error() == InvalidGrant) {
-                const auto account = job->account();
-                account->setAccessToken({});
-                account->setRefreshToken({});
-                account->setExpireDateTime({});
-                if (!mStore->storeAccount(apiKey, account)) {
-                    promise->d->setError(tr("Failed to clear the expired credentials"));
-                    return;
-                }
-                updateAccount(promise, apiKey, apiSecret, account, {});
-                return;
-            }
-            if (job->error() != KGAPI2::NoError) {
+            const bool reauthenticate = job->error() == InvalidGrant;
+            if (job->error() != KGAPI2::NoError && !reauthenticate) {
                 promise->d->setError(job->errorString());
                 return;
             }
 
-            mStore->storeAccount(apiKey, job->account());
-            promise->d->setAccount(job->account());
+            const auto account = job->account();
+            if (reauthenticate) {
+                account->setAccessToken({});
+                account->setRefreshToken({});
+                account->setExpireDateTime({});
+            }
+            store()->writeAccount(apiKey, account, [this, promise = QPointer(promise), apiKey, apiSecret, account, reauthenticate](bool success) {
+                if (!promise || promise->d->isFinished()) {
+                    return;
+                }
+                if (!success) {
+                    promise->d->setError(reauthenticate ? tr("Failed to clear the expired credentials") : tr("Failed to save account credentials"));
+                    return;
+                }
+                if (reauthenticate) {
+                    updateAccount(promise, apiKey, apiSecret, account, {});
+                    return;
+                }
+                promise->d->setAccount(account);
+            });
         });
     }
 
@@ -156,16 +161,13 @@ public:
         return true;
     }
 
-    void ensureStore(const std::function<void(bool)> &callback)
+    AccountStorage *store()
     {
         if (!mStore) {
             mStore = AccountStorageFactory::instance()->create();
+            mStore->setParent(q);
         }
-        if (!mStore->opened()) {
-            mStore->open(callback);
-        } else {
-            callback(true);
-        }
+        return mStore;
     }
 
     AccountPromise *createPromise(const QString &apiKey, const QString &accountName)
@@ -182,10 +184,8 @@ public:
         return promise;
     }
 
-public:
-    AccountStorage *mStore = nullptr;
-
 private:
+    AccountStorage *mStore = nullptr;
     QHash<QString, AccountPromise *> mPendingPromises;
 
     AccountManager *const q;
@@ -250,16 +250,15 @@ AccountPromise *AccountManager::getAccount(const QString &apiKey, const QString 
         // Start the process asynchronously so that caller has a chance to connect
         // to AccountPromise signals.
         QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, apiSecret, accountName, scopes]() {
-            d->ensureStore([this, promise, apiKey, apiSecret, accountName, scopes](bool storeOpened) {
+            d->store()->readAccount(apiKey, accountName, [this, promise, apiKey, apiSecret, accountName, scopes](bool success, const AccountPtr &account) {
                 if (!promise || promise->d->isFinished()) {
                     return; // canceled
                 }
-                if (!storeOpened) {
-                    promise->d->setError(tr("Failed to open account store"));
+                if (!success) {
+                    promise->d->setError(tr("Failed to read account store"));
                     return;
                 }
 
-                const auto account = d->mStore->getAccount(apiKey, accountName);
                 if (!account) {
                     d->createAccount(promise, apiKey, apiSecret, accountName, scopes);
                 } else {
@@ -292,16 +291,15 @@ AccountPromise *AccountManager::refreshTokens(const QString &apiKey, const QStri
     auto promise = d->createPromise(apiKey, accountName);
     if (!promise->d->isRunning()) {
         QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, apiSecret, accountName]() {
-            d->ensureStore([this, apiKey, promise, apiSecret, accountName](bool storeOpened) {
+            d->store()->readAccount(apiKey, accountName, [this, apiKey, promise, apiSecret](bool success, const AccountPtr &account) {
                 if (!promise || promise->d->isFinished()) {
                     return; // canceled
                 }
-                if (!storeOpened) {
-                    promise->d->setError(tr("Failed to open account store"));
+                if (!success) {
+                    promise->d->setError(tr("Failed to read account store"));
                     return;
                 }
 
-                const auto account = d->mStore->getAccount(apiKey, accountName);
                 if (!account) {
                     promise->d->setAccount({});
                 } else {
@@ -318,16 +316,15 @@ AccountPromise *AccountManager::findAccount(const QString &apiKey, const QString
 {
     auto promise = new AccountPromise(this);
     QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, accountName, scopes]() {
-        d->ensureStore([this, promise, apiKey, accountName, scopes](bool storeOpened) {
+        d->store()->readAccount(apiKey, accountName, [this, promise, scopes](bool success, const AccountPtr &account) {
             if (!promise || promise->d->isFinished()) {
                 return; // canceled
             }
-            if (!storeOpened) {
-                promise->d->setError(tr("Failed to open account store"));
+            if (!success) {
+                promise->d->setError(tr("Failed to read account store"));
                 return;
             }
 
-            const auto account = d->mStore->getAccount(apiKey, accountName);
             if (!account) {
                 promise->d->setAccount({});
             } else {
@@ -346,21 +343,21 @@ AccountPromise *AccountManager::findAccount(const QString &apiKey, const QString
 
 void AccountManager::removeScopes(const QString &apiKey, const QString &accountName, const QList<QUrl> &removedScopes)
 {
-    d->ensureStore([this, apiKey, accountName, removedScopes](bool storeOpened) {
-        if (!storeOpened) {
+    d->store()->readAccount(apiKey, accountName, [this, apiKey, accountName, removedScopes](bool success, const AccountPtr &account) {
+        if (!success || !account) {
             return;
         }
 
-        const auto account = d->mStore->getAccount(apiKey, accountName);
-        if (!account) {
-            return;
-        }
-
+        const auto done = [](bool saved) {
+            if (!saved) {
+                qCWarning(KGAPIDebug, "Failed to save reduced account scopes");
+            }
+        };
         for (const auto &scope : removedScopes) {
             account->removeScope(scope);
         }
         if (account->scopes().isEmpty()) {
-            d->mStore->removeAccount(apiKey, account->accountName());
+            d->store()->removeAccount(apiKey, accountName, done);
         } else {
             // Since installed apps can't keep the API secret truly a secret
             // incremental authorization is not allowed by Google so we need
@@ -368,7 +365,7 @@ void AccountManager::removeScopes(const QString &apiKey, const QString &accountN
             account->setAccessToken({});
             account->setRefreshToken({});
             account->setExpireDateTime({});
-            d->mStore->storeAccount(apiKey, account);
+            d->store()->writeAccount(apiKey, account, done);
         }
     });
 }

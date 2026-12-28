@@ -9,6 +9,7 @@
 #include "kgapicore_export.h"
 #include "types.h"
 
+#include <QObject>
 #include <functional>
 
 namespace KGAPI2
@@ -33,16 +34,20 @@ private:
     Q_DISABLE_COPY(AccountStorageFactory)
 };
 
-class AccountStorage
+class AccountStorage : public QObject
 {
 public:
-    virtual ~AccountStorage(){};
-    virtual void open(const std::function<void(bool)> &callback) = 0;
-    virtual bool opened() const = 0;
+    // A successful read with a null account means that there is no entry.
+    using ReadCallback = std::function<void(bool, const AccountPtr &)>;
+    using WriteCallback = std::function<void(bool)>;
 
-    virtual AccountPtr getAccount(const QString &apiKey, const QString &accountName) = 0;
-    virtual bool storeAccount(const QString &apiKey, const AccountPtr &account) = 0;
-    virtual void removeAccount(const QString &apiKey, const QString &accountName) = 0;
+    virtual void readAccount(const QString &apiKey, const QString &accountName, const ReadCallback &callback) = 0;
+    virtual void writeAccount(const QString &apiKey, const AccountPtr &account, const WriteCallback &callback) = 0;
+    virtual void removeAccount(const QString &apiKey, const QString &accountName, const WriteCallback &callback) = 0;
+
+protected:
+    static AccountPtr parseAccount(const QString &str);
+    static QString serializeAccount(const AccountPtr &account);
 };
 
 }

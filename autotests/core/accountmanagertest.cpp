@@ -93,6 +93,54 @@ private Q_SLOTS:
         NetworkAccessManagerFactory::setFactory(new FakeNetworkAccessManagerFactory);
     }
 
+    void testStorageReadFailure()
+    {
+        TestableAccountManager manager;
+        manager.fakeStore()->failRead = true;
+        const auto promise = manager.findAccount(ApiKey1, Account1);
+        QSignalSpy spy(promise, &AccountPromise::finished);
+        QVERIFY(spy.wait());
+        QVERIFY(promise->hasError());
+        QVERIFY(!promise->account());
+    }
+
+    void testStorageWriteFailure()
+    {
+        FakeAuthBrowser authBrowser;
+        FakeNetworkAccessManagerFactory::get()->setScenarios(
+            {scenarioFromFile(QFINDTESTDATA("data/accountmanager_part1_request.txt"), QFINDTESTDATA("data/accountmanager_part1_response.txt"), false),
+             scenarioFromFile(QFINDTESTDATA("data/accountinfo_fetch_request.txt"), QFINDTESTDATA("data/accountinfo_fetch_response.txt"))});
+
+        TestableAccountManager manager;
+        manager.fakeStore()->failWrite = true;
+        const auto promise = manager.getAccount(ApiKey1, SecretKey1, Account1, {Account::peopleScopeUrl()});
+        QSignalSpy spy(promise, &AccountPromise::finished);
+        QVERIFY(spy.wait());
+        QVERIFY(promise->hasError());
+        QVERIFY(!promise->account());
+    }
+
+    void testCancelDuringWrite()
+    {
+        FakeNetworkAccessManagerFactory::get()->setScenarios(
+            {scenarioFromFile(QFINDTESTDATA("data/accountmanager_refresh_request.txt"), QFINDTESTDATA("data/accountmanager_refresh_response.txt"), false)});
+
+        TestableAccountManager manager;
+        auto store = manager.fakeStore();
+        store->deferWrite = true;
+        auto account = store->generateAccount(ApiKey1, Account1, {Account::calendarScopeUrl()});
+        account->setRefreshToken(QStringLiteral("FakeRefreshToken"));
+
+        const auto promise = manager.refreshTokens(ApiKey1, SecretKey1, Account1);
+        QSignalSpy spy(promise, &AccountPromise::finished);
+        QTRY_VERIFY(store->pendingWrite);
+        QCOMPARE(spy.count(), 0);
+        promise->cancel();
+        store->pendingWrite(true);
+        QVERIFY(!promise->account());
+        QCOMPARE(spy.count(), 1);
+    }
+
     void testGetNewAccount()
     {
         FakeAuthBrowser authBrowser;

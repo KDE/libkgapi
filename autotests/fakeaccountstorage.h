@@ -15,16 +15,16 @@ class FakeAccountStorage : public KGAPI2::AccountStorage
 public:
     explicit FakeAccountStorage();
 
-    void open(const std::function<void(bool)> &callback) override;
-    bool opened() const override;
-
-    KGAPI2::AccountPtr getAccount(const QString &apiKey, const QString &accountName) override;
-    bool storeAccount(const QString &apiKey, const KGAPI2::AccountPtr &account) override;
-    void removeAccount(const QString &apiKey, const QString &accountName) override;
+    void readAccount(const QString &apiKey, const QString &accountName, const ReadCallback &callback) override;
+    void writeAccount(const QString &apiKey, const KGAPI2::AccountPtr &account, const WriteCallback &callback) override;
+    void removeAccount(const QString &apiKey, const QString &accountName, const WriteCallback &callback) override;
 
     KGAPI2::AccountPtr generateAccount(const QString &apiKey, const QString &accountName, const QList<QUrl> &scopes);
 
-public:
+    bool failRead = false;
+    bool failWrite = false;
+    bool deferWrite = false;
+    WriteCallback pendingWrite;
     QMap<QString, KGAPI2::AccountPtr> mStore;
 };
 

@@ -16,37 +16,34 @@ FakeAccountStorage::FakeAccountStorage()
 {
 }
 
-void FakeAccountStorage::open(const std::function<void(bool)> &callback)
+void FakeAccountStorage::readAccount(const QString &apiKey, const QString &accountName, const ReadCallback &callback)
 {
-    callback(true);
+    callback(!failRead, mStore.value(apiKey + accountName));
 }
 
-bool FakeAccountStorage::opened() const
+void FakeAccountStorage::writeAccount(const QString &apiKey, const AccountPtr &account, const WriteCallback &callback)
 {
-    return true;
+    if (!failWrite) {
+        mStore[apiKey + account->accountName()] = account;
+    }
+    if (deferWrite) {
+        pendingWrite = callback;
+    } else {
+        callback(!failWrite);
+    }
 }
 
-AccountPtr FakeAccountStorage::getAccount(const QString &apiKey, const QString &accountName)
-{
-    return mStore.value(apiKey + accountName, {});
-}
-
-bool FakeAccountStorage::storeAccount(const QString &apiKey, const KGAPI2::AccountPtr &account)
-{
-    mStore[apiKey + account->accountName()] = account;
-    return true;
-}
-
-void FakeAccountStorage::removeAccount(const QString &apiKey, const QString &accountName)
+void FakeAccountStorage::removeAccount(const QString &apiKey, const QString &accountName, const WriteCallback &callback)
 {
     mStore.remove(apiKey + accountName);
+    callback(true);
 }
 
 AccountPtr FakeAccountStorage::generateAccount(const QString &apiKey, const QString &accountName, const QList<QUrl> &scopes)
 {
     const auto acc = AccountPtr::create(accountName, QUuid::createUuid().toString(), QUuid::createUuid().toString(), scopes);
     acc->setExpireDateTime(QDateTime::currentDateTime().addDays(1));
-    storeAccount(apiKey, acc);
+    mStore[apiKey + accountName] = acc;
     return acc;
 }
 

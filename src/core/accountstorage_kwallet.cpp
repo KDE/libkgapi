@@ -10,11 +10,9 @@
 
 #include <KWallet>
 
-#include <QDateTime>
-#include <QJsonArray>
-#include <QJsonDocument>
-#include <QJsonObject>
 #include <QMap>
+
+#include <utility>
 
 using namespace KGAPI2;
 
@@ -22,12 +20,14 @@ namespace
 {
 
 const QString FolderName = QStringLiteral("LibKGAPI");
-const QString AccountNameKey = QStringLiteral("name");
-const QString ScopesKey = QStringLiteral("scopes");
-const QString AccessTokenKey = QStringLiteral("accessToken");
-const QString RefreshTokenKey = QStringLiteral("refreshToken");
-const QString ExpiresKey = QStringLiteral("expires");
+}
 
+AccountStorageFactory *AccountStorageFactory::instance()
+{
+    if (!sFactory) {
+        sFactory = new KWalletStorageFactory();
+    }
+    return sFactory;
 }
 
 AccountStorage *KWalletStorageFactory::create() const
@@ -46,67 +46,59 @@ KWalletStorage::~KWalletStorage()
 
 void KWalletStorage::open(const std::function<void(bool)> &callback)
 {
-    const auto openedCallback = [this, callback](bool opened) {
-        mWalletOpening = false;
-        if (!opened) {
-            qCWarning(KGAPIDebug, "KWallet: failed to open");
-            mWallet->deleteLater();
-            mWallet = nullptr;
-            callback(false);
-            return;
-        }
-
-        if (mWallet->currentFolder() == FolderName) {
-            callback(true);
-            return;
-        }
-
-        if (!mWallet->hasFolder(FolderName)) {
-            if (!mWallet->createFolder(FolderName)) {
-                qCWarning(KGAPIDebug, "KWallet: failed to create a new folder");
-                callback(false);
-                return;
-            }
-        }
-        if (!mWallet->setFolder(FolderName)) {
-            qCWarning(KGAPIDebug, "KWallet: failed to change folder");
-            callback(false);
-            return;
-        }
-
+    if (!mOpenCallbacks.isEmpty()) {
+        mOpenCallbacks.append(callback);
+        return;
+    }
+    if (opened()) {
         callback(true);
-    };
-
-    if (mWallet) {
-        if (mWallet->isOpen(KWallet::Wallet::NetworkWallet())) {
-            callback(true);
-            return;
-        }
-
-        if (mWalletOpening) {
-            QObject::connect(mWallet, &KWallet::Wallet::walletOpened, mWallet, openedCallback);
-            return;
-        }
-
-        delete mWallet;
+        return;
     }
 
-    mWalletOpening = true;
+    mOpenCallbacks.append(callback);
+    delete mWallet;
     mWallet = KWallet::Wallet::openWallet(KWallet::Wallet::NetworkWallet(), 0, KWallet::Wallet::Asynchronous);
-    if (!mWallet) {
-        qCWarning(KGAPIDebug, "KWallet: failed to open wallet (maybe it's disabled?");
-        callback(false);
+    const auto complete = [this](bool success) {
+        if (success && mWallet->currentFolder() != FolderName) {
+            success = (mWallet->hasFolder(FolderName) || mWallet->createFolder(FolderName)) && mWallet->setFolder(FolderName);
+        }
+        if (!success) {
+            qCWarning(KGAPIDebug, "KWallet: failed to open the account folder");
+            if (mWallet) {
+                mWallet->deleteLater();
+                mWallet = nullptr;
+            }
+        }
+        const auto callbacks = std::exchange(mOpenCallbacks, {});
+        for (const auto &notify : callbacks) {
+            notify(success);
+        }
+    };
+    if (mWallet) {
+        connect(mWallet, &KWallet::Wallet::walletOpened, this, complete, Qt::SingleShotConnection);
     } else {
-        QObject::connect(mWallet, &KWallet::Wallet::walletOpened, mWallet, [this]() {
-            mWalletOpening = false;
-        });
-        QObject::connect(mWallet, &KWallet::Wallet::walletOpened, mWallet, openedCallback);
+        complete(false);
     }
 }
 
 bool KWalletStorage::opened() const
 {
-    return mWallet && mWallet->isOpen(KWallet::Wallet::NetworkWallet());
+    return mWallet && mWallet->isOpen() && mWallet->currentFolder() == FolderName;
+}
+
+void KWalletStorage::readAccount(const QString &apiKey, const QString &accountName, const ReadCallback &callback)
+{
+    open([this, apiKey, accountName, callback](bool success) {
+        callback(success, success ? getAccount(apiKey, accountName) : AccountPtr{});
+    });
+}
+
+void KWalletStorage::writeAccount(const QString &apiKey, const AccountPtr &account, const WriteCallback &callback)
+{
+    // The wallet may have closed while the user was signing in.
+    open([this, apiKey, account, callback](bool success) {
+        callback(success && storeAccount(apiKey, account));
+    });
 }
 
 AccountPtr KWalletStorage::getAccount(const QString &apiKey, const QString &accountName)
@@ -148,55 +140,12 @@ bool KWalletStorage::storeAccount(const QString &apiKey, const AccountPtr &accou
     return true;
 }
 
-void KWalletStorage::removeAccount(const QString &apiKey, const QString &accountName)
+void KWalletStorage::removeAccount(const QString &apiKey, const QString &accountName, const WriteCallback &callback)
 {
-    if (!opened()) {
-        qCWarning(KGAPIDebug, "Trying to remove an account from a closed wallet!");
+    QMap<QString, QString> accounts;
+    if (!opened() || mWallet->readMap(apiKey, accounts) != 0) {
+        callback(false);
         return;
     }
-
-    QMap<QString, QString> accounts;
-    if (mWallet->readMap(apiKey, accounts) == 0) {
-        if (accounts.remove(accountName)) {
-            if (!mWallet->writeMap(apiKey, accounts)) {
-                qCWarning(KGAPIDebug, "KWallet: failed to write accounts map");
-            }
-        }
-    } else {
-        qCWarning(KGAPIDebug, "KWallet: failed to read accounts map");
-    }
-}
-
-AccountPtr KWalletStorage::parseAccount(const QString &str) const
-{
-    const auto doc = QJsonDocument::fromJson(str.toUtf8());
-    if (doc.isNull()) {
-        qCWarning(KGAPIDebug, "Failed to parse account returned from KWallet");
-        return {};
-    }
-    const auto obj = doc.object();
-    QJsonArray scopesArray = obj.value(ScopesKey).toArray();
-    QList<QUrl> scopes;
-    scopes.reserve(scopesArray.size());
-    std::transform(scopesArray.constBegin(), scopesArray.constEnd(), std::back_inserter(scopes), [](const QJsonValue &val) {
-        return QUrl::fromEncoded(val.toString().toUtf8());
-    });
-    auto acc = AccountPtr::create(obj.value(AccountNameKey).toString(), obj.value(AccessTokenKey).toString(), obj.value(RefreshTokenKey).toString(), scopes);
-    acc->setExpireDateTime(QDateTime::fromString(obj.value(ExpiresKey).toString(), Qt::ISODate));
-    return acc;
-}
-
-QString KWalletStorage::serializeAccount(const AccountPtr &account) const
-{
-    QJsonArray scopesArray;
-    const auto scopes = account->scopes();
-    std::transform(scopes.cbegin(), scopes.cend(), std::back_inserter(scopesArray), [](const QUrl &scope) {
-        return scope.toString(QUrl::FullyEncoded);
-    });
-    return QString::fromUtf8(QJsonDocument({{AccountNameKey, account->accountName()},
-                                            {AccessTokenKey, account->accessToken()},
-                                            {RefreshTokenKey, account->refreshToken()},
-                                            {ExpiresKey, account->expireDateTime().toString(Qt::ISODate)},
-                                            {ScopesKey, scopesArray}})
-                                 .toJson(QJsonDocument::Compact));
+    callback(!accounts.remove(accountName) || mWallet->writeMap(apiKey, accounts) == 0);
 }

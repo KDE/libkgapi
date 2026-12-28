@@ -8,6 +8,8 @@
 
 #include "accountstorage_p.h"
 
+#include <QList>
+
 namespace KWallet
 {
 class Wallet;
@@ -28,18 +30,17 @@ public:
     explicit KWalletStorage();
     ~KWalletStorage() override;
 
-    void open(const std::function<void(bool)> &callback) override;
-    bool opened() const override;
-
-    AccountPtr getAccount(const QString &apiKey, const QString &accountName) override;
-    bool storeAccount(const QString &apiKey, const AccountPtr &account) override;
-    void removeAccount(const QString &apiKey, const QString &accountName) override;
+    void readAccount(const QString &apiKey, const QString &accountName, const ReadCallback &callback) override;
+    void writeAccount(const QString &apiKey, const AccountPtr &account, const WriteCallback &callback) override;
+    void removeAccount(const QString &apiKey, const QString &accountName, const WriteCallback &callback) override;
 
 private:
-    AccountPtr parseAccount(const QString &str) const;
-    QString serializeAccount(const AccountPtr &account) const;
+    void open(const std::function<void(bool)> &callback);
+    bool opened() const;
+    AccountPtr getAccount(const QString &apiKey, const QString &accountName);
+    bool storeAccount(const QString &apiKey, const AccountPtr &account);
 
-    bool mWalletOpening = false;
+    QList<std::function<void(bool)>> mOpenCallbacks;
     KWallet::Wallet *mWallet = nullptr;
 };
 
