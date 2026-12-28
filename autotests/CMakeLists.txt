@@ -63,6 +63,12 @@ ecm_add_test(fakenamtest.cpp LINK_LIBRARIES kgapitest KPim6GAPICore TEST_NAME fa
 
 add_libkgapi2_test(core accountinfofetchjobtest)
 add_libkgapi2_test(core accountmanagertest)
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    option(KGAPI_TEST_KEYCHAIN "Test with temporary entries in the macOS Keychain" OFF)
+    if(KGAPI_TEST_KEYCHAIN)
+        add_libkgapi2_test(core keychainstoragetest qt6keychain)
+    endif()
+endif()
 add_libkgapi2_test(core createjobtest)
 add_libkgapi2_test(core fetchjobtest)
 

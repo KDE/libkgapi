@@ -50,9 +50,11 @@ find_package(Qt6 ${QT_REQUIRED_VERSION} REQUIRED COMPONENTS
     Widgets
 )
 
-find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
-    Wallet
-)
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    find_package(Qt6Keychain CONFIG REQUIRED)
+else()
+    find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Wallet)
+endif()
 
 find_package(KF6CalendarCore ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6Contacts ${KF_MIN_VERSION} CONFIG REQUIRED)
