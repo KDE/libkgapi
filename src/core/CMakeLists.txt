@@ -13,6 +13,7 @@ target_sources(KPim6GAPICore PRIVATE
     accountmanager.cpp
     accountmanager.h
     accountstorage.cpp
+    accountstorage_keychain.cpp
     accountstorage_p.h
     authjob.cpp
     authjob.h
@@ -88,15 +89,8 @@ PUBLIC
 PRIVATE
     Qt::Gui
     Qt::Network
+    qt6keychain
 )
-
-if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
-    target_sources(KPim6GAPICore PRIVATE accountstorage_keychain.cpp)
-    target_link_libraries(KPim6GAPICore PRIVATE qt6keychain)
-else()
-    target_sources(KPim6GAPICore PRIVATE accountstorage_kwallet.cpp accountstorage_kwallet_p.h)
-    target_link_libraries(KPim6GAPICore PRIVATE KF6::Wallet)
-endif()
 
 set_target_properties(KPim6GAPICore PROPERTIES
     VERSION ${KGAPI_VERSION}
