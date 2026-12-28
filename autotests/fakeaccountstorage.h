@@ -8,6 +8,7 @@
 
 #include "accountstorage_p.h"
 
+#include <QList>
 #include <QMap>
 
 class FakeAccountStorage : public KGAPI2::AccountStorage
@@ -23,6 +24,8 @@ public:
 
     bool failRead = false;
     bool failWrite = false;
+    bool deferRead = false;
+    QList<std::function<void()>> pendingReads;
     bool deferWrite = false;
     WriteCallback pendingWrite;
     QMap<QString, KGAPI2::AccountPtr> mStore;

@@ -12,7 +12,11 @@
 #include <QDateTime>
 #include <QHash>
 #include <QPointer>
+#include <QQueue>
 #include <QTimer>
+
+#include <functional>
+#include <utility>
 
 namespace KGAPI2
 {
@@ -74,6 +78,7 @@ public:
     QString error;
     AccountPtr account;
     QPointer<AuthJob> job;
+    std::function<void()> release;
 
 private:
     void emitFinished()
@@ -128,10 +133,14 @@ public:
                 account->setRefreshToken({});
                 account->setExpireDateTime({});
             }
-            store()->writeAccount(apiKey, account, [this, promise = QPointer(promise), apiKey, apiSecret, account, reauthenticate](bool success) {
+            // Cancellation must not let the next request overtake a pending write.
+            const auto release = std::exchange(promise->d->release, {});
+            store()->writeAccount(apiKey, account, [this, promise = QPointer(promise), apiKey, apiSecret, account, reauthenticate, release](bool success) {
                 if (!promise || promise->d->isFinished()) {
+                    release();
                     return;
                 }
+                promise->d->release = release;
                 if (!success) {
                     promise->d->setError(reauthenticate ? tr("Failed to clear the expired credentials") : tr("Failed to save account credentials"));
                     return;
@@ -170,14 +179,81 @@ public:
         return mStore;
     }
 
+    using AccountKey = std::pair<QString, QString>;
+    using Operation = std::function<void()>;
+
+    // A scope change spans multiple storage jobs. Keep the whole operation ordered.
+    void enqueue(const AccountKey &key, const Operation &operation)
+    {
+        if (auto it = mQueues.find(key); it != mQueues.end()) {
+            it->enqueue(operation);
+            return;
+        }
+        mQueues.insert(key, {});
+        operation();
+    }
+
+    void advance(const AccountKey &key)
+    {
+        auto it = mQueues.find(key);
+        if (it->isEmpty()) {
+            mQueues.erase(it);
+        } else {
+            const auto next = it->dequeue();
+            QTimer::singleShot(0, q, next);
+        }
+    }
+
+    void scheduleRead(const AccountKey &key, AccountPromise *promise, const std::function<void(const AccountPtr &)> &callback)
+    {
+        promise->d->setRunning();
+        connect(promise, &AccountPromise::finished, q, [promise]() {
+            if (promise->d->release) {
+                promise->d->release();
+            }
+        });
+
+        enqueue(key, [this, key, promise = QPointer(promise), callback]() {
+            // Give the caller a chance to connect to the promise before starting.
+            QTimer::singleShot(0, q, [this, key, promise, callback]() {
+                if (!promise || promise->d->isFinished()) {
+                    advance(key);
+                    return;
+                }
+                promise->d->release = [this, key]() {
+                    advance(key);
+                };
+                store()->readAccount(key.first, key.second, [promise, callback](bool success, const AccountPtr &account) {
+                    if (!promise || promise->d->isFinished()) {
+                        return;
+                    }
+                    if (!success) {
+                        promise->d->setError(tr("Failed to read account store"));
+                        return;
+                    }
+                    callback(account);
+                });
+            });
+        });
+    }
+
+    void enqueueRemoval(const AccountKey &key, const Operation &operation)
+    {
+        // Requests after a removal must not share a promise with earlier requests.
+        mPendingPromises.remove(key);
+        enqueue(key, operation);
+    }
+
     AccountPromise *createPromise(const QString &apiKey, const QString &accountName)
     {
-        const QString key = apiKey + accountName;
+        const AccountKey key{apiKey, accountName};
         auto promise = mPendingPromises.value(key, nullptr);
         if (!promise) {
             promise = new AccountPromise(q);
-            QObject::connect(promise, &AccountPromise::finished, q, [key, this]() {
-                mPendingPromises.remove(key);
+            QObject::connect(promise, &AccountPromise::finished, q, [key, this, promise]() {
+                if (mPendingPromises.value(key) == promise) {
+                    mPendingPromises.remove(key);
+                }
             });
             mPendingPromises.insert(key, promise);
         }
@@ -186,7 +262,8 @@ public:
 
 private:
     AccountStorage *mStore = nullptr;
-    QHash<QString, AccountPromise *> mPendingPromises;
+    QHash<AccountKey, AccountPromise *> mPendingPromises;
+    QHash<AccountKey, QQueue<Operation>> mQueues;
 
     AccountManager *const q;
 };
@@ -247,41 +324,22 @@ AccountPromise *AccountManager::getAccount(const QString &apiKey, const QString 
 {
     auto promise = d->createPromise(apiKey, accountName);
     if (!promise->d->isRunning()) {
-        // Start the process asynchronously so that caller has a chance to connect
-        // to AccountPromise signals.
-        QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, apiSecret, accountName, scopes]() {
-            d->store()->readAccount(apiKey, accountName, [this, promise, apiKey, apiSecret, accountName, scopes](bool success, const AccountPtr &account) {
-                if (!promise || promise->d->isFinished()) {
-                    return; // canceled
-                }
-                if (!success) {
-                    promise->d->setError(tr("Failed to read account store"));
-                    return;
-                }
-
-                if (!account) {
-                    d->createAccount(promise, apiKey, apiSecret, accountName, scopes);
-                } else {
-                    if (d->compareScopes(account->scopes(), scopes)) {
-                        // Don't hand out obviously expired tokens
-                        if (account->expireDateTime() <= QDateTime::currentDateTime()) {
-                            d->updateAccount(promise, apiKey, apiSecret, account, scopes);
-                        } else {
-                            promise->d->setAccount(account);
-                        }
-                    } else {
-                        // Since installed apps can't keep the API secret truly a secret
-                        // incremental authorization is not allowed by Google so we need
-                        // to request a completely new token from scratch.
-                        account->setAccessToken({});
-                        account->setRefreshToken({});
-                        account->setExpireDateTime({});
-                        d->updateAccount(promise, apiKey, apiSecret, account, scopes);
-                    }
-                }
-            });
+        d->scheduleRead({apiKey, accountName}, promise, [this, promise, apiKey, apiSecret, accountName, scopes](const AccountPtr &account) {
+            if (!account) {
+                d->createAccount(promise, apiKey, apiSecret, accountName, scopes);
+                return;
+            }
+            if (!d->compareScopes(account->scopes(), scopes)) {
+                // Google requires a new token when the requested scopes change.
+                account->setAccessToken({});
+                account->setRefreshToken({});
+                account->setExpireDateTime({});
+            } else if (account->expireDateTime() > QDateTime::currentDateTime()) {
+                promise->d->setAccount(account);
+                return;
+            }
+            d->updateAccount(promise, apiKey, apiSecret, account, scopes);
         });
-        promise->d->setRunning();
     }
     return promise;
 }
@@ -290,24 +348,13 @@ AccountPromise *AccountManager::refreshTokens(const QString &apiKey, const QStri
 {
     auto promise = d->createPromise(apiKey, accountName);
     if (!promise->d->isRunning()) {
-        QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, apiSecret, accountName]() {
-            d->store()->readAccount(apiKey, accountName, [this, apiKey, promise, apiSecret](bool success, const AccountPtr &account) {
-                if (!promise || promise->d->isFinished()) {
-                    return; // canceled
-                }
-                if (!success) {
-                    promise->d->setError(tr("Failed to read account store"));
-                    return;
-                }
-
-                if (!account) {
-                    promise->d->setAccount({});
-                } else {
-                    d->updateAccount(promise, apiKey, apiSecret, account, {});
-                }
-            });
+        d->scheduleRead({apiKey, accountName}, promise, [this, promise, apiKey, apiSecret](const AccountPtr &account) {
+            if (!account) {
+                promise->d->setAccount({});
+            } else {
+                d->updateAccount(promise, apiKey, apiSecret, account, {});
+            }
         });
-        promise->d->setRunning();
     }
     return promise;
 }
@@ -315,58 +362,41 @@ AccountPromise *AccountManager::refreshTokens(const QString &apiKey, const QStri
 AccountPromise *AccountManager::findAccount(const QString &apiKey, const QString &accountName, const QList<QUrl> &scopes)
 {
     auto promise = new AccountPromise(this);
-    QTimer::singleShot(0, this, [this, promise = QPointer(promise), apiKey, accountName, scopes]() {
-        d->store()->readAccount(apiKey, accountName, [this, promise, scopes](bool success, const AccountPtr &account) {
-            if (!promise || promise->d->isFinished()) {
-                return; // canceled
-            }
-            if (!success) {
-                promise->d->setError(tr("Failed to read account store"));
-                return;
-            }
-
-            if (!account) {
-                promise->d->setAccount({});
-            } else {
-                const auto currentScopes = account->scopes();
-                if (scopes.isEmpty() || d->compareScopes(currentScopes, scopes)) {
-                    promise->d->setAccount(account);
-                } else {
-                    promise->d->setAccount({});
-                }
-            }
-        });
+    d->scheduleRead({apiKey, accountName}, promise, [this, promise, scopes](const AccountPtr &account) {
+        promise->d->setAccount(account && d->compareScopes(account->scopes(), scopes) ? account : AccountPtr{});
     });
-    promise->d->setRunning();
     return promise;
 }
 
 void AccountManager::removeScopes(const QString &apiKey, const QString &accountName, const QList<QUrl> &removedScopes)
 {
-    d->store()->readAccount(apiKey, accountName, [this, apiKey, accountName, removedScopes](bool success, const AccountPtr &account) {
-        if (!success || !account) {
-            return;
-        }
-
-        const auto done = [](bool saved) {
-            if (!saved) {
-                qCWarning(KGAPIDebug, "Failed to save reduced account scopes");
+    const Private::AccountKey key{apiKey, accountName};
+    d->enqueueRemoval(key, [this, key, removedScopes]() {
+        d->store()->readAccount(key.first, key.second, [this, key, removedScopes](bool success, const AccountPtr &account) {
+            if (!success || !account) {
+                d->advance(key);
+                return;
             }
-        };
-        for (const auto &scope : removedScopes) {
-            account->removeScope(scope);
-        }
-        if (account->scopes().isEmpty()) {
-            d->store()->removeAccount(apiKey, accountName, done);
-        } else {
-            // Since installed apps can't keep the API secret truly a secret
-            // incremental authorization is not allowed by Google so we need
-            // to request a completely new token from scratch.
-            account->setAccessToken({});
-            account->setRefreshToken({});
-            account->setExpireDateTime({});
-            d->store()->writeAccount(apiKey, account, done);
-        }
+
+            const auto done = [this, key](bool saved) {
+                if (!saved) {
+                    qCWarning(KGAPIDebug, "Failed to save reduced account scopes");
+                }
+                d->advance(key);
+            };
+            for (const auto &scope : removedScopes) {
+                account->removeScope(scope);
+            }
+            if (account->scopes().isEmpty()) {
+                d->store()->removeAccount(key.first, key.second, done);
+            } else {
+                // Google requires a new token when the requested scopes change.
+                account->setAccessToken({});
+                account->setRefreshToken({});
+                account->setExpireDateTime({});
+                d->store()->writeAccount(key.first, account, done);
+            }
+        });
     });
 }
 

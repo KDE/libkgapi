@@ -18,7 +18,15 @@ FakeAccountStorage::FakeAccountStorage()
 
 void FakeAccountStorage::readAccount(const QString &apiKey, const QString &accountName, const ReadCallback &callback)
 {
-    callback(!failRead, mStore.value(apiKey + accountName));
+    const auto account = mStore.value(apiKey + accountName);
+    if (deferRead) {
+        const auto snapshot = account ? AccountPtr::create(*account) : AccountPtr{};
+        pendingReads.append([callback, snapshot]() {
+            callback(true, snapshot);
+        });
+    } else {
+        callback(!failRead, account);
+    }
 }
 
 void FakeAccountStorage::writeAccount(const QString &apiKey, const AccountPtr &account, const WriteCallback &callback)

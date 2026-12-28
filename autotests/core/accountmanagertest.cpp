@@ -120,8 +120,16 @@ private Q_SLOTS:
         QVERIFY(!promise->account());
     }
 
+    void testCancelDuringWrite_data()
+    {
+        QTest::addColumn<bool>("waitForDeletion");
+        QTest::newRow("before promise deletion") << false;
+        QTest::newRow("after promise deletion") << true;
+    }
+
     void testCancelDuringWrite()
     {
+        QFETCH(bool, waitForDeletion);
         FakeNetworkAccessManagerFactory::get()->setScenarios(
             {scenarioFromFile(QFINDTESTDATA("data/accountmanager_refresh_request.txt"), QFINDTESTDATA("data/accountmanager_refresh_response.txt"), false)});
 
@@ -136,9 +144,21 @@ private Q_SLOTS:
         QTRY_VERIFY(store->pendingWrite);
         QCOMPARE(spy.count(), 0);
         promise->cancel();
+        if (!waitForDeletion) {
+            store->pendingWrite(true);
+            QVERIFY(!promise->account());
+            QCOMPARE(spy.count(), 1);
+            return;
+        }
+
+        QPointer<AccountPromise> canceled = promise;
+        QSignalSpy next(manager.findAccount(ApiKey1, Account1), &AccountPromise::finished);
+        QSignalSpy other(manager.findAccount(ApiKey1, QStringLiteral("other@example.invalid")), &AccountPromise::finished);
+        QVERIFY(other.wait());
+        QTRY_VERIFY(!canceled);
+        QCOMPARE(next.count(), 0);
         store->pendingWrite(true);
-        QVERIFY(!promise->account());
-        QCOMPARE(spy.count(), 1);
+        QVERIFY(next.wait());
     }
 
     void testGetNewAccount()
@@ -266,6 +286,61 @@ private Q_SLOTS:
         QVERIFY(!storeAccount->refreshToken().isEmpty());
         QVERIFY(storeAccount->expireDateTime().isValid());
         QCOMPARE(storeAccount->scopes(), expectedAccount->scopes());
+    }
+
+    void testOverlappingRemovals()
+    {
+        TestableAccountManager manager;
+        auto store = manager.fakeStore();
+        store->generateAccount(ApiKey1, Account1, {Account::peopleScopeUrl(), Account::calendarScopeUrl(), Account::mailScopeUrl()});
+        store->deferRead = true;
+        manager.removeScopes(ApiKey1, Account1, {Account::peopleScopeUrl()});
+        manager.removeScopes(ApiKey1, Account1, {Account::calendarScopeUrl()});
+        QTRY_VERIFY(!store->pendingReads.isEmpty());
+        store->pendingReads.takeFirst()();
+        QTRY_VERIFY(!store->pendingReads.isEmpty());
+        store->pendingReads.takeFirst()();
+        const auto account = store->mStore.value(ApiKey1 + Account1);
+        QVERIFY(account);
+        QCOMPARE(account->scopes(), QList<QUrl>{Account::mailScopeUrl()});
+    }
+
+    void testRemovalBetweenRequests()
+    {
+        TestableAccountManager manager;
+        manager.fakeStore()->generateAccount(ApiKey1, Account1, {Account::peopleScopeUrl()});
+        const auto first = manager.refreshTokens(ApiKey1, SecretKey1, Account1);
+        manager.removeScopes(ApiKey1, Account1, {Account::peopleScopeUrl()});
+        const auto second = manager.refreshTokens(ApiKey1, SecretKey1, Account1);
+        QVERIFY(first != second);
+        first->cancel();
+        QCOMPARE(manager.refreshTokens(ApiKey1, SecretKey1, Account1), second);
+        QSignalSpy spy(second, &AccountPromise::finished);
+        QVERIFY(spy.wait());
+        QVERIFY(!second->hasError());
+        QVERIFY(!second->account());
+    }
+
+    void testLookupDuringRemoval()
+    {
+        TestableAccountManager manager;
+        auto store = manager.fakeStore();
+        store->generateAccount(ApiKey1, Account1, {Account::peopleScopeUrl()});
+        store->deferRead = true;
+        manager.removeScopes(ApiKey1, Account1, {Account::peopleScopeUrl()});
+        const auto lookup = manager.findAccount(ApiKey1, Account1);
+        bool found = true;
+        connect(lookup, &AccountPromise::finished, this, [&](AccountPromise *result) {
+            found = result->hasError() || result->account();
+        });
+        QSignalSpy spy(lookup, &AccountPromise::finished);
+        QTRY_VERIFY(!store->pendingReads.isEmpty());
+        store->deferRead = false;
+        QSignalSpy other(manager.findAccount(ApiKey1, QStringLiteral("other@example.invalid")), &AccountPromise::finished);
+        QVERIFY(other.wait());
+        store->pendingReads.takeFirst()();
+        QTRY_COMPARE(spy.count(), 1);
+        QVERIFY(!found);
     }
 
     void testRemoveAccountScopes()
