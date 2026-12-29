@@ -139,7 +139,7 @@ msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "មិន​ស្គាល់​ប្រភេទ​មាតិកា​ឆ្លើយតប !"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 #, fuzzy
 #| msgid "Unknown reply content type!"
 msgctxt "KGAPI2::EventModifyJob|"
@@ -172,15 +172,22 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "មិន​ស្គាល់​ប្រភេទ​មាតិកា​ឆ្លើយតប !"
 
-#: src/core/accountmanager.cpp:100
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgid "Authentication cancelled"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "បាន​បោះបង់​ការ​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ"
+
+#: src/core/accountmanager.cpp:127
 #, fuzzy
 #| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "បាន​បរាជ័យ​ក្នុង​ការ​ញែក​ចម្លើយ​តប​ម៉ាស៊ីន​បម្រើ ។"
 
-#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
-#: src/core/accountmanager.cpp:285
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 #, fuzzy
 #| msgid "Failed to obtain token."
 msgctxt "KGAPI2::AccountManager|"

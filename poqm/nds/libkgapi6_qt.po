@@ -139,7 +139,7 @@ msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Leeg Antwoort-Inholttyp"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 #, fuzzy
 #| msgid "Invalid response content type"
 msgctxt "KGAPI2::EventModifyJob|"
@@ -172,15 +172,22 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Leeg Antwoort-Inholttyp"
 
-#: src/core/accountmanager.cpp:100
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgid "Authentication"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "Identiteetprööv"
+
+#: src/core/accountmanager.cpp:127
 #, fuzzy
 #| msgid "Removing contact"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Kontakt warrt wegdaan"
 
-#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
-#: src/core/accountmanager.cpp:285
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 #, fuzzy
 #| msgid "Removing contact"
 msgctxt "KGAPI2::AccountManager|"

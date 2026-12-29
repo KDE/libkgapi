@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.04.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Qt-Contexts: true\n"
 
 #: src/blogger/blogfetchjob.cpp:82
@@ -106,7 +106,7 @@ msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 msgctxt "KGAPI2::EventModifyJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
@@ -131,7 +131,15 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
-#: src/core/accountmanager.cpp:100
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgctxt "KGAPI2::FullAuthenticationJob|"
+#| msgid "Authentication successful"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "Ověření bylo úspěšné"
+
+#: src/core/accountmanager.cpp:127
 #, fuzzy
 #| msgctxt "KGAPI2::NewTokensFetchJob|"
 #| msgid "Failed to parse server response."
@@ -139,8 +147,8 @@ msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Selhala analýza odpovědi serveru."
 
-#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
-#: src/core/accountmanager.cpp:285
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "Nepodařilo se otevřít úložiště účtů"
@@ -510,6 +518,9 @@ msgctxt "KGAPI2::TaskModifyJob|"
 msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
+#, fuzzy
+#~| msgctxt "KGAPI2::AccountManager|"
+#~| msgid "Failed to authenticate additional scopes"
 #~ msgctxt "KGAPI2::AccountManager|"
 #~ msgid "Failed to authenticate additional scopes"
 #~ msgstr "Nepodařilo se ověřit další rozsahy"

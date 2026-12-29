@@ -103,7 +103,7 @@ msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Nieznany rodzaj treści odpowiedzi"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 msgctxt "KGAPI2::EventModifyJob|"
 msgid "Invalid response content type"
 msgstr "Nieznany rodzaj treści odpowiedzi"
@@ -128,15 +128,23 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Nieznany rodzaj treści odpowiedzi"
 
-#: src/core/accountmanager.cpp:100
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgctxt "KGAPI2::FullAuthenticationJob|"
+#| msgid "Authentication successful"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "Uwierzytelnianie powiodło się"
+
+#: src/core/accountmanager.cpp:127
 #, fuzzy
 #| msgid "Failed to create an event"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Nieudane utworzenie zdarzenia"
 
-#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
-#: src/core/accountmanager.cpp:285
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "Nie udało się otworzyć przechowalni konta"

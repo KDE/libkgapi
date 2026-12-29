@@ -103,7 +103,7 @@ msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Vigane vastuse sisu tüüp"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 msgctxt "KGAPI2::EventModifyJob|"
 msgid "Invalid response content type"
 msgstr "Vigane vastuse sisu tüüp"
@@ -128,15 +128,23 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Vigane vastuse sisu tüüp"
 
-#: src/core/accountmanager.cpp:100
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgctxt "KGAPI2::AuthJob|"
+#| msgid "Authentication canceled"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "Autentimisest loobuti"
+
+#: src/core/accountmanager.cpp:127
 #, fuzzy
 #| msgid "Failed to create an event"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Sündmuse loomine nurjus"
 
-#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
-#: src/core/accountmanager.cpp:285
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "Kontohoidla avamine nurjus"

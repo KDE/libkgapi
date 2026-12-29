@@ -105,7 +105,7 @@ msgctxt "KGAPI2::EventFetchJob|"
 msgid "Invalid response content type"
 msgstr "Érvénytelen tartalomtípus a válaszban"
 
-#: src/calendar/eventmodifyjob.cpp:80
+#: src/calendar/eventmodifyjob.cpp:93
 msgctxt "KGAPI2::EventModifyJob|"
 msgid "Invalid response content type"
 msgstr "Érvénytelen tartalomtípus a válaszban"
@@ -130,7 +130,15 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Érvénytelen tartalomtípus a válaszban"
 
-#: src/core/accountmanager.cpp:100
+#: src/core/accountmanager.cpp:70
+#, fuzzy
+#| msgctxt "KGAPI2::FullAuthenticationJob|"
+#| msgid "Authentication successful"
+msgctxt "KGAPI2::AccountPromise|"
+msgid "Authentication was canceled"
+msgstr "Sikeres hitelesítés"
+
+#: src/core/accountmanager.cpp:127
 #, fuzzy
 #| msgctxt "KGAPI2::NewTokensFetchJob|"
 #| msgid "Failed to parse server response."
@@ -138,8 +146,8 @@ msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Nem sikerült feldolgozni a kiszolgáló válaszát."
 
-#: src/core/accountmanager.cpp:223 src/core/accountmanager.cpp:262
-#: src/core/accountmanager.cpp:285
+#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
+#: src/core/accountmanager.cpp:326
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
 msgstr "Nem sikerült megnyitni a fióktárat"
