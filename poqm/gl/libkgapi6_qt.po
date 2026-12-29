@@ -131,7 +131,7 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Tipo de contido da resposta incorrecto"
 
-#: src/core/accountmanager.cpp:70
+#: src/core/accountmanager.cpp:72
 #, fuzzy
 #| msgctxt "KGAPI2::FullAuthenticationJob|"
 #| msgid "Authentication successful"
@@ -139,7 +139,7 @@ msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
 msgstr "A autenticación é correcta"
 
-#: src/core/accountmanager.cpp:127
+#: src/core/accountmanager.cpp:145
 #, fuzzy
 #| msgctxt "KGAPI2::NewTokensFetchJob|"
 #| msgid "Failed to parse server response."
@@ -147,10 +147,20 @@ msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Non foi posíbel analizar a resposta do servidor."
 
-#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
-#: src/core/accountmanager.cpp:326
+#: src/core/accountmanager.cpp:145
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to open account store"
+msgid "Failed to save account credentials"
+msgstr "Non foi posíbel abrir a tenda da conta"
+
+#: src/core/accountmanager.cpp:231
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to read account store"
 msgstr "Non foi posíbel abrir a tenda da conta"
 
 #: src/core/authjob.cpp:108

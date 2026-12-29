@@ -131,7 +131,7 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Tipus no vàlid del contingut de la resposta"
 
-#: src/core/accountmanager.cpp:70
+#: src/core/accountmanager.cpp:72
 #, fuzzy
 #| msgctxt "KGAPI2::FullAuthenticationJob|"
 #| msgid "Authentication successful"
@@ -139,7 +139,7 @@ msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
 msgstr "Autenticació amb èxit"
 
-#: src/core/accountmanager.cpp:127
+#: src/core/accountmanager.cpp:145
 #, fuzzy
 #| msgctxt "KGAPI2::NewTokensFetchJob|"
 #| msgid "Failed to parse server response."
@@ -147,10 +147,20 @@ msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Ha fallat durant l'anàlisi de la resposta del servidor."
 
-#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
-#: src/core/accountmanager.cpp:326
+#: src/core/accountmanager.cpp:145
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to open account store"
+msgid "Failed to save account credentials"
+msgstr "Ha fallat mentre s'obria el compte de l'emmagatzematge"
+
+#: src/core/accountmanager.cpp:231
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to read account store"
 msgstr "Ha fallat mentre s'obria el compte de l'emmagatzematge"
 
 #: src/core/authjob.cpp:108

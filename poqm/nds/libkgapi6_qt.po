@@ -172,26 +172,32 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Leeg Antwoort-Inholttyp"
 
-#: src/core/accountmanager.cpp:70
+#: src/core/accountmanager.cpp:72
 #, fuzzy
 #| msgid "Authentication"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
 msgstr "Identiteetprööv"
 
-#: src/core/accountmanager.cpp:127
+#: src/core/accountmanager.cpp:145
 #, fuzzy
 #| msgid "Removing contact"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Kontakt warrt wegdaan"
 
-#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
-#: src/core/accountmanager.cpp:326
+#: src/core/accountmanager.cpp:145
 #, fuzzy
 #| msgid "Removing contact"
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to open account store"
+msgid "Failed to save account credentials"
+msgstr "Kontakt warrt wegdaan"
+
+#: src/core/accountmanager.cpp:231
+#, fuzzy
+#| msgid "Removing contact"
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to read account store"
 msgstr "Kontakt warrt wegdaan"
 
 #: src/core/authjob.cpp:108

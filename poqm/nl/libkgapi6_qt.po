@@ -1,8 +1,8 @@
-# Freek de Kruijf <freekdekruijf@kde.nl>, 2015, 2017, 2018, 2019, 2020, 2023.
+# SPDX-FileCopyrightText: 2015, 2017-2020, 2023, 2026 Freek de Kruijf <freekdekruijf@kde.nl>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2023-03-07 11:30+0100\n"
+"PO-Revision-Date: 2026-12-28 11:52+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 22.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: src/blogger/blogfetchjob.cpp:82
 msgctxt "KGAPI2::Blogger::BlogFetchJob|"
@@ -123,26 +123,30 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Ongeldig type inhoud van antwoord"
 
-#: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
+#: src/core/accountmanager.cpp:72
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Authenticatie is succesvol"
+msgstr "Authenticatie was geannuleerd"
 
-#: src/core/accountmanager.cpp:127
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
+#: src/core/accountmanager.cpp:145
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "Antwoord van server ontleden is mislukt."
+msgstr "Het wissen van de verlopen inloggegevens is mislukt"
 
-#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
-#: src/core/accountmanager.cpp:326
+#: src/core/accountmanager.cpp:145
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to open account store"
+msgid "Failed to save account credentials"
+msgstr "Opslag van accounts openen is mislukt"
+
+#: src/core/accountmanager.cpp:231
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to read account store"
 msgstr "Opslag van accounts openen is mislukt"
 
 #: src/core/authjob.cpp:108
@@ -293,7 +297,7 @@ msgstr "Antwoord van server ontleden is mislukt."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "Het vernieuwingstoken is niet langer geldig. Meld u opnieuw aan."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -463,7 +467,7 @@ msgstr "Ongeldig type inhoud van antwoord"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "Geen contactvelden waren geselecteerd voor bijwerken."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"

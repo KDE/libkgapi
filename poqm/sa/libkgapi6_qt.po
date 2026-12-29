@@ -121,7 +121,7 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "अमान्यप्रतिक्रियासामग्रीप्रकारः"
 
-#: src/core/accountmanager.cpp:70
+#: src/core/accountmanager.cpp:72
 #, fuzzy
 #| msgctxt "KGAPI2::FullAuthenticationJob|"
 #| msgid "Authentication successful"
@@ -129,7 +129,7 @@ msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
 msgstr "प्रमाणीकरणं सफलम्"
 
-#: src/core/accountmanager.cpp:127
+#: src/core/accountmanager.cpp:145
 #, fuzzy
 #| msgctxt "KGAPI2::NewTokensFetchJob|"
 #| msgid "Failed to parse server response."
@@ -137,10 +137,20 @@ msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "सर्वरप्रतिक्रियायाः विश्लेषणं कर्तुं असफलम्।"
 
-#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
-#: src/core/accountmanager.cpp:326
+#: src/core/accountmanager.cpp:145
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to open account store"
+msgid "Failed to save account credentials"
+msgstr "खाताभण्डारं उद्घाटयितुं असफलम्"
+
+#: src/core/accountmanager.cpp:231
+#, fuzzy
+#| msgctxt "KGAPI2::AccountManager|"
+#| msgid "Failed to open account store"
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to read account store"
 msgstr "खाताभण्डारं उद्घाटयितुं असफलम्"
 
 #: src/core/authjob.cpp:108

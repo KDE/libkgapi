@@ -123,7 +123,7 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr ""
 
-#: src/core/accountmanager.cpp:70
+#: src/core/accountmanager.cpp:72
 #, fuzzy
 #| msgctxt "KGAPI2::FullAuthenticationJob|"
 #| msgid "Authentication successful"
@@ -131,15 +131,19 @@ msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
 msgstr "உறுதிப்பாடு நிறைவடைந்தது"
 
-#: src/core/accountmanager.cpp:127
+#: src/core/accountmanager.cpp:145
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr ""
 
-#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
-#: src/core/accountmanager.cpp:326
+#: src/core/accountmanager.cpp:145
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to open account store"
+msgid "Failed to save account credentials"
+msgstr ""
+
+#: src/core/accountmanager.cpp:231
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to read account store"
 msgstr ""
 
 #: src/core/authjob.cpp:108

@@ -170,26 +170,32 @@ msgctxt "KGAPI2::AccountInfoFetchJob|"
 msgid "Invalid response content type"
 msgstr "Жауап мазмұнын түрі беймәлім."
 
-#: src/core/accountmanager.cpp:70
+#: src/core/accountmanager.cpp:72
 #, fuzzy
 #| msgid "Authentication cancelled"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
 msgstr "Аутентификация доғарылды"
 
-#: src/core/accountmanager.cpp:127
+#: src/core/accountmanager.cpp:145
 #, fuzzy
 #| msgid "Failed to parse newly fetched tokens"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
 msgstr "Жаңа келген сөйлемді талдау жаңылысы"
 
-#: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
-#: src/core/accountmanager.cpp:326
+#: src/core/accountmanager.cpp:145
 #, fuzzy
 #| msgid "Failed to parse newly fetched tokens"
 msgctxt "KGAPI2::AccountManager|"
-msgid "Failed to open account store"
+msgid "Failed to save account credentials"
+msgstr "Жаңа келген сөйлемді талдау жаңылысы"
+
+#: src/core/accountmanager.cpp:231
+#, fuzzy
+#| msgid "Failed to parse newly fetched tokens"
+msgctxt "KGAPI2::AccountManager|"
+msgid "Failed to read account store"
 msgstr "Жаңа келген сөйлемді талдау жаңылысы"
 
 #: src/core/authjob.cpp:108
