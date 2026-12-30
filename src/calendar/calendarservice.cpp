@@ -900,8 +900,7 @@ QString eventTypeToString(Event::EventType eventType)
         return QStringLiteral("birthday");
     }
 
-    Q_UNREACHABLE();
-    return {};
+    Q_UNREACHABLE_RETURN({});
 }
 
 Event::EventType eventTypeFromString(const QString &eventType)
