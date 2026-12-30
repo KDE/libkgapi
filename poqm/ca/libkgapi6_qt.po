@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libkgapi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"PO-Revision-Date: 2026-12-28 09:20+0100\n"
+"PO-Revision-Date: 2026-12-29 15:05+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -132,12 +132,9 @@ msgid "Invalid response content type"
 msgstr "Tipus no vàlid del contingut de la resposta"
 
 #: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Autenticació amb èxit"
+msgstr "S'ha cancel·lat l'autenticació"
 
 #: src/core/accountmanager.cpp:127
 msgctxt "KGAPI2::AccountManager|"
@@ -148,7 +145,7 @@ msgstr "Ha fallat en netejar les credencials vençudes"
 #: src/core/accountmanager.cpp:326
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to open account store"
-msgstr "Ha fallat en obrir el compte de l'emmagatzematge"
+msgstr "Ha fallat en obrir l'emmagatzematge del compte"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"

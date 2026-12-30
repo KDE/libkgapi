@@ -1,8 +1,8 @@
-# Stefan Asserhäll <stefan.asserhall@gmail.com>, 2015, 2017, 2018, 2019, 2020, 2023.
+# SPDX-FileCopyrightText: 2015, 2017-2020, 2023, 2026 Stefan Asserhäll <stefan.asserhall@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2023-07-24 15:46+0200\n"
+"PO-Revision-Date: 2026-12-29 18:35+0100\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
 "Language: sv\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 20.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: src/blogger/blogfetchjob.cpp:82
 msgctxt "KGAPI2::Blogger::BlogFetchJob|"
@@ -124,20 +124,14 @@ msgid "Invalid response content type"
 msgstr "Ogiltig typ av svarsinnehåll"
 
 #: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Behörighetskontroll lyckades"
+msgstr "Behörighetskontroll avbröts"
 
 #: src/core/accountmanager.cpp:127
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "Misslyckades tolka serverns svar."
+msgstr "Misslyckades rensa utgången behörighet"
 
 #: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
 #: src/core/accountmanager.cpp:326
@@ -293,7 +287,7 @@ msgstr "Misslyckades tolka serverns svar."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "Uppdateringssymbol är inte längre giltigt. Logga in igen."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -463,7 +457,7 @@ msgstr "Ogiltig typ av svarsinnehåll"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "Inga kontaktfält markerades för uppdatering."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"

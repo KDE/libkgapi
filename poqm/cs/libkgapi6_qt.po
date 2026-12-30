@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: http://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2026-08-10 21:46+0200\n"
+"PO-Revision-Date: 2026-12-28 10:49+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -132,20 +132,14 @@ msgid "Invalid response content type"
 msgstr "Neplatný typ obsahu odpovědi"
 
 #: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Ověření bylo úspěšné"
+msgstr "Ověření bylo zrušeno"
 
 #: src/core/accountmanager.cpp:127
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "Selhala analýza odpovědi serveru."
+msgstr "Nepodařilo se vymazat expirované přihlašovací údaje"
 
 #: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
 #: src/core/accountmanager.cpp:326
@@ -301,7 +295,7 @@ msgstr "Selhala analýza odpovědi serveru."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "Obnovovací token již není platný. Přihlaste se znovu."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -471,7 +465,7 @@ msgstr "Neplatný typ obsahu odpovědi"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "K aktualizaci nebyla vybrána žádná pole pro kontaktní údaje."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-12-28 11:52+0100\n"
+"PO-Revision-Date: 2026-12-29 10:05+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -124,12 +124,9 @@ msgid "Invalid response content type"
 msgstr "Ongeldig type inhoud van antwoord"
 
 #: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Authenticatie is succesvol"
+msgstr "Authenticatie was geannuleerd"
 
 #: src/core/accountmanager.cpp:127
 msgctxt "KGAPI2::AccountManager|"

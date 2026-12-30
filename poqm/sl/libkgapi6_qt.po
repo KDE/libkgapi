@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: http://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2026-12-28 07:00+0100\n"
+"PO-Revision-Date: 2026-12-29 06:50+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -133,12 +133,9 @@ msgid "Invalid response content type"
 msgstr "Neveljavna vrsta vsebine odgovora"
 
 #: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Overitev uspešna"
+msgstr "Avtentikacija je bila preklicana"
 
 #: src/core/accountmanager.cpp:127
 msgctxt "KGAPI2::AccountManager|"

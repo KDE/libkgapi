@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: libkgapi\n"
 "Report-Msgid-Bugs-To: http://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2026-12-28 09:46-0300\n"
+"PO-Revision-Date: 2026-12-29 06:11-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -132,12 +132,9 @@ msgid "Invalid response content type"
 msgstr "Tipo de conteúdo de resposta inválido"
 
 #: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Autenticação bem sucedida"
+msgstr "Autenticação foi cancelada"
 
 #: src/core/accountmanager.cpp:127
 msgctxt "KGAPI2::AccountManager|"
