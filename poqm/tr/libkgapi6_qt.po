@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: extragear-libs-kde4\n"
 "Report-Msgid-Bugs-To: http://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2026-07-21 21:09+0300\n"
+"PO-Revision-Date: 2026-12-29 16:53+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Qt-Contexts: true\n"
-"X-Generator: Lokalize 26.04.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: src/blogger/blogfetchjob.cpp:82
 msgctxt "KGAPI2::Blogger::BlogFetchJob|"
@@ -131,36 +131,24 @@ msgid "Invalid response content type"
 msgstr "Geçersiz yanıt içerik türü"
 
 #: src/core/accountmanager.cpp:72
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Kimlik doğrulama başarılı"
+msgstr "Kimlik doğrulama iptal edildi"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "Sunucu yanıtı ayrıştırılamadı."
+msgstr "Süresi dolmuş kimlik bilgileri temizlenemedi"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "Hesap mağazası açılamadı"
+msgstr "Hesap kimlik bilgileri kaydedilemedi"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "Hesap mağazası açılamadı"
+msgstr "Hesap deposu okunamadı"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
@@ -185,7 +173,7 @@ msgid ""
 "\n"
 "Google replied '%1'"
 msgstr ""
-"İstenen özkaynak yasaklanmıştır.\n"
+"İstenen kaynak yasaklanmıştır.\n"
 "\n"
 "Google şu şekilde yanıtladı: “%1”"
 
@@ -197,7 +185,7 @@ msgid ""
 "\n"
 "Google replied '%1'"
 msgstr ""
-"İstenen özkaynak yok.\n"
+"İstenen kaynak yok.\n"
 "\n"
 "Google şu şekilde yanıtladı: “%1”"
 
@@ -209,7 +197,7 @@ msgid ""
 "\n"
 "Google replied '%1'"
 msgstr ""
-"Çakışma. Uzaktaki özkaynak yereldekinden daha yeni.\n"
+"Çakışma. Uzaktaki kaynak, yereldekinden daha yeni.\n"
 "\n"
 "Google şu şekilde yanıtladı: “%1”"
 
@@ -221,7 +209,7 @@ msgid ""
 "\n"
 "Google replied '%1'"
 msgstr ""
-"İstenen özkaynak artık yok.\n"
+"İstenen kaynak artık yok.\n"
 "\n"
 "Google şu şekilde yanıtladı: “%1”"
 
@@ -310,7 +298,7 @@ msgstr "Sunucu yanıtı ayrıştırılamadı."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "Yenileme jetonu artık geçerli değil. Yeniden oturum açın."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -480,7 +468,7 @@ msgstr "Geçersiz yanıt içerik türü"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "Güncelleme için hiçbir kişi alanı seçilmedi."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"

@@ -134,20 +134,14 @@ msgid "Failed to clear the expired credentials"
 msgstr "ვადაამოწურული ავტორიზაციის დეტალების გასუფთავება ჩავარდა"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "ანგარიშის მაღაზიის გახსნის შეცდომა"
+msgstr "ანგარიშის ავტორიზაციის დეტალების შენახვა ჩავარდა"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "ანგარიშის მაღაზიის გახსნის შეცდომა"
+msgstr "ანგარიშების საცავის ჩატვირთვა ჩავარდა"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"

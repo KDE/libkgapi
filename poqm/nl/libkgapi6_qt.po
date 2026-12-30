@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-12-28 11:52+0100\n"
+"PO-Revision-Date: 2026-12-29 14:44+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -134,20 +134,14 @@ msgid "Failed to clear the expired credentials"
 msgstr "Het wissen van de verlopen inloggegevens is mislukt"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "Opslag van accounts openen is mislukt"
+msgstr "Opslag van inloggegevens van account is mislukt"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "Opslag van accounts openen is mislukt"
+msgstr "Lezen van opslag van accounts is mislukt"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"

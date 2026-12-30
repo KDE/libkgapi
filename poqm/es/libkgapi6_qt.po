@@ -1,14 +1,15 @@
-# Copyright (C) YEAR This_file_is_part_of_KDE
-# This file is distributed under the same license as the PACKAGE package.
+# Spanish translations for libkgapi6_qt.po package.
+# Copyright (C) 2012-2026 This file is copyright:
+# This file is distributed under the same license as the libkgapi package.
 #
-# Eloy Cuadra <ecuadra@eloihr.net>, 2012, 2014, 2015, 2020, 2023.
-# Javier Vinal <fjvinal@gmail.com>, 2017, 2018, 2019.
+# SPDX-FileCopyrightText: 2012, 2014-2015, 2020, 2023, 2026 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2017-2019 Javier Vinal <fjvinal@gmail.com>
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: http://bugs.kde.org\n"
+"Project-Id-Version: libkgapi6_qt\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2023-03-07 16:53+0100\n"
+"PO-Revision-Date: 2026-12-30 00:07+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 22.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Qt-Contexts: true\n"
 
 #: src/blogger/blogfetchjob.cpp:82
@@ -130,36 +131,24 @@ msgid "Invalid response content type"
 msgstr "Tipo de contenido de respuesta no válido"
 
 #: src/core/accountmanager.cpp:72
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Autenticación exitosa"
+msgstr "La autenticación se ha cancelado"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "Ha fallado el análisis sintáctico de la respuesta del servidor."
+msgstr "No se han podido borrar las credenciales caducadas"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "Ha fallado al abrir la cuenta de la tienda"
+msgstr "No se han podido guardar las credenciales de la cuenta"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "Ha fallado al abrir la cuenta de la tienda"
+msgstr "No se ha podido leer el almacén de cuentas"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
@@ -309,7 +298,7 @@ msgstr "Ha fallado el análisis sintáctico de la respuesta del servidor."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "El token de actualización ya no es válido. Vuelva a iniciar sesión."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -479,7 +468,7 @@ msgstr "Tipo de contenido de respuesta no válido"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "No se ha seleccionado ningún campo de contacto para actualizar."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
@@ -525,39 +514,3 @@ msgstr "Tipo de contenido de respuesta no válido"
 msgctxt "KGAPI2::TaskModifyJob|"
 msgid "Invalid response content type"
 msgstr "Tipo de contenido de respuesta no válido"
-
-#~ msgctxt "KGAPI2::AccountManager|"
-#~ msgid "Failed to authenticate additional scopes"
-#~ msgstr "Ha fallado al autenticar los ámbitos adicionales"
-
-#~ msgctxt "KGAPI2::ContactCreateJob|"
-#~ msgid "Invalid response content type"
-#~ msgstr "Tipo de contenido de respuesta no válido"
-
-#~ msgctxt "KGAPI2::ContactModifyJob|"
-#~ msgid "Invalid response content type"
-#~ msgstr "Tipo de contenido de respuesta no válido"
-
-#~ msgctxt "KGAPI2::ContactsGroupCreateJob|"
-#~ msgid "Invalid response content type"
-#~ msgstr "Tipo de contenido de respuesta no válido"
-
-#~ msgctxt "KGAPI2::ContactsGroupFetchJob|"
-#~ msgid "Invalid response content type"
-#~ msgstr "Tipo de contenido de respuesta no válido"
-
-#~ msgctxt "KGAPI2::ContactsGroupModifyJob|"
-#~ msgid "Invalid response content type"
-#~ msgstr "Tipo de contenido de respuesta no válido"
-
-#~ msgctxt "KGAPI2::AuthWidgetPrivate|"
-#~ msgid "Authorizing token. This should take just a moment..."
-#~ msgstr "Autorizando elemento. Esto debería tardar solo un momento..."
-
-#~ msgctxt "QObject|"
-#~ msgid "Google Calendar"
-#~ msgstr "Calendario de Google"
-
-#~ msgctxt "KGAPI2::AuthWidgetPrivate|"
-#~ msgid "Parsing token page failed."
-#~ msgstr "Ha fallado el análisis de la página del elemento."

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: libkgapi\n"
 "Report-Msgid-Bugs-To: http://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2026-12-28 09:42-0300\n"
+"PO-Revision-Date: 2026-12-29 06:05-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -142,20 +142,14 @@ msgid "Failed to clear the expired credentials"
 msgstr "Falha ao limpar as credenciais expiradas"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "Não foi possível abrir a loja da conta"
+msgstr "Falha ao salvar as credenciais da conta"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "Não foi possível abrir a loja da conta"
+msgstr "Falha ao ler o armazenamento da conta"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"

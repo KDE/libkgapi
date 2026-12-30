@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libkgapi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"PO-Revision-Date: 2026-12-28 09:20+0100\n"
+"PO-Revision-Date: 2026-12-29 09:36+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -142,20 +142,14 @@ msgid "Failed to clear the expired credentials"
 msgstr "Ha fallat en netejar les credencials vençudes"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "Ha fallat en obrir el compte de l'emmagatzematge"
+msgstr "Ha fallat en desar les credencials del compte"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "Ha fallat en obrir el compte de l'emmagatzematge"
+msgstr "Ha fallat en llegir l'emmagatzematge del compte"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
@@ -522,7 +516,3 @@ msgstr "Tipus no vàlid del contingut de la resposta"
 msgctxt "KGAPI2::TaskModifyJob|"
 msgid "Invalid response content type"
 msgstr "Tipus no vàlid del contingut de la resposta"
-
-#~ msgctxt "KGAPI2::AccountManager|"
-#~ msgid "Failed to authenticate additional scopes"
-#~ msgstr "Ha fallat en autenticar els àmbits addicionals"
