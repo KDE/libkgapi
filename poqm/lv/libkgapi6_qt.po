@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -126,36 +126,24 @@ msgid "Invalid response content type"
 msgstr "Nederīgs atbildes satura tips"
 
 #: src/core/accountmanager.cpp:72
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Autentifikācija izdevās"
+msgstr "Autentifikācija tika atcelta"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "Neizdevās parsēt servera atbildi."
+msgstr "Neizdevās notīrīt akreditācijas datus, kuriem beidzies derīgums"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "Neizdevās atvērt kontu krātuvi"
+msgstr "Neizdevās saglabāt konta akreditācijas datus"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "Neizdevās atvērt kontu krātuvi"
+msgstr "Neizdevās nolasīt kontu krātuvi"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
@@ -305,7 +293,7 @@ msgstr "Neizdevās parsēt servera atbildi."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "Atsvaidzināšanas pilnvara vairs nav derīga. Pierakstieties vēlreiz."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -475,7 +463,7 @@ msgstr "Nederīgs atbildes satura tips"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "Nav atlasīts neviens atjaunināms kontakta lauks."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
