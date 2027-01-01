@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the PACKAGE package.
 # Abdalrahim G. Fakhouri <abdilra7eem@yahoo.com>, 2014.
 # Safa Alfulaij <safa1996alfulaij@gmail.com>, 2016, 2018.
-# SPDX-FileCopyrightText: 2021, 2023, 2025 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+# SPDX-FileCopyrightText: 2021, 2023, 2025-2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: http://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2025-08-20 20:50+0400\n"
+"PO-Revision-Date: 2026-12-31 10:28+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 26.08.1\n"
 "X-Qt-Contexts: true\n"
 
 #: src/blogger/blogfetchjob.cpp:82
@@ -132,20 +132,14 @@ msgid "Invalid response content type"
 msgstr "نوع محتوى الرّدّ غير صالح"
 
 #: src/core/accountmanager.cpp:70
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "نجح استيثاق"
+msgstr "أُلغي الاستيثاق"
 
 #: src/core/accountmanager.cpp:127
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "فشل تحليل ردّ الخادم."
+msgstr "فشل مسح بيانات الاعتماد المنتهية"
 
 #: src/core/accountmanager.cpp:258 src/core/accountmanager.cpp:300
 #: src/core/accountmanager.cpp:326
@@ -301,7 +295,7 @@ msgstr "فشل تحليل ردّ الخادم."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "لم يعد رمز التحديث صالحًا. سجّل الدخول مجددًا."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -471,7 +465,7 @@ msgstr "نوع محتوى الرّدّ غير صالح"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "لم تُحدد أي حقول متراسل للتحديث."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
