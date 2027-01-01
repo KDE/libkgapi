@@ -2,9 +2,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-04-21 14:10+0300\n"
+"PO-Revision-Date: 2026-12-31 09:34+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
-"Language-Team: צוות התרגום של KDE ישראל\n"
+"Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,7 +12,7 @@ msgstr ""
 "X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: src/blogger/blogfetchjob.cpp:82
 msgctxt "KGAPI2::Blogger::BlogFetchJob|"
@@ -125,36 +125,24 @@ msgid "Invalid response content type"
 msgstr "סוג תוכן תגובה שגוי"
 
 #: src/core/accountmanager.cpp:72
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
 msgstr "האימות נכשל"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "פיענוח תגובת השרת נכשל."
+msgstr "איפוס פרטי הגישה שפגו נכשל"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "פתיחת חנות החשבונות נכשלה"
+msgstr "שמירת פרטי הכניסה לחשבון נכשלה"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "פתיחת חנות החשבונות נכשלה"
+msgstr "קריאת אחסון החשבונות נכשלה"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
@@ -304,7 +292,7 @@ msgstr "פיענוח תגובת השרת נכשל."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "אסימון הריענון לא תקף יותר. נא להיכנס שוב."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -474,7 +462,7 @@ msgstr "סוג תוכן תגובה שגוי"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "לא נבחרו שדות קשר לעדכון."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
