@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: http://bugs.kde.org\n"
 "POT-Creation-Date: 2014-08-23 01:46+0000\n"
-"PO-Revision-Date: 2023-04-21 16:18+0300\n"
-"Last-Translator: Olesya Gerasimenko <translation-team@basealt.ru>\n"
+"PO-Revision-Date: 2026-12-29 07:54+0200\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -136,36 +136,24 @@ msgid "Invalid response content type"
 msgstr "Недопустимый тип содержимого ответа"
 
 #: src/core/accountmanager.cpp:72
-#, fuzzy
-#| msgctxt "KGAPI2::FullAuthenticationJob|"
-#| msgid "Authentication successful"
 msgctxt "KGAPI2::AccountPromise|"
 msgid "Authentication was canceled"
-msgstr "Подлинность успешно подтверждена"
+msgstr "Проверка подлинности отменена"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::NewTokensFetchJob|"
-#| msgid "Failed to parse server response."
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to clear the expired credentials"
-msgstr "Не удалось разобрать ответ сервера."
+msgstr "Не удалось удалить данные для входа с истёкшим сроком действия"
 
 #: src/core/accountmanager.cpp:145
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to save account credentials"
-msgstr "Не удалось открыть хранилище учётных записей"
+msgstr "Не удалось сохранить данные для входа в учётную запись"
 
 #: src/core/accountmanager.cpp:231
-#, fuzzy
-#| msgctxt "KGAPI2::AccountManager|"
-#| msgid "Failed to open account store"
 msgctxt "KGAPI2::AccountManager|"
 msgid "Failed to read account store"
-msgstr "Не удалось открыть хранилище учётных записей"
+msgstr "Не удалось прочитать хранилище учётных записей"
 
 #: src/core/authjob.cpp:108
 msgctxt "KGAPI2::AuthJob|"
@@ -315,7 +303,7 @@ msgstr "Не удалось разобрать ответ сервера."
 #: src/core/private/refreshtokensjob.cpp:92
 msgctxt "KGAPI2::RefreshTokensJob|"
 msgid "The refresh token is no longer valid. Sign in again."
-msgstr ""
+msgstr "Токен обновления больше не действует. Войдите снова."
 
 #: src/core/private/refreshtokensjob.cpp:103
 msgctxt "KGAPI2::RefreshTokensJob|"
@@ -485,7 +473,7 @@ msgstr "Недопустимый тип содержимого ответа"
 #: src/people/personmodifyjob.cpp:95
 msgctxt "KGAPI2::People::PersonModifyJob|"
 msgid "No contact fields were selected for update."
-msgstr ""
+msgstr "Не выбраны поля контакта, которые нужно обновить."
 
 #: src/people/personmodifyjob.cpp:126
 msgctxt "KGAPI2::People::PersonModifyJob|"
